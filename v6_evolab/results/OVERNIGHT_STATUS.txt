@@ -1,0 +1,90 @@
+================================================================
+EVOLAB MAX-PARALLEL MULTI-GPU PIPELINE STATUS
+Updated      : 2026-12-26 16:49:04 CST
+Overall      : RUNNING (4-Track Max-Parallel across GPU 0+1)
+Tracks alive : B=NO | C=YES | D=YES | E=DONE | MultiGPU pool workers=14
+Retries used : C=0/12 | D=1/12 | E=0/12
+================================================================
+[Active tmux sessions]
+hidden_cup_partC: 1 windows (created Fri Dec 25 13:53:08 2026)
+hidden_cup_partD: 1 windows (created Sat Dec 26 03:33:41 2026)
+hidden_cup_v7_partD: 1 windows (created Fri Dec 25 22:21:59 2026)
+hidden_cup_v7_watchdog: 1 windows (created Fri Dec 25 22:22:01 2026)
+hidden_cup_watchdog: 1 windows (created Fri Dec 25 13:53:14 2026)
+research_dashboard: 2 windows (created Wed Dec 23 17:20:12 2026)
+
+[GPU status]
+0, NVIDIA GeForce RTX 4090, 21399 MiB, 2932 MiB, 24564 MiB, 45 %
+1, NVIDIA GeForce RTX 4090, 22635 MiB, 1696 MiB, 24564 MiB, 99 %
+
+[Hidden CUP v6 Progress]
+  Part B grasp_fix_0of1.csv : 1201 / 1201 lines
+  Part C checkpoints        : 24 files (Stage 4 eval seeds: 10 / 10)
+  Part C main JSON          : pending
+  Part C figures (PNG)      : 1
+  Part D controlled ckpts   : 7 entries
+    - absent_all_0of6.csv: 351 lines
+    - absent_all_1of6.csv: 351 lines
+    - absent_all_2of6.csv: 351 lines
+    - absent_all_3of6.csv: 351 lines
+    - absent_all_4of6.csv: 351 lines
+    - absent_all_5of6.csv: 501 lines
+    - cal_all_0of12.csv: 118 lines
+    - cal_all_10of12.csv: 117 lines
+    - cal_all_11of12.csv: 117 lines
+    - cal_all_1of12.csv: 118 lines
+    - cal_all_2of12.csv: 118 lines
+    - cal_all_3of12.csv: 118 lines
+    - cal_all_4of12.csv: 118 lines
+    - cal_all_5of12.csv: 118 lines
+    - cal_all_6of12.csv: 118 lines
+    - cal_all_7of12.csv: 118 lines
+    - cal_all_8of12.csv: 117 lines
+    - cal_all_9of12.csv: 117 lines
+    - matched_all_0of12.csv: 601 lines
+    - matched_all_10of12.csv: 601 lines
+    - matched_all_11of12.csv: 601 lines
+    - matched_all_1of12.csv: 601 lines
+    - matched_all_2of12.csv: 601 lines
+    - matched_all_3of12.csv: 601 lines
+    - matched_all_4of12.csv: 601 lines
+    - matched_all_5of12.csv: 601 lines
+    - matched_all_6of12.csv: 601 lines
+    - matched_all_7of12.csv: 601 lines
+    - matched_all_8of12.csv: 601 lines
+    - matched_all_9of12.csv: 601 lines
+    - nooverhead_all_0of12.csv: 501 lines
+    - nooverhead_all_10of12.csv: 501 lines
+    - nooverhead_all_11of12.csv: 501 lines
+    - nooverhead_all_1of12.csv: 501 lines
+    - nooverhead_all_2of12.csv: 501 lines
+    - nooverhead_all_3of12.csv: 501 lines
+    - nooverhead_all_4of12.csv: 501 lines
+    - nooverhead_all_5of12.csv: 501 lines
+    - nooverhead_all_6of12.csv: 501 lines
+    - nooverhead_all_7of12.csv: 501 lines
+    - nooverhead_all_8of12.csv: 501 lines
+    - nooverhead_all_9of12.csv: 501 lines
+    - stop_all_0of12.csv: 251 lines
+    - stop_all_10of12.csv: 251 lines
+    - stop_all_11of12.csv: 251 lines
+    - stop_all_1of12.csv: 251 lines
+    - stop_all_2of12.csv: 251 lines
+    - stop_all_3of12.csv: 251 lines
+    - stop_all_4of12.csv: 251 lines
+    - stop_all_5of12.csv: 251 lines
+    - stop_all_6of12.csv: 251 lines
+    - stop_all_7of12.csv: 251 lines
+    - stop_all_8of12.csv: 251 lines
+    - stop_all_9of12.csv: 251 lines
+  Part E real YCB-Video     : 8.0K 12月 25 12:34
+  Part F final ZIP          : pending
+
+[Latest Track Tails]
+  [hidden_cup_partC]   wo_UCB_Beta0           | SR= 68.7% | T= 3.22s | E= 239.8J | Mv=0.98 | FA= 0.0%
+  [hidden_cup_partD] [MultiGPU] START absent_5of6 on GPU 0 (free=7293 MiB, reserved=3) -> shard_absent_5of6.log
+  [hidden_cup_partE] === [Part E] ALL DONE: 2026年 12月 25日 星期五 12:34:25 CST ===
+
+[HWML Course Paper (hwml_finish)]
+  Completed JSON runs       : 107
+  Log tail                  :     raise ValueError("Axis limits cannot be NaN or Inf") ValueError: Axis limits cannot be NaN or Inf 

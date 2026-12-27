@@ -1,0 +1,15 @@
+{
+  "id": "rakibdev2027/hidden-cup-v7-part-b-and-part-c",
+  "title": "Hidden CUP v7 Part B and Part C",
+  "code_file": "hidden_cup_v7_kaggle.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

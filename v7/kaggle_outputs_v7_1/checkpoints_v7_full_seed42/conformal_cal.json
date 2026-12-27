@@ -1,0 +1,11 @@
+{
+  "delta": 0.05,
+  "n_cal": 60,
+  "lambda_hat": 0.00010063835904029475,
+  "empirical_cal_abort_rate": 1.0,
+  "theoretical_max_false_grasp_bound": 0.04918032786885246,
+  "cal_score_mean": 1.7509878098564967e-07,
+  "cal_score_max": 8.954080499279371e-07,
+  "cal_score_p95": 5.724647735405595e-07,
+  "feasible": true
+}

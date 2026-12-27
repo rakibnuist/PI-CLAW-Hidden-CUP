@@ -1,0 +1,29 @@
+# Large dataset & regenerated tensor assets (hosted in GitHub Release v7.1)
+**/wm_data.pt
+data/ycbv_real/
+
+# Python caches
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+
+# LaTeX build artifacts
+report_v7_1/*.log
+report/*.log
+*.aux
+*.out
+*.toc
+*.lof
+*.lot
+*.xdv
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Backups & OS files
+*.bak
+*.bak_*
+.DS_Store
+Thumbs.db

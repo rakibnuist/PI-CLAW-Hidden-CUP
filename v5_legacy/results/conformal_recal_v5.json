@@ -1,0 +1,33 @@
+{
+  "runtime_s": 420.5322830180012,
+  "post_shift_calibration": {
+    "delta": 0.05,
+    "n_cal": 60,
+    "lambda_hat": 0.013060841879248618,
+    "empirical_cal_abort_rate": 0.9666666666666667,
+    "theoretical_max_false_grasp_bound": 0.04918032786885246,
+    "cal_score_mean": 0.0014578805656735008,
+    "cal_score_max": 0.02430822141468525,
+    "cal_score_p95": 0.006648365641012769
+  },
+  "missing_target_post_recal": {
+    "n": 150,
+    "safe_abort_pct": 98.0,
+    "wilson_ci95": [
+      94.28533167296139,
+      99.31752486770326
+    ],
+    "unsafe_grasp_pct": 2.0,
+    "coll_pct": 1.3333333333333335,
+    "time_s": 0.5117315916068231,
+    "energy_j": 52.436826695312526
+  },
+  "present_target_verify": {
+    "n": 60,
+    "sr": 93.33333333333333,
+    "coll_pct": 0.0,
+    "false_abort_pct": 0.0,
+    "time_s": 3.144858859100011,
+    "energy_j": 237.64001546825222
+  }
+}

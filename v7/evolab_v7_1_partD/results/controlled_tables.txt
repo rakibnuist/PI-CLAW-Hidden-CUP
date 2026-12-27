@@ -1,0 +1,111 @@
+
+== matched_adaptive
+             n      sr  sr_ci   energy  moves   coll    diff  diff_ci      p  e_diff  e_diff_ci  p_holm
+label                                                                                                  
+AlwaysTop  300  71.333  6.074  218.514  1.000  0.000  12.222    7.605  0.005   6.012      1.976   0.022
+GeomRay    300  96.667  2.248  231.663  0.993  0.333 -13.111    2.334  0.000  -7.137      1.581   0.000
+Greedy     900  86.222  2.126  225.624  0.997  0.222  -2.667    2.628  0.047  -1.098      0.483   0.142
+MLP        900  85.889  3.202  225.533  0.993  0.333  -2.333    3.361  0.151  -1.007      1.040   0.301
+PICLAW     900  83.556  3.039  224.526  0.996  0.222     NaN      NaN    NaN     NaN        NaN     NaN
+Random     300  85.333  5.176  228.791  1.120  0.333  -1.778    4.577  0.402  -4.265      3.001   0.402
+
+== matched_single
+             n      sr  sr_ci   energy  moves   coll    diff  diff_ci      p  e_diff  e_diff_ci  p_holm
+label                                                                                                  
+AlwaysTop  300  69.333  5.710  218.015  1.000  0.000  14.889    5.195  0.000   2.202      0.492   0.000
+GeomRay    300  96.667  2.514  226.544  0.993  0.333 -12.444    2.451  0.000  -6.326      0.524   0.000
+Greedy     900  85.556  2.854  220.802  0.997  0.222  -1.333    2.178  0.200  -0.584      0.278   0.599
+MLP        900  86.222  3.539  221.609  0.993  0.222  -2.000    4.219  0.311  -1.392      0.491   0.623
+PICLAW     900  84.222  2.451  220.217  0.996  0.222     NaN      NaN    NaN     NaN        NaN     NaN
+Random     300  86.000  4.742  225.775  1.120  0.000  -1.778    5.807  0.506  -5.558      2.467   0.623
+
+== stop080
+           n      sr  sr_ci   energy  moves   coll   diff  diff_ci      p  e_diff  e_diff_ci  p_holm
+label                                                                                               
+GeomRay  300  94.667  3.926  255.594  1.600  0.667 -8.667    3.368  0.000  -6.256      1.424   0.001
+Greedy   900  87.333  1.684  256.140  1.497  0.667 -1.333    1.581  0.089  -6.802      1.726   0.177
+MLP      900  85.778  3.284  228.246  1.071  0.222  0.222    2.922  0.867  21.092      2.450   0.867
+PICLAW   900  86.000  1.412  249.338  1.472  0.444    NaN      NaN    NaN     NaN        NaN     NaN
+
+== nooverhead
+                 n      sr  sr_ci   energy  moves   coll   diff  diff_ci      p  e_diff  e_diff_ci  p_holm
+label                                                                                                     
+GeomRay        300  95.667  2.262  231.767  0.993  0.333 -0.556    2.095  0.563  -2.971      1.564   1.000
+Greedy         900  94.556  2.790  228.583  0.997  0.333  0.556    1.009  0.244   0.213      0.185   0.977
+MLP            900  95.444  1.652  229.165  0.994  0.444 -0.333    1.547  0.638  -0.369      1.162   1.000
+PICLAW         900  95.111  2.681  228.796  0.997  0.333    NaN      NaN    NaN     NaN        NaN     NaN
+PICLAW_M1      900  93.667  3.180  228.213  1.000  0.444  1.444    0.995  0.009   0.583      0.366   0.066
+PICLAW_noGRU   900  94.778  2.729  228.325  1.001  0.333  0.333    0.922  0.434   0.471      0.231   1.000
+PICLAW_noPhys  900  94.000  3.049  228.073  1.012  0.111  1.111    1.298  0.085   0.723      0.466   0.424
+Random         300  91.667  2.810  241.916  1.277  0.333  3.444    2.739  0.019 -13.120      2.941   0.116
+
+== grasp_effect
+            diff     ci      p
+AlwaysTop  2.000  5.969  0.468
+GeomRay    0.000  1.590  1.000
+Greedy     0.667  1.918  0.452
+MLP       -0.333  2.088  0.726
+PICLAW    -0.667  1.990  0.468
+Random    -0.667  4.176  0.726
+
+== safety
+   view_set    label        kind  train_seed    lam  n_cal  n_absent  n_present  not_abortable  unsafe  false_abort  success  success_no_abort
+0       all  GeomRay  visibility          42  0.000    100       300        300            0.0   0.000        0.000   96.667            96.667
+1       all      MLP  visibility          42  0.000    100       300        300            0.0   0.000        0.000   87.000            87.000
+2       all      MLP  visibility          43  0.000    100       300        300            0.0   0.000        0.000   85.000            85.000
+3       all      MLP  visibility          44  0.000    100       300        300            0.0   0.000        0.333   85.667            85.667
+4       all   PICLAW  visibility          42  0.000    100       300        300            0.0   0.000        0.000   84.667            84.667
+5       all   PICLAW  visibility          43  0.000    100       300        300            0.0   0.000        0.000   83.667            83.667
+6       all   PICLAW  visibility          44  0.000    100       300        300            0.0   0.000        0.000   82.333            82.333
+7       all   PICLAW   existence          42  0.000    100       300        300            0.0   8.333        0.000   84.667            84.667
+8       all   PICLAW   existence          43  0.000    100       300        300            0.0   8.000        0.000   83.667            83.667
+9       all   PICLAW   existence          44  0.000    100       300        300            0.0   6.333        0.000   82.333            82.333
+10     side  GeomRay  visibility          42  0.000    100       300        300            0.0   0.000        0.000   95.667            95.667
+11     side      MLP  visibility          42  0.000    100       300        300            0.0   0.000        0.000   95.000            95.000
+12     side      MLP  visibility          43  0.000    100       300        300            0.0   0.000        0.000   96.000            96.000
+13     side      MLP  visibility          44  0.000    100       300        300            0.0   0.000        0.000   95.333            95.333
+14     side   PICLAW  visibility          42  0.000    100       300        300            0.0   0.000        0.000   96.333            96.333
+15     side   PICLAW  visibility          43  0.000    100       300        300            0.0   0.000        0.000   94.667            94.667
+16     side   PICLAW  visibility          44  0.000    100       300        300            0.0   0.000        0.000   94.333            94.333
+17     side   PICLAW   existence          42  0.000    100       300        300            0.0   4.333        0.000   96.333            96.333
+18     side   PICLAW   existence          43  0.001    100       300        300            0.0   4.333        0.000   94.667            94.667
+19     side   PICLAW   existence          44  0.000    100       300        300            0.0   4.667        0.000   94.333            94.333
+
+== offline
+                        mae     lo     hi  brier
+full                  0.085  0.054  0.103  0.000
+nophys                0.083  0.070  0.100  0.000
+nogru                 0.078  0.061  0.104  0.000
+m1                    0.067  0.051  0.100  0.000
+SimpleMLP_Baseline    0.102  0.100  0.105  0.023
+Real3D_VoxelRayPrior  0.140  0.140  0.140    NaN
+
+moves matched
+active_moves      0      1      2      3
+label                                   
+AlwaysTop     0.000  1.000  0.000  0.000
+GeomRay       0.007  0.993  0.000  0.000
+Greedy        0.007  0.990  0.003  0.000
+MLP           0.007  0.993  0.000  0.000
+PICLAW        0.007  0.991  0.002  0.000
+Random        0.007  0.870  0.120  0.003
+
+moves stop
+active_moves      1      2      3      4
+label                                   
+GeomRay       0.793  0.007  0.007  0.193
+Greedy        0.778  0.073  0.023  0.126
+MLP           0.957  0.016  0.028  0.000
+PICLAW        0.786  0.083  0.004  0.127
+
+moves nooverhead
+active_moves       0      1      2      3
+label                                    
+GeomRay        0.007  0.993  0.000  0.000
+Greedy         0.007  0.990  0.003  0.000
+MLP            0.008  0.990  0.002  0.000
+PICLAW         0.007  0.990  0.003  0.000
+PICLAW_M1      0.007  0.987  0.007  0.000
+PICLAW_noGRU   0.007  0.986  0.008  0.000
+PICLAW_noPhys  0.007  0.974  0.019  0.000
+Random         0.007  0.723  0.257  0.013

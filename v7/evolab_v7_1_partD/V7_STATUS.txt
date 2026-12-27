@@ -1,0 +1,26 @@
+================================================================
+EVOLAB HIDDEN CUP v7 PART D STATUS (isolated in v7_run/)
+Updated      : 2026-12-27 06:47:28 CST
+Overall      : RUNNING (v7 Part D alongside v6 via shared GPU lock)
+Part D alive : YES | active v7 workers=3 | retries=0/12
+Part E local : DONE (v7_real_ycbv_results.json copied into v7_run/)
+================================================================
+[GPU status]
+0, NVIDIA GeForce RTX 4090, 9156 MiB, 15175 MiB, 24564 MiB, 99 %
+1, NVIDIA GeForce RTX 4090, 20600 MiB, 3732 MiB, 24564 MiB, 99 %
+
+[v7 Part D Progress]
+  D1 checkpoints: 7 entries
+  - matched: 7200 episodes (6 shard files)
+  - nooverhead: 6000 episodes (8 shard files)
+  - stop: 2589 episodes (8 shard files)
+  - cal: 0 episodes (0 shard files)
+  - absent: 0 episodes (0 shard files)
+
+[Latest hidden_cup_v7_partD log tail]
+[MultiGPU] START stop_6of8 on GPU 1 (free=6681 MiB, reserved=1) -> shard_stop_6of8.log
+[MultiGPU] DONE stop_2of8 on GPU 1 in 13273.3s (2/8)
+[MultiGPU] DONE stop_1of8 on GPU 1 in 13320.6s (3/8)
+[MultiGPU] START stop_7of8 on GPU 1 (free=7486 MiB, reserved=1) -> shard_stop_7of8.log
+[MultiGPU] DONE stop_4of8 on GPU 1 in 13481.5s (4/8)
+[MultiGPU] DONE stop_3of8 on GPU 1 in 13498.6s (5/8)

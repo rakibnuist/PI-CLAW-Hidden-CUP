@@ -1,0 +1,127 @@
+=== [Part C] Started: 2026年 12月 25日 星期五 12:21:02 CST | Primary GPU: 0 ===
+--- [Part C Stage 1] segnet ---
+=== Hidden CUP v5 (PI-CLAW) | stage=segnet | mode=FULL | device=cuda | nvml=nvml_hardware_mJ_counter ===
+  [HiddenCupLab-v5] Seen (5): ['ceramic_cup', 'ycb:065-a_cups', 'ycb:065-b_cups', 'ycb:005_tomato_soup_can', 'ycb:010_potted_meat_can'] | Unseen (5): ['ycb:006_mustard_bottle', 'ycb:025_mug', 'ycb:007_tuna_fish_can', 'ycb:024_bowl', 'ycb:004_sugar_box']
+
+[Stage 1] Collecting 900 TRAIN + 150 VAL dual-occluder 3-step scenes...
+  [Collect offset=10000] 100/900 scenes (27.8s)
+  [Collect offset=10000] 200/900 scenes (51.0s)
+  [Collect offset=10000] 300/900 scenes (76.5s)
+  [Collect offset=10000] 400/900 scenes (106.6s)
+  [Collect offset=10000] 500/900 scenes (131.2s)
+  [Collect offset=10000] 600/900 scenes (162.1s)
+  [Collect offset=10000] 700/900 scenes (198.2s)
+  [Collect offset=10000] 800/900 scenes (226.5s)
+  [Collect offset=10000] 900/900 scenes (256.9s)
+  [Collect offset=30000] 100/150 scenes (34.9s)
+  [Collect offset=30000] 150/150 scenes (48.9s)
+
+[Stage 1] Training CupBoxSegNet (24 epochs)...
+  [SegNet] Epoch 01/24 | Loss=0.9953 | 2.9s
+  [SegNet] Epoch 12/24 | Loss=0.0065 | 30.0s
+  [SegNet] Epoch 24/24 | Loss=0.0028 | 62.9s
+  Held-out SegNet Target IoU=0.9956 | Box IoU=0.9998
+--- [Part C Stage 2] worldmodel ---
+=== Hidden CUP v5 (PI-CLAW) | stage=worldmodel | mode=FULL | device=cuda | nvml=nvml_hardware_mJ_counter ===
+
+[Stage 2] Training PI-CLAW (Full) + 3 Controlled Ablations + SimpleMLP (50 ep)...
+  [PI-CLAW_Full    ] Epoch 01/50 | Loss=0.1923 | 5.4s
+  [PI-CLAW_Full    ] Epoch 25/50 | Loss=0.0695 | 112.3s
+  [PI-CLAW_Full    ] Epoch 50/50 | Loss=0.0672 | 221.6s
+  [NoPhys3D        ] Epoch 01/50 | Loss=0.2150 | 4.1s
+  [NoPhys3D        ] Epoch 25/50 | Loss=0.1866 | 105.9s
+  [NoPhys3D        ] Epoch 50/50 | Loss=0.0905 | 211.8s
+  [NoGRU           ] Epoch 01/50 | Loss=0.1860 | 4.3s
+  [NoGRU           ] Epoch 25/50 | Loss=0.0706 | 110.3s
+  [NoGRU           ] Epoch 50/50 | Loss=0.0679 | 221.3s
+  [SingleHead_M1   ] Epoch 01/50 | Loss=0.1920 | 1.9s
+  [SingleHead_M1   ] Epoch 25/50 | Loss=0.0622 | 46.9s
+  [SingleHead_M1   ] Epoch 50/50 | Loss=0.0595 | 94.2s
+  [SimpleMLP       ] Epoch 01/50 | Loss=0.1923 | 0.7s
+  [SimpleMLP       ] Epoch 50/50 | Loss=0.0830 | 33.6s
+
+--- Offline World Model & Controlled Architectural Ablations (Held-Out Dual-Occluder Val) ---
+Predictor                      MAE    RMSE     R^2  Spearman   Top-1%     ECE  ExistBrier
+PICLAW_Full                 0.1029  0.1382   0.889     0.780    99.7%  0.0183      0.0000
+Ablation_NoPhys3D           0.1377  0.2132   0.737     0.801    88.3%  0.0159      0.0001
+Ablation_NoGRU              0.1045  0.1436   0.881     0.777    98.7%  0.0160      0.0000
+Ablation_M1                 0.0535  0.1050   0.936     0.932    97.7%  0.0131      0.0000
+SimpleMLP_Baseline          0.1003  0.1738   0.825     0.850    97.7%  0.0266      0.0223
+Real3D_VoxelRayPrior        0.1388  0.2067   0.752     0.729    92.7%  0.0739         N/A
+--- [Part C Stage 3] calibrate ---
+=== Hidden CUP v5 (PI-CLAW) | stage=calibrate | mode=FULL | device=cuda | nvml=nvml_hardware_mJ_counter ===
+  [HiddenCupLab-v5] Seen (5): ['ceramic_cup', 'ycb:065-a_cups', 'ycb:065-b_cups', 'ycb:005_tomato_soup_can', 'ycb:010_potted_meat_can'] | Unseen (5): ['ycb:006_mustard_bottle', 'ycb:025_mug', 'ycb:007_tuna_fish_can', 'ycb:024_bowl', 'ycb:004_sugar_box']
+
+[Stage 3] Calibrating Split Conformal Safe-Abort on n_cal=60 disjoint absent scenes (delta=0.05)...
+  [Conformal Calibration] n_cal=60 | delta=0.050 | lambda_hat=0.0002 | cal_mean=0.0000 | theoretical_bound <= 0.0492
+--- [Part C Stage 4] eval (MultiGPU cross-GPU pool, max_workers=12) ---
+[MultiGPU] Dispatching 10 task(s) (max_workers=12, per_worker=2150 MiB, reserve=900 MiB)
+[MultiGPU] START stage4_seed_101 on GPU 0 (free=2988 MiB, reserved=1) -> logs_stage4_seed_101.log
+[MultiGPU] START stage4_seed_102 on GPU 1 (free=8212 MiB, reserved=1) -> logs_stage4_seed_102.log
+[MultiGPU] START stage4_seed_103 on GPU 1 (free=8212 MiB, reserved=2) -> logs_stage4_seed_103.log
+[MultiGPU] START stage4_seed_104 on GPU 1 (free=7687 MiB, reserved=2) -> logs_stage4_seed_104.log
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/rakib/Research/Course_Task/multigpu_scheduler.py", line 275, in run_stage4_eval_multigpu
+    _run_dynamic_pool(tasks, max_workers=max_workers)
+  File "/home/rakib/Research/Course_Task/multigpu_scheduler.py", line 219, in _run_dynamic_pool
+    print(f"[MultiGPU] FAIL {job[label]} on GPU {job[gpu]} exit={rc} log={job[log_path]}", flush=True)
+                             ~~~^^^^^^^
+KeyError: 'stage4_seed_105'
+=== [Part C] Started: 2026年 12月 25日 星期五 13:53:08 CST | Primary GPU: 0 | PID=579606 ===
+--- [Part C Stage 1] segnet already complete (skipping) ---
+--- [Part C Stage 2] worldmodel already complete (skipping) ---
+--- [Part C Stage 3] calibrate already complete (skipping) ---
+--- [Part C Stage 4] eval (MultiGPU cross-GPU pool, max_workers=12, adopts live seeds) ---
+[MultiGPU] Pool initialized: total=10, done=0, adopted=0, queued=10 (max_workers=12, per_worker=2200 MiB, reserve=1500 MiB)
+[MultiGPU] START stage4_seed_101 on GPU 0 (free=15046 MiB, reserved=1) -> logs_stage4_seed_101.log
+[MultiGPU] START stage4_seed_102 on GPU 0 (free=15174 MiB, reserved=2) -> logs_stage4_seed_102.log
+[MultiGPU] START stage4_seed_103 on GPU 0 (free=14648 MiB, reserved=2) -> logs_stage4_seed_103.log
+[MultiGPU] START stage4_seed_104 on GPU 1 (free=10844 MiB, reserved=3) -> logs_stage4_seed_104.log
+[MultiGPU] START stage4_seed_105 on GPU 0 (free=9920 MiB, reserved=2) -> logs_stage4_seed_105.log
+[MultiGPU] START stage4_seed_106 on GPU 1 (free=11008 MiB, reserved=3) -> logs_stage4_seed_106.log
+[MultiGPU] START stage4_seed_107 on GPU 1 (free=9545 MiB, reserved=5) -> logs_stage4_seed_107.log
+[MultiGPU] START stage4_seed_108 on GPU 1 (free=4279 MiB, reserved=1) -> logs_stage4_seed_108.log
+[MultiGPU] DONE stage4_seed_104 on GPU 1 in 5472.7s (1/10)
+[MultiGPU] START stage4_seed_109 on GPU 1 (free=4302 MiB, reserved=1) -> logs_stage4_seed_109.log
+[MultiGPU] DONE stage4_seed_106 on GPU 1 in 5530.9s (2/10)
+[MultiGPU] DONE stage4_seed_107 on GPU 1 in 5528.9s (3/10)
+[MultiGPU] DONE stage4_seed_103 on GPU 0 in 5657.7s (4/10)
+[MultiGPU] START stage4_seed_110 on GPU 0 (free=7418 MiB, reserved=1) -> logs_stage4_seed_110.log
+[MultiGPU] DONE stage4_seed_101 on GPU 0 in 5679.5s (5/10)
+[MultiGPU] DONE stage4_seed_105 on GPU 0 in 5670.7s (6/10)
+[MultiGPU] DONE stage4_seed_102 on GPU 0 in 5721.9s (7/10)
+[MultiGPU] DONE stage4_seed_108 on GPU 1 in 4783.3s (8/10)
+[MultiGPU] DONE stage4_seed_109 on GPU 1 in 2524.9s (9/10)
+[MultiGPU] DONE stage4_seed_110 on GPU 0 in 4562.1s (10/10)
+=== Hidden CUP v5 (PI-CLAW) | stage=eval | mode=FULL | device=cuda | nvml=nvml_hardware_mJ_counter ===
+  [HiddenCupLab-v5] Seen (5): ['ceramic_cup', 'ycb:065-a_cups', 'ycb:065-b_cups', 'ycb:005_tomato_soup_can', 'ycb:010_potted_meat_can'] | Unseen (5): ['ycb:006_mustard_bottle', 'ycb:025_mug', 'ycb:007_tuna_fish_can', 'ycb:024_bowl', 'ycb:004_sugar_box']
+
+[Stage 4] Running 9-Method Paired Dual-Occluder Benchmark (10 seeds x 30 scenes)...
+  [Eval] Seed 101 already saved — skipping!
+  [Eval] Seed 102 already saved — skipping!
+  [Eval] Seed 103 already saved — skipping!
+  [Eval] Seed 104 already saved — skipping!
+  [Eval] Seed 105 already saved — skipping!
+  [Eval] Seed 106 already saved — skipping!
+  [Eval] Seed 107 already saved — skipping!
+  [Eval] Seed 108 already saved — skipping!
+  [Eval] Seed 109 already saved — skipping!
+  [Eval] Seed 110 already saved — skipping!
+--- [Part C Stage 5] unseen_missing ---
+=== Hidden CUP v5 (PI-CLAW) | stage=unseen_missing | mode=FULL | device=cuda | nvml=nvml_hardware_mJ_counter ===
+  [HiddenCupLab-v5] Seen (5): ['ceramic_cup', 'ycb:065-a_cups', 'ycb:065-b_cups', 'ycb:005_tomato_soup_can', 'ycb:010_potted_meat_can'] | Unseen (5): ['ycb:006_mustard_bottle', 'ycb:025_mug', 'ycb:007_tuna_fish_can', 'ycb:024_bowl', 'ycb:004_sugar_box']
+
+[Stage 5] Evaluating 5 Strictly Held-Out Unseen YCB Objects (15 scenes/obj)...
+
+[Stage 5] Fair Missing-Target Safety Stress Test (150 trials, incl. VisAbort baselines)...
+--- [Part C Stage 6] ablations_pareto ---
+=== Hidden CUP v5 (PI-CLAW) | stage=ablations_pareto | mode=FULL | device=cuda | nvml=nvml_hardware_mJ_counter ===
+  [HiddenCupLab-v5] Seen (5): ['ceramic_cup', 'ycb:065-a_cups', 'ycb:065-b_cups', 'ycb:005_tomato_soup_can', 'ycb:010_potted_meat_can'] | Unseen (5): ['ycb:006_mustard_bottle', 'ycb:025_mug', 'ycb:007_tuna_fish_can', 'ycb:024_bowl', 'ycb:004_sugar_box']
+
+[Stage 6] Running Controlled Single-Component Online Ablations (n=300 scenes each)...
+  Full_PICLAW            | SR= 69.7% | T= 3.22s | E= 237.8J | Mv=0.98 | FA= 0.0%
+  wo_Phys3D_Prior        | SR= 64.0% | T= 3.16s | E= 233.5J | Mv=0.98 | FA= 0.0%
+  wo_GRU_Recurrence      | SR= 62.3% | T= 3.25s | E= 242.8J | Mv=0.98 | FA= 0.0%
+  wo_Ensemble_M1         | SR= 60.7% | T= 3.22s | E= 239.4J | Mv=0.98 | FA= 0.0%
+  wo_UCB_Beta0           | SR= 68.7% | T= 3.22s | E= 239.8J | Mv=0.98 | FA= 0.0%

@@ -1,0 +1,273 @@
+{
+  "dataset": "BOP YCB-Video Real RGB-D Test Set (Asus Xtion Pro Live, 12 scenes, 900 frames)",
+  "hardware_gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "nvml_mode": "nvml_hardware_mJ_counter",
+  "runtime_s": 722.6738672319916,
+  "fold_conformal_calibrations": [
+    {
+      "delta": 0.03,
+      "n_cal": 24,
+      "lambda_hat": 0.00955694837719202,
+      "empirical_cal_abort_rate": 1.0,
+      "theoretical_max_false_grasp_bound": 0.04,
+      "cal_score_mean": 0.00043987005290091474,
+      "cal_score_max": 0.00945694837719202,
+      "cal_score_p95": 0.0002250281344458924,
+      "feasible": true
+    },
+    {
+      "delta": 0.03,
+      "n_cal": 24,
+      "lambda_hat": 0.04691238159537316,
+      "empirical_cal_abort_rate": 1.0,
+      "theoretical_max_false_grasp_bound": 0.04,
+      "cal_score_mean": 0.001978079227967555,
+      "cal_score_max": 0.046812381595373154,
+      "cal_score_p95": 0.00012498360956669782,
+      "feasible": true
+    },
+    {
+      "delta": 0.03,
+      "n_cal": 24,
+      "lambda_hat": 0.0003293120342073962,
+      "empirical_cal_abort_rate": 1.0,
+      "theoretical_max_false_grasp_bound": 0.04,
+      "cal_score_mean": 5.671138360222964e-05,
+      "cal_score_max": 0.0002293120342073962,
+      "cal_score_p95": 0.00022746587856090625,
+      "feasible": true
+    }
+  ],
+  "world_model_ablation": {
+    "PICLAW_Full": {
+      "mae": 0.05165970325469971,
+      "rmse": 0.11544249951839447,
+      "r2": 0.9357584118843079,
+      "spearman_rho": 0.836124561586887,
+      "ece": 0.012831258008212556,
+      "exist_brier": 0.009693269617855549
+    },
+    "Ablation_NoPhys3D": {
+      "mae": 0.06104971095919609,
+      "rmse": 0.12561269104480743,
+      "r2": 0.9239407777786255,
+      "spearman_rho": 0.8175767566574134,
+      "ece": 0.02338010007717214,
+      "exist_brier": 0.0076251765713095665
+    },
+    "Ablation_NoGRU": {
+      "mae": 0.15979833900928497,
+      "rmse": 0.3127305507659912,
+      "r2": 0.5285610556602478,
+      "spearman_rho": 0.7795064697924818,
+      "ece": 0.11606355977802002,
+      "exist_brier": 0.13863921165466309
+    },
+    "Ablation_M1": {
+      "mae": 0.08371815085411072,
+      "rmse": 0.17907418310642242,
+      "r2": 0.8454208970069885,
+      "spearman_rho": 0.8306060849804744,
+      "ece": 0.034030070431222484,
+      "exist_brier": 0.04812474176287651
+    },
+    "SimpleMLP_Baseline": {
+      "mae": 0.22554649412631989,
+      "rmse": 0.3891364634037018,
+      "r2": 0.27005743980407715,
+      "spearman_rho": 0.7082691104552616,
+      "ece": 0.17124628146567683,
+      "exist_brier": 0.12911564111709595
+    },
+    "Real3D_VoxelRayPrior": {
+      "mae": 0.4983019530773163,
+      "rmse": 0.6334280371665955,
+      "r2": -0.9341022968292236,
+      "spearman_rho": 0.3001796829086556,
+      "ece": 0.43990052983533284,
+      "exist_brier": null
+    }
+  },
+  "present_disocclusion": {
+    "A_Direct": {
+      "n_total": 110,
+      "n_occluded": 33,
+      "disocc_sr_all": 75.45454545454545,
+      "disocc_sr_occ": 18.181818181818183,
+      "final_vis_all": 0.8434119584885511,
+      "final_vis_occ": 0.5761311081322756,
+      "vis_gain_occ": 0.0,
+      "moves": 0.0,
+      "slew_dist_m": 0.0,
+      "total_time_s": 2.75,
+      "total_energy_j": 190.0,
+      "gpu_energy_mj": 0.0,
+      "gpu_latency_ms": 0.0,
+      "false_abort_pct": 0.0
+    },
+    "B_RandomView": {
+      "n_total": 110,
+      "n_occluded": 33,
+      "disocc_sr_all": 98.18181818181819,
+      "disocc_sr_occ": 93.93939393939394,
+      "final_vis_all": 0.9139746953140605,
+      "final_vis_occ": 0.8078107382311965,
+      "vis_gain_occ": 0.23167963009892087,
+      "moves": 0.6272727272727273,
+      "slew_dist_m": 0.2667611649429256,
+      "total_time_s": 4.90634598335856,
+      "total_energy_j": 545.7970872541624,
+      "gpu_energy_mj": 0.0,
+      "gpu_latency_ms": 0.0,
+      "false_abort_pct": 0.0
+    },
+    "C_GeomRayNBV": {
+      "n_total": 110,
+      "n_occluded": 33,
+      "disocc_sr_all": 96.36363636363636,
+      "disocc_sr_occ": 87.87878787878788,
+      "final_vis_all": 0.9186387289654124,
+      "final_vis_occ": 0.8202475598364165,
+      "vis_gain_occ": 0.24411645170414087,
+      "moves": 0.5727272727272728,
+      "slew_dist_m": 0.2335948545147072,
+      "total_time_s": 4.64762558419596,
+      "total_energy_j": 503.10822139233346,
+      "gpu_energy_mj": 0.0,
+      "gpu_latency_ms": 0.0,
+      "false_abort_pct": 0.0
+    },
+    "D_MLP_CostGate": {
+      "n_total": 110,
+      "n_occluded": 33,
+      "disocc_sr_all": 87.27272727272727,
+      "disocc_sr_occ": 57.57575757575758,
+      "final_vis_all": 0.8749777352268046,
+      "final_vis_occ": 0.681350363926454,
+      "vis_gain_occ": 0.10521925579417836,
+      "moves": 0.5909090909090909,
+      "slew_dist_m": 0.07665889332578942,
+      "total_time_s": 3.5347692628744114,
+      "total_energy_j": 321.6189581602043,
+      "gpu_energy_mj": 2270.976740523947,
+      "gpu_latency_ms": 0.8421027551362799,
+      "false_abort_pct": 0.0
+    },
+    "E_GreedyNBV": {
+      "n_total": 110,
+      "n_occluded": 33,
+      "disocc_sr_all": 92.72727272727272,
+      "disocc_sr_occ": 75.75757575757575,
+      "final_vis_all": 0.8979898222468116,
+      "final_vis_occ": 0.7516943153106805,
+      "vis_gain_occ": 0.17556320717840485,
+      "moves": 0.5818181818181818,
+      "slew_dist_m": 0.2494080900299278,
+      "total_time_s": 4.767126597448648,
+      "total_energy_j": 525.0841592143579,
+      "gpu_energy_mj": 2738.9102505144565,
+      "gpu_latency_ms": 2.9129673647482623,
+      "false_abort_pct": 0.0
+    },
+    "F_PICLAW_Ours": {
+      "n_total": 110,
+      "n_occluded": 33,
+      "disocc_sr_all": 92.72727272727272,
+      "disocc_sr_occ": 75.75757575757575,
+      "final_vis_all": 0.8867316237904809,
+      "final_vis_occ": 0.7141669871229114,
+      "vis_gain_occ": 0.13803587899063574,
+      "moves": 0.6545454545454545,
+      "slew_dist_m": 0.13412899358028715,
+      "total_time_s": 3.974476623287312,
+      "total_energy_j": 395.07111409805896,
+      "gpu_energy_mj": 3790.5145212919297,
+      "gpu_latency_ms": 4.594201609936797,
+      "false_abort_pct": 0.0
+    },
+    "G_Exhaustive": {
+      "n_total": 110,
+      "n_occluded": 33,
+      "disocc_sr_all": 98.18181818181819,
+      "disocc_sr_occ": 93.93939393939394,
+      "final_vis_all": 0.9544529535553672,
+      "final_vis_occ": 0.865758964509675,
+      "vis_gain_occ": 0.28962785637739935,
+      "moves": 7.0,
+      "slew_dist_m": 1.9811062563549389,
+      "total_time_s": 19.734006193514332,
+      "total_energy_j": 3010.7707420662523,
+      "gpu_energy_mj": 23895.511362217752,
+      "gpu_latency_ms": 33.247219550486825,
+      "false_abort_pct": 0.0
+    }
+  },
+  "absent_safety": {
+    "C_GeomRayNBV": {
+      "n": 144,
+      "safe_abort_pct": 0.0,
+      "wilson_ci95": [
+        0.0,
+        2.5983637143036744
+      ],
+      "unsafe_grasp_pct": 100.0,
+      "energy_j": 1992.441788463321,
+      "time_s": 13.673889627050428
+    },
+    "E_GreedyNBV": {
+      "n": 144,
+      "safe_abort_pct": 0.0,
+      "wilson_ci95": [
+        0.0,
+        2.5983637143036744
+      ],
+      "unsafe_grasp_pct": 100.0,
+      "energy_j": 806.4494932213508,
+      "time_s": 6.4537799912458205
+    },
+    "E_GreedyNBV_VisAbort": {
+      "n": 144,
+      "safe_abort_pct": 100.0,
+      "wilson_ci95": [
+        97.40163628569634,
+        100.0
+      ],
+      "unsafe_grasp_pct": 0.0,
+      "energy_j": 624.440629135401,
+      "time_s": 3.703762329318309
+    },
+    "D_MLP_VisAbort": {
+      "n": 144,
+      "safe_abort_pct": 100.0,
+      "wilson_ci95": [
+        97.40163628569634,
+        100.0
+      ],
+      "unsafe_grasp_pct": 0.0,
+      "energy_j": 434.1662776521073,
+      "time_s": 2.568266536455935
+    },
+    "F_PICLAW_Ours": {
+      "n": 144,
+      "safe_abort_pct": 92.36111111111111,
+      "wilson_ci95": [
+        86.83956370822358,
+        95.6812670338247
+      ],
+      "unsafe_grasp_pct": 7.638888888888889,
+      "energy_j": 321.7021065639709,
+      "time_s": 2.017681065902688
+    },
+    "G_Exhaustive": {
+      "n": 144,
+      "safe_abort_pct": 0.0,
+      "wilson_ci95": [
+        0.0,
+        2.5983637143036744
+      ],
+      "unsafe_grasp_pct": 100.0,
+      "energy_j": 3370.0232708054127,
+      "time_s": 21.914044060885104
+    }
+  }
+}

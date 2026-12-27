@@ -1,0 +1,17 @@
+[PASS] test_conformal_finite_sample_guarantee
+[PASS] test_composite_abort_rule (Monte Carlo unsafe rate 0.052)
+[PASS] test_physics_3d_voxel_and_adaptive_grasp (vis=0.392, adaptive_z=0.105m)
+[PASS] PICLAWWorldModel(Full) params=252,646
+[PASS] PICLAWWorldModel(NoPhys3D) params=236,006
+[PASS] PICLAWWorldModel(NoGRU) params=174,438
+[PASS] PICLAWWorldModel(M1) params=214,754
+[PASS] SimpleMLPVisibilityPredictor
+[PASS] test_energy_meter (arm_step=4.461J, gpu_call=0.0003J)
+[PASS] test_gripper_turns_only_for_wide_objects
+[PASS] test_v7_continuous_ray_offset_steep_vs_side (top=0.0000m, steep=0.0103m, side=0.0220m, cup_z=0.034m)
+[PASS] test_v7_short_object_grasp_z_and_bowl_rim_grasp (can_z=0.018m, bowl_x=-0.066m)
+[PASS] test_v7_orthogonal_retry_includes_far_views ([4, 5, 3, 6, 7, 1, 2])
+[PASS] test_v7_triangulation_azimuth_bonus (cam4=0.949, cam5=0.949, cam3=0.000)
+[PASS] test_v7_real_ycbv_has_belief_current_guard
+
+ALL 11 V7 CORE + REGRESSION UNIT TESTS PASSED!

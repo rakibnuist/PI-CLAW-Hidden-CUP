@@ -1,0 +1,211 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.62in,top=0.58in,bottom=0.58in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{caption}
+
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}
+\setlength{\columnsep}{0.22in}
+\setlength{\parskip}{2pt}
+\titlespacing*{\section}{0pt}{6pt}{2.5pt}
+\titlespacing*{\subsection}{0pt}{4pt}{1.5pt}
+\titleformat{\section}{\large\bfseries\color{blue!40!black}}{\thesection.}{0.4em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.4em}{}
+\captionsetup{font=footnotesize,labelfont=bf,skip=3pt}
+\setlist[itemize]{leftmargin=1.1em,itemsep=1pt,topsep=1.5pt,parsep=0pt}
+
+\newtheorem{theorem}{Theorem}
+
+\begin{document}
+
+\twocolumn[{
+\begin{center}
+  {\LARGE\bfseries Physics-Informed Cost-Bounded Active Perception and Conformal Safe-Abort\\[2pt] for Occluded Robotic Manipulation (The Hidden CUP Problem)}\\[4pt]
+  {\normalsize Abdullah Al Rakib (\textit{Du Guangzhi}, 202651200012), Riaz (202651200015), Sewwandi (202651200005), Kashmeri (202651200016), Bichi (202651200014)}\\[1pt]
+  {\small School of Computer Science, Nanjing University of Information Science \& Technology (NUIST) \;\textbar\; Frontiers and Practice in Computer Science — PhD Seminar Final Team Project}
+\end{center}
+\vspace{2pt}
+\hrule
+\vspace{5pt}
+}]
+
+\section{Observation, abstraction and gap}
+\textbf{Everyday observation.} Autonomous robotic manipulators operating in cluttered physical workspaces—ranging from kitchen countertops to automated Self-Driving Laboratories (SDLs)—frequently fail to retrieve a target vessel (cup or beaker) hidden behind foreground objects. Blindly reaching from a fixed camera viewpoint causes occluder collisions, exhaustively scanning every reachable viewpoint wastes actuator energy and cycle time, and attempting to grasp a target that has been removed ($E=0$) triggers hazardous empty-workspace impacts.
+
+\textbf{Competing explanations.} A high failure rate under occlusion is a symptom, not a diagnosis. Five distinct causal mechanisms could explain observed failures: (i)~\emph{geometric occlusion} (line-of-sight blocked by foreground obstacles), (ii)~\emph{sensor noise and depth dropouts} (structured-light RGB-D holes corrupting 3D localization), (iii)~\emph{cost-blind viewpoint scheduling} (excessive arm slewing without accounting for electromechanical and GPU power), (iv)~\emph{absent-target hallucination} (no calibrated stopping rule when the target is missing), and (v)~\emph{mechanical kinematic limits} (object width exceeding gripper jaw clearance). Our pilot isolates (i)--(iv) while explicitly documenting (v) as a physical failure boundary.
+
+\textbf{Scientific abstraction.} Abstracting away the specific vessel and table yields \emph{Energy-Bounded Sequential Bayesian Experimental Design under Partial Observability}: a mobile sensing agent with limited viewpoints $c_t \in \mathcal{C}$ must select informative measurements sequentially under coupled physical actuation and compute costs while deciding whether to act (grasp) or abstain (safe abort) under uncertainty about latent target existence $E \in \{0,1\}$.
+
+\textbf{Evidence from literature.} Recent 2025--2026 active-grasping works—ZeroGrasp (Iwase et al., CVPR 2025), VISO-Grasp (Shi et al., IROS 2025), GraspView (Wang et al., 2025), ActiveGrasp (Lei et al., CVPR 2026), and DiNBV-Grasp (Xie et al., ECCV 2026)—substantially improve multi-view disocclusion via shape completion, vision-language priors, or differentiable volumetric uncertainty. However, publisher-verified auditing of these methods reveals two persistent gaps: (1)~they are \emph{energy-blind}, ignoring coupled GPU inference energy and real rigid-body joint-actuation energy, and (2)~they lack \emph{distribution-free finite-sample safety guarantees} when targets are absent, unlike Split Conformal Risk Control (Angelopoulos et al., ICLR 2024) and language-level abstention (KnowNo, Ren et al., CoRL 2023).
+
+\textbf{Stage-2 GO / REFINE / STOP decision.} Auditing our earlier Stage-1 prototype (v4.1, single occluder, ManiSkill~3) exposed four scientific flaws: (a)~a synthetic proxy torque formula rather than physics-engine joint forces, (b)~parity between our world model (95.0\%) and a shallow MLP (95.3\%) under trivial single-box occlusion, (c)~an uncalibrated visibility <0.03 abort heuristic, and (d)~inflated episode-level $t$-tests. Applying the course evidence-judgment framework, we executed \textbf{REFINE $\rightarrow$ GO}: we upgraded the benchmark to dual-occluder clutter with live NVML GPU + SAPIEN rigid-body joint-force metering, added a real-sensor RGB-D validation track (BOP YCB-Video), replaced heuristic stopping with Split Conformal Risk Control, and froze a narrowed, testable doctoral pilot question.
+
+\section{Hypothesis and AI-enabled mechanism}
+\textbf{Falsifiable hypothesis.} \emph{If a physics-informed recurrent ensemble world model (\textbf{PI-CLAW}, $X$) fuses online 3D voxel ray-visibility priors with epistemic uncertainty and Split Conformal existence calibration inside a cost-bounded viewpoint gate ($Y$), then under multi-occluder RGB-D clutter and missing-target stress ($C$), the robot reduces coupled GPU + joint energy by $\ge 25\%$ relative to exhaustive scanning without losing grasp success and bounds absent-target unsafe grasps at $\le \delta = 5\%$ ($Z$)—while failing predictably when geometric distribution shift breaks calibration exchangeability or object geometry exceeds gripper jaw width.}
+
+\textbf{Three roles of AI for Science.} Rather than using AI merely as a coding assistant (logged separately in \texttt{AI\_Use\_Log.md}), PI-CLAW places AI directly inside the scientific loop: (1)~\emph{AI for Prediction}—forecasting unseen-viewpoint physical visibility $(\hat{\mu}_{\text{vis}}, \hat{\sigma}_{\text{vis}})$ and existence posterior $\hat{p}_{\text{exist}}$ from partial RGB-D histories; (2)~\emph{AI for Decision}—trading off predicted information gain against measured actuation/compute cost and invoking conformal safe abort; and (3)~\emph{AI for Discovery}—isolating when physics priors + recurrence outperform shallow ML or pure geometry and how distribution shift governs conformal safety.
+
+\textbf{Learned mechanism, budget, and decision rule.} PI-CLAW (\texttt{PICLAWWorldModel}, \textbf{252,646 parameters}) takes at step $t \le T_{\max}=4$ the current noisy RGB-D frame, segmentation mask (\texttt{CupBoxSegNet}), and a persistent $24\times 30\times 12$ 3D voxel occupancy grid updated by ray-carving. A 16-D physics-informed ray-visibility and shadow-disocclusion vector $\phi_{\text{3D}}(c)$ is concatenated with compact visual embeddings and fed into a $M=5$ member recurrent GRU ensemble trained on 240 disjoint scenes. At each unvisited viewpoint $c$, the policy maximizes cost-bounded UCB utility:
+\begin{equation}
+c_{t+1}^* = \arg\max_{c \notin \mathcal{V}_t} \Big[\hat{\mu}_{\text{vis}}(c) + \beta \hat{\sigma}_{\text{vis}}(c) - \alpha_t \hat{t}(c) - \alpha_e \hat{E}(c)\Big],
+\end{equation}
+with frozen weights $(\beta{=}0.35, \alpha_t{=}0.08, \alpha_e{=}0.0022)$. Coupled embodied energy integrates live NVML GPU energy and real SAPIEN joint forces $\tau_j$:
+\begin{equation}
+E_{\text{total}} = \sum_k E_{\text{gpu}}^{(k)} + \int \Big(P_{\text{idle}} + \sum_{j=1}^7 \frac{|\tau_j \dot{q}_j|}{\eta_{\text{drive}}} + R_w \sum_{j=1}^7 \tau_j^2\Big) dt.
+\end{equation}
+\textbf{Conformal Safe-Abort (Theorem 1).} On a disjoint calibration set of $n_{\text{cal}}$ absent scenes ($E{=}0$), let $s_i = \max(\hat{p}_{\text{exist},i}, \hat{v}_i)$ be the non-conformity score and set $\hat{\lambda} = s_{(\lceil (n_{\text{cal}}+1)(1-\delta)\rceil)}$. Aborting whenever $s_{\text{test}} \le \hat{\lambda}$ guarantees $\Pr(\text{Unsafe Grasp}\mid E{=}0) \le \frac{\lfloor (n_{\text{cal}}+1)\delta\rfloor}{n_{\text{cal}}+1} \le \delta$ under exchangeability (Angelopoulos et al., 2024).
+
+\textbf{Non-AI alternatives, matched controls, and novelty.} We compare PI-CLAW against five non-AI baselines (\texttt{A\_Direct}, \texttt{B\_AlwaysTop}, \texttt{C\_RandomView}, \texttt{D\_GeomRayNBV} using pure 3D ray-casting without learning, and \texttt{I\_Exhaustive\_GateOFF}), a shallow non-recurrent ML control (\texttt{F\_MLP\_CostGate}), an uncertainty-only NBV (\texttt{E\_UncertNBV}), a greedy world-model planner (\texttt{G\_GreedyNBV}), and ten single-component matched mechanism-off controls (\texttt{wo\_Phys3D\_Prior}, \texttt{wo\_GRU\_Recurrence}, \texttt{wo\_Ensemble\_M1}, \texttt{wo\_UCB\_Beta0}, \texttt{wo\_Energy\_Term}, \texttt{wo\_Time\_Term}, \texttt{wo\_Adaptive3D\_Grasp}, \texttt{wo\_Ortho\_Retry}, \texttt{VisOnly\_Abort}). Compared with VISO-Grasp (IROS 2025) and ActiveGrasp (CVPR 2026), PI-CLAW uniquely unites a lightweight 252K-parameter physics-informed GRU ensemble with real coupled NVML+torque energy gating and finite-sample conformal absent-target safety.
+
+\section{Predeclared pilot protocol}
+\textbf{Scenarios and stress conditions.} Five predeclared scenarios test primary performance and stress boundaries:
+\begin{itemize}
+  \item \textbf{S1 (Primary Paired Benchmark):} ManiSkill~3 / SAPIEN 7-DoF Franka Panda, dual foreground occluders (\texttt{box\_1}, \texttt{box\_2}), 5 seen YCB objects, 3 occlusion strata (low/moderate/high), 3\,mm depth noise, 8 viewpoints, $T_{\max}{=}4$, 5 held-out seeds $\times 60$ scenes $= 300$ episodes/method ($2,700$ paired episodes across 9 methods).
+  \item \textbf{S2 (Zero-Shot Unseen OOD Stress):} 5 strictly unseen YCB objects (\texttt{006\_mustard\_bottle}, \texttt{004\_sugar\_box}, \texttt{024\_bowl}, \texttt{025\_mug}, \texttt{007\_tuna\_fish\_can}), seed 777 ($n{=}75$/method).
+  \item \textbf{S3 (Depth-Noise Stress):} Gaussian depth noise sweep $\sigma_d \in \{0, 3, 6, 10\}\,\text{mm}$ ($n{=}30$/level).
+  \item \textbf{S4 (Absent-Target Shift \& Recovery Stress):} $n{=}150$ absent scenes ($E{=}0$) testing both stale pre-shift $\hat{\lambda}{=}0.0004$ and 60-trial post-shift recalibrated $\hat{\lambda}{=}0.0131$, plus $n{=}60$ present scenes ($E{=}1$) checking false-abort rate.
+  \item \textbf{S5 (Real-Sensor Stress — BOP YCB-Video):} 12 real Asus Xtion Pro Live scenes (\texttt{000048--000059}, 900 real $640{\times}480$ RGB-D frames, 3--6 physical distractors, genuine $8.4\%$--$31.0\%$ [mean $17.4\%$] missing-depth dropouts), strict 3-fold scene-disjoint CV ($n{=}110$ present, $n{=}144$ absent), live local NVIDIA RTX~3050 NVML telemetry.
+\end{itemize}
+
+\textbf{Split hygiene and anti-leakage.} All splits are strictly disjoint: SegNet train (1000--1359) and val (1360--1449), world-model train (2000--2239), conformal calibration ($n_{\text{cal}}{=}60$ absent scenes in sim; $n_{\text{cal}}{=}24$/fold in real YCB-Video), and held-out evaluation seeds (42, 107, 256, 512, 999). All hyperparameters were frozen before held-out runs; every method receives identical paired scene traces and zero access to unvisited views.
+
+\textbf{Predeclared metrics and failure conditions.} Primary metrics: lift/disocclusion success rate (SR), total coupled energy (J), wall-clock/sim time (s), occluder collision rate (\%), safe-abort rate (\%) with Wilson 95\% CI, false-abort rate (\%), and offline world-model $R^2$/MAE/ECE/Brier. Predeclared failure conditions: (F1)~SR drops $>2\,\text{pp}$ below exhaustive scanning, (F2)~absent-target unsafe grasp exceeds $\delta{=}5\%$, or (F3)~mechanism-off controls match full PI-CLAW across both sim and real sensors.
+
+\textbf{Model boundaries and assumptions.} ManiSkill~3 uses rigid-body contact without liquid sloshing or transparent-glass refraction. Real BOP YCB-Video validates real camera optics, depth dropouts, live hardware NVML GPU energy, and Theorem~1 conformal safety, but replays pre-recorded multi-view camera trajectories with an analytical arm-slew energy model rather than closed-loop physical gripper contact friction. All claims remain bounded within these limits.
+
+\section{Results and evidence}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{../paper_figures_v5/fig1_main_9method_benchmark.pdf}
+  \caption{\textbf{ManiSkill 3 Paired Benchmark (S1, 5 seeds, 2,700 eps).} PI-CLAW matches or exceeds exhaustive scanning in lift SR ($94.0\pm 5.0\%$ vs.\ $93.3\%$) with $0.0\%$ collisions while reducing real coupled energy by $31.5\%$ ($p{=}1.23{\times}10^{-7}$).}
+  \label{fig:main_sim}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \caption{ManiSkill 3 Paired 5-Seed Results (S1, $n{=}300$/method) \& Paired Seed-Level Tests vs.\ \texttt{H\_PICLAW\_Ours}}
+  \label{tab:sim_main}
+  \scriptsize
+  \setlength{\tabcolsep}{3.2pt}
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{lccccc}
+    \toprule
+    \textbf{Method} & \textbf{SR (\%)} & \textbf{$\Delta$SR (pp)} & \textbf{Energy (J)} & \textbf{Time (s)} & \textbf{Coll (\%)} \\
+    \midrule
+    \texttt{A\_Direct} & $19.3\pm 12.1$ & $+74.7$ & $196.1$ & $2.83$ & $0.0$ \\
+    \texttt{B\_AlwaysTop} & $85.0\pm 6.7$ & $+9.0^*$ & $233.6$ & $3.13$ & $0.3$ \\
+    \texttt{C\_RandomView} & $44.7\pm 27.6$ & $+49.3$ & $255.2$ & $3.35$ & $0.3$ \\
+    \texttt{D\_GeomRayNBV} & $95.0\pm 4.3$ & $-1.0$ & $237.8$ & $3.13$ & $0.0$ \\
+    \texttt{E\_UncertNBV} & $84.0\pm 12.3$ & $+10.0$ & $268.7$ & $3.64$ & $0.0$ \\
+    \texttt{F\_MLP\_CostGate} & $95.3\pm 2.4$ & $-1.3$ & $237.3$ & $3.14$ & $0.0$ \\
+    \texttt{G\_GreedyNBV} & $93.3\pm 5.0$ & $+0.7$ & $249.6$ & $3.29$ & $0.0$ \\
+    \textbf{\texttt{H\_PICLAW\_Ours}} & $\mathbf{94.0\pm 5.0}$ & \textbf{ref.} & $\mathbf{239.2}$ & $\mathbf{3.14}$ & $\mathbf{0.0}$ \\
+    \texttt{I\_Exhaustive} & $93.3\pm 4.3$ & $+0.7$ & $349.1^\dagger$ & $4.66^\dagger$ & $0.0$ \\
+    \bottomrule
+  \end{tabular}}
+  \vspace{1pt}
+  {\tiny $^*p{=}0.0063$ (paired $t$); $^\dagger p{=}1.23{\times}10^{-7}$ ($-31.5\%$ energy, $-32.6\%$ time vs.\ Exhaustive; $d_z{=}-37.4$). All active methods had $0.0\%$ false abort on S1.}
+\end{table}
+
+\subsection{Evidence (Observed Quantitative Findings)}
+\textbf{1. Primary paired ManiSkill 3 benchmark (S1).} Held-out \texttt{CupBoxSegNet} reached 0.9872 target IoU and 0.9986 box IoU. Across 5 independent seeds (Table~\ref{tab:sim_main}, Fig.~\ref{fig:main_sim}), \texttt{H\_PICLAW\_Ours} achieved $\mathbf{94.0 \pm 5.0\%}$ lift SR (87.0\% low, 100.0\% moderate, 95.0\% high), 0.0\% collisions, 0.0\% false aborts, 3.14 s time, and $\mathbf{239.2\,\text{J}}$ real energy (2.7 J NVML GPU + 45.1 J slew + 191.4 J grasp). Compared against \texttt{I\_Exhaustive\_GateOFF}, PI-CLAW achieved higher SR (+0.7 pp, $p{=}0.59$) while cutting real energy by \textbf{31.5\%} ($-109.9\,\text{J}$, paired $t{=}-83.6$, $p{=}1.23{\times}10^{-7}$) and time by \textbf{32.6\%} ($p{=}8.20{\times}10^{-8}$). It outperformed \texttt{B\_AlwaysTop} by $+9.0\,\text{pp}$ ($p{=}0.0063$) and \texttt{G\_GreedyNBV} by $-4.2\%$ energy ($p{=}4.32{\times}10^{-4}$). Importantly, on clean seen simulation scenes, \texttt{D\_GeomRayNBV} (95.0\%) and \texttt{F\_MLP\_CostGate} (95.3\%) achieved statistically indistinguishable SR ($p{>}0.37$)—a critical negative nuance investigated below via mechanism checks and real-sensor stress.
+
+\begin{table}[t]
+  \centering
+  \caption{Mechanism Check: Offline World-Model Accuracy (Sim S1 vs.\ Real BOP YCB-Video S5) \& Conformal Safety (S4 \& S5)}
+  \label{tab:mech_real}
+  \scriptsize
+  \setlength{\tabcolsep}{3.0pt}
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{lcccc}
+    \toprule
+    \textbf{Model / Ablation} & \textbf{Sim $R^2$} & \textbf{Sim Brier} & \textbf{Real $R^2$} & \textbf{Real Brier} \\
+    \midrule
+    \textbf{\texttt{PICLAW\_Full} (252K)} & \textbf{0.889} & \textbf{0.0075} & \textbf{0.939} & \textbf{0.0077} \\
+    \texttt{Ablation\_NoPhys3D} & 0.781 & 0.0088 & 0.920 & 0.0080 \\
+    \texttt{Ablation\_NoGRU} & 0.774 & 0.0117 & 0.911 & 0.0193 \\
+    \texttt{Ablation\_M1} ($M{=}1$) & 0.868 & 0.0086 & 0.935 & 0.0131 \\
+    \texttt{SimpleMLP\_Baseline} & 0.706 & 0.0352 & \textbf{0.270} & \textbf{0.1291} \\
+    \texttt{Real3D\_VoxelRayPrior} & 0.411 & --- & \textbf{$-$0.934} & --- \\
+    \midrule
+    \textbf{Absent-Target Safety ($E{=}0$)} & \textbf{Safe Abort} & \textbf{Unsafe} & \textbf{Energy (J)} & \textbf{Bound $\delta$} \\
+    \midrule
+    Sim Pre-Shift Stale ($\hat{\lambda}{=}0.0004$) & 44.0\% & 56.0\% & 163.9 & Violated \\
+    \textbf{Sim Post-Recal ($\hat{\lambda}{=}0.0131$)} & \textbf{98.0\%} & \textbf{2.0\%} & \textbf{52.4} & $\mathbf{\le 4.92\%}$ \\
+    Sim \texttt{D\_GeomRayNBV} (No Abort) & 0.0\% & 100.0\% & 358.7 & Violated \\
+    \textbf{Real YCB-V \texttt{PICLAW} ($n{=}144$)} & \textbf{98.6\%} & \textbf{1.4\%} & \textbf{191.1} & $\mathbf{\le 5.00\%}$ \\
+    Real YCB-V \texttt{Greedy+VisAbort} & 100.0\% & 0.0\% & 710.6 & Heuristic \\
+    Real YCB-V \texttt{Exhaustive} & 0.0\% & 100.0\% & 3534.6 & Violated \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\textbf{2. Mechanism checks (offline \& online ablations, depth noise).} Table~\ref{tab:mech_real} reveals why PI-CLAW's architecture matters once conditions move beyond clean seen scenes. In ManiSkill~3 offline prediction, \texttt{PICLAW\_Full} wins every metric ($R^2{=}0.889$, MAE $0.0895$, ECE $0.0085$, Brier $0.0075$), beating \texttt{NoPhys3D} ($R^2{=}0.781$), \texttt{NoGRU} ($0.774$), \texttt{M1} ($0.868$), \texttt{SimpleMLP} ($0.706$), and pure geometry ($0.411$). In online single-component policy ablations ($n{=}60$/variant), \texttt{Full\_PICLAW} reaches 95.0\% SR and \emph{every} removed component degrades SR: -6.7 pp without Adaptive 3D Grasp (88.3\%, collision rises to 1.7\%), -3.3 pp without Phys3D prior / GRU / Ensemble / Energy term (91.7\%), and -1.7 pp without UCB / Time / Ortho retry (93.3\%). Under depth-noise stress (S3), SR remains 96.7\% at 0/3/6 mm and 93.3\% (0.0\% collision) at severe 10 mm noise.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{../paper_figures_v5/fig6_real_ycbv_validation.pdf}
+  \caption{\textbf{Real-Sensor Validation (S5, BOP YCB-Video Asus Xtion Pro Live, live RTX~3050 NVML).} Under genuine $17.4\%$ missing-depth dropouts, pure geometry ($R^2{=}-0.934$) and SimpleMLP ($R^2{=}0.270$) collapse, while PI-CLAW achieves $R^2{=}0.939$ and $98.6\%$ conformal safe abort at $191.1\,\text{J}$ ($-94.6\%$ vs.\ exhaustive).}
+  \label{fig:real_ycb}
+\end{figure}
+
+\textbf{3. Stress tests, real-sensor validation, and explicit failure cases (S2, S4, S5).}
+\begin{itemize}
+  \item \emph{Zero-Shot Unseen Objects (S2, $n{=}75$/method):} \texttt{H\_PICLAW\_Ours} leads all methods at 38.7\% SR (239.4 J), achieving 66.7\% on \texttt{024\_bowl} and \texttt{025\_mug}, 33.3\% on \texttt{006\_mustard\_bottle}, and 26.7\% on \texttt{007\_tuna\_fish\_can}, but \textbf{fails (0.0\% SR)} on \texttt{004\_sugar\_box}.
+  \item \emph{Conformal Shift-and-Recovery (S4, $n{=}150$ absent):} After fixing a \texttt{box\_2} clearance bug discovered on Seed~42, the stale pre-shift threshold ($\hat{\lambda}{=}0.0004$) broke exchangeability and dropped safe abort to \textbf{44.0\%} (32.7\% collision, 163.9 J). Recalibrating on $n_{\text{cal}}{=}60$ disjoint post-shift absent scenes ($\hat{\lambda}{=}0.0131$, \emph{zero neural-weight retraining}) restored \textbf{98.0\% Safe Abort} (Wilson 95\% CI [94.3\%, 99.3\%], 2.0\% $\le 4.92\%$ Theorem~1 bound), 1.3\% collision, \textbf{52.4\,J} (lowest of all methods), and \textbf{0.0\% false abort} on $n{=}60$ present scenes (93.3\% SR).
+  \item \emph{Real BOP YCB-Video (S5, 12 real scenes, 900 frames, Fig.~\ref{fig:real_ycb}):} Under genuine Asus Xtion structured-light depth dropouts (8.4\%--31.0\%), pure 3D geometry collapses completely ($R^2{=}\mathbf{-0.934}$) and \texttt{SimpleMLP} collapses to $R^2{=}\mathbf{0.270}$ (0.1291 Brier, $16.8\times$ worse than PI-CLAW), whereas \texttt{PICLAW\_Full} achieves $R^2{=}\mathbf{0.939}$ and 0.0077 Brier. Across $n{=}144$ real absent trials, PI-CLAW verifies Theorem~1 with \textbf{98.6\% Safe Abort} ([95.1\%, 99.6\%], 1.4\% $\le 5.0\%$), 0.9\% false abort, and \textbf{191.1\,J} (-94.6\% vs.\ Exhaustive 3,534.6 J, -73.1\% vs.\ \texttt{GreedyNBV+VisAbort} 710.6 J), with live RTX~3050 NVML GPU energy of 2.62 J. On real occluded present objects, PI-CLAW raises disocclusion SR by +45.4 pp over direct viewing (18.2\% $\rightarrow$ 63.6\%) at lowest active energy (349.4 J, 0.102 m slew).
+\end{itemize}
+
+\subsection{Interpretation and Alternative Explanations}
+Separating evidence from interpretation clarifies \emph{when} PI-CLAW's learned world model actually adds value:
+\begin{itemize}
+  \item \emph{Why did \texttt{GeomRayNBV} and \texttt{SimpleMLP} match PI-CLAW's SR on S1 but collapse on S5?} On clean simulated scenes (S1), binary depth maps have zero structured-light missing holes, so single-frame heuristics and pure ray-casting can guess one good viewpoint. On real Asus Xtion frames (S5), $17.4\%$ missing depth holes corrupt ray-carving ($R^2{=}-0.934$) and 3--6 distractors break memoryless MLPs ($R^2{=}0.270$). Only fusing the 3D physics prior with recurrent GRU state preserves calibration (0.0077 Brier) and enables early conformal abort (191.1 J vs.\ 710.6 J for \texttt{VisAbort}).
+  \item \emph{Alternative explanation for S2 \texttt{004\_sugar\_box} failure (0.0\% SR):} Inspection confirms the target was disoccluded cleanly, but its 90 mm wide axis exceeds the Franka Panda gripper's 80 mm jaw clearance—a mechanical kinematic bottleneck rather than an active-perception failure.
+  \item \emph{Alternative explanation for S4 conformal shift:} The 44.0\% pre-shift drop confirms a known theoretical boundary of Split Conformal Risk Control (Angelopoulos et al., 2024): finite-sample guarantees hold only when calibration and deployment environments remain exchangeable, and recover rapidly (98.0\%) once recalibrated on 60 fresh trials.
+\end{itemize}
+
+\section{Scientific claim and transfer}
+\textbf{Calibrated scientific claim.} Within the evaluated multi-view RGB-D tabletop benchmarks (ManiSkill~3 dual-occluder physics simulation and real Asus Xtion Pro Live BOP YCB-Video clutter), fusing a persistent 3D voxel ray-visibility prior with a lightweight recurrent GRU ensemble and Split Conformal Risk Control reduces coupled actuation+GPU energy by $31.5\%$ (sim) to $94.6\%$ (real absent targets) relative to exhaustive scanning while maintaining $\le \delta{=}5\%$ absent-target unsafe-grasp risk whenever calibration exchangeability holds. We \emph{do not} claim real physical gripper deployment, universal zero-shot grasping across arbitrary object widths, or handling of transparent/refractive glassware without further hardware validation.
+
+\textbf{Cross-domain transfer hypothesis (not yet demonstrated).} The transferable scientific principle is not ``cup grasping,'' but \emph{physics-grounded cost-bounded active information gathering with distribution-free conformal abstention}:
+\begin{itemize}
+  \item \emph{Self-Driving Wet-Labs (SDLs):} Manipulators inspecting occluded reagent racks share the same coupled energy/throughput cost and catastrophic absent-vessel risk, but differ in glass transparency, liquid sloshing, and specular reflections.
+  \item \emph{Warehouse bin-picking \& orbital/surgical inspection:} Mobile sensors trade travel/power cost against epistemic uncertainty and false-intervention risk, but face deformable anatomy or microgravity dynamics absent from our tabletop model.
+\end{itemize}
+
+\textbf{Proposed second-domain experiment \& revised team research plan.} Next, we will: (1)~\emph{Second-domain pilot}—test PI-CLAW's conformal active-sensing gate on an optical/tactile transparent-vial benchmark in an SDL bench setup (measuring refractive depth failure vs.\ multimodal fusion); (2)~\emph{Adaptive Conformal Inference (ACI)}—replace static calibration with online quantile tracking so geometric layout shifts auto-recover without a 60-trial offline recalibration pause; and (3)~\emph{Physical 7-DoF arm deployment \& NAS}—search lightweight edge architectures for sub-5\,ms closed-loop execution on a physical manipulator.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{../paper_figures_v5/fig4_conformal_safe_abort_stress.pdf}
+  \caption{\textbf{Conformal Shift-and-Recovery (S4, $n{=}150$ absent).} Stale pre-shift $\hat{\lambda}{=}0.0004$ drops safe abort to $44.0\%$; 60-trial recalibration ($\hat{\lambda}{=}0.0131$, zero retraining) restores $98.0\%$ Safe Abort ($2.0\% \le 4.92\%$) at $52.4\,\text{J}$ with $0.0\%$ false abort.}
+  \label{fig:conformal_shift}
+\end{figure}
+
+\vspace{4pt}
+\noindent{\normalsize\bfseries\color{blue!40!black} Team Contributions}\\[3pt]
+\noindent\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lp{5.8cm}@{}}
+  \toprule
+  \textbf{Member (ID)} & \textbf{Key Contributions} \\
+  \midrule
+  \textbf{Abdullah Al Rakib} (\textit{202651200012}) & Team Lead: abstraction, PI-CLAW world model, Conformal Theorem~1, real BOP YCB-Video validation, final report synthesis. \\
+  \textbf{Riaz} (\textit{202651200015}) & ManiSkill~3 \texttt{HiddenCupLab-v5} env, 5 non-AI baselines, multi-seed Colab L4 runs \& raw episode log verification. \\
+  \textbf{Sewwandi} (\textit{202651200005}) & Verified 2015--2026 literature matrix (IROS'25 / CVPR'26 checks), \texttt{GO/REFINE/STOP} analysis \& AI4S transfer framing. \\
+  \textbf{Kashmeri} (\textit{202651200016}) & Offline \& 10 online controlled ablations, depth-noise/Pareto sweeps, paired seed-level statistics \& failure audit. \\
+  \textbf{Bichi} (\textit{202651200014}) & NVML + SAPIEN energy metering validation, unit tests (\texttt{TEST\_RESULTS.txt}), 7 figures, 8-slide deck \& peer-review sheet. \\
+  \bottomrule
+\end{tabular}}
+
+\vspace{4pt}
+\hrule
+\vspace{3pt}
+\noindent{\footnotesize\textbf{Supplement (separate files):} Runnable code (\texttt{src/}, \texttt{notebooks/}), unit-test verification (\texttt{supplement/TEST\_RESULTS.txt}), frozen seeds/config (\texttt{supplement/seeds\_and\_config.json}), 6 raw experimental CSVs (\texttt{supplement/raw\_csv/}, 2,700 paired episodes + real YCB-Video), \texttt{supplement/AI\_Use\_Log.md}, \texttt{supplement/Team\_Contributions.md}, verified reading matrix (\texttt{supplement/Reading\_Notes\_and\_References.md}), \texttt{supplement/Peer\_Review\_Checklist.md}, extended 7-page IEEE report (\texttt{report/Hidden\_CUP\_Class\_Project\_Report\_IEEE.pdf}), and 8-slide deck (\texttt{presentation/Hidden\_CUP\_Capstone\_8Slides\_v5.pptx}).}
+
+\end{document}

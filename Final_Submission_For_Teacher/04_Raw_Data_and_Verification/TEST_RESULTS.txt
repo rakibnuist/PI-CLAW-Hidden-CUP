@@ -1,0 +1,10 @@
+[PASS] test_conformal_finite_sample_guarantee
+[PASS] test_physics_3d_voxel_and_adaptive_grasp (vis=0.392, adaptive_z=0.096m)
+[PASS] PICLAWWorldModel(Full) params=252,646
+[PASS] PICLAWWorldModel(NoPhys3D) params=236,006
+[PASS] PICLAWWorldModel(NoGRU) params=174,438
+[PASS] PICLAWWorldModel(M1) params=214,754
+[PASS] SimpleMLPVisibilityPredictor
+[PASS] test_energy_meter (arm_step=4.461J, gpu_call=0.0004J)
+
+ALL V5 CORE UNIT TESTS PASSED!

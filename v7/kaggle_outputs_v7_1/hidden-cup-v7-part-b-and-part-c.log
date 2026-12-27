@@ -1,0 +1,927 @@
+[{"stream_name":"stderr","time":8.434520031,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":8.434564207,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":9.4488768,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.448923103,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.448950592,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.448955207000001,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.073891797,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.073951897,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.073960877,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.073964908,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":15.565058878,"data":"W: Skipping acquire of configured file 'main/source/Sources' as repository 'https://r2u.stat.illinois.edu/ubuntu noble InRelease' does not seem to provide it (sources.list entry misspelt?)\n"}
+,{"stream_name":"stderr","time":15.768597109,"data":"W: Skipping acquire of configured file 'main/source/Sources' as repository 'https://r2u.stat.illinois.edu/ubuntu noble InRelease' does not seem to provide it (sources.list entry misspelt?)\n"}
+,{"stream_name":"stderr","time":15.768627795,"data":"\n"}
+,{"stream_name":"stderr","time":15.768633699,"data":"W: Skipping acquire of configured file 'main/source/Sources' as repository 'https://r2u.stat.illinois.edu/ubuntu noble InRelease' does not seem to provide it (sources.list entry misspelt?)\n"}
+,{"stream_name":"stdout","time":19.928656433,"data":"Selecting previously unselected package vulkan-tools.\r\n"}
+,{"stream_name":"stdout","time":20.131187749,"data":"(Reading database ... \r(Reading database ... 5%\r(Reading database ... 10%\r(Reading database ... 15%\r(Reading database ... 20%\r(Reading database ... 25%\r(Reading database ... 30%\r(Reading database ... 35%\r(Reading database ... 40%\r(Reading database ... 45%\r(Reading database ... 50%\r(Reading database ... 55%\r(Reading database ... 60%\r(Reading database ... 65%\rSelecting previously unselected package vulkan-tools.\r\n"}
+,{"stream_name":"stdout","time":20.678627395,"data":"(Reading database ... \r(Reading database ... 5%\r(Reading database ... 10%\r(Reading database ... 15%\r(Reading database ... 20%\r(Reading database ... 25%\r(Reading database ... 30%\r(Reading database ... 35%\r(Reading database ... 40%\r(Reading database ... 45%\r(Reading database ... 50%\r(Reading database ... 55%\r(Reading database ... 60%\r(Reading database ... 65%\r(Reading database ... 70%\r(Reading database ... 75%\r(Reading database ... 80%\r(Reading database ... 70%\r(Reading database ... 75%\r(Reading database ... 80%\r(Reading database ... 85%\r(Reading database ... 90%\r(Reading database ... 95%\r(Reading database ... 85%\r(Reading database ... 90%\r(Reading database ... 95%\r(Reading database ... 100%\r(Reading database ... 130198 files and directories currently installed.)\r\n"}
+,{"stream_name":"stdout","time":20.683294131,"data":"Preparing to unpack .../vulkan-tools_1.3.275.0+dfsg1-1_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":20.692647821,"data":"Unpacking vulkan-tools (1.3.275.0+dfsg1-1) ...\r\n"}
+,{"stream_name":"stdout","time":20.856718492,"data":"Setting up vulkan-tools (1.3.275.0+dfsg1-1) ...\r\n"}
+,{"stream_name":"stdout","time":20.881518892,"data":"(Reading database ... 100%\r(Reading database ... 130198 files and directories currently installed.)\r\n"}
+,{"stream_name":"stdout","time":20.881540426,"data":"Preparing to unpack .../vulkan-tools_1.3.275.0+dfsg1-1_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":20.881545137,"data":"Unpacking vulkan-tools (1.3.275.0+dfsg1-1) ...\r\n"}
+,{"stream_name":"stdout","time":20.881548742,"data":"Setting up vulkan-tools (1.3.275.0+dfsg1-1) ...\r\n"}
+,{"stream_name":"stdout","time":20.893574874,"data":"Processing triggers for man-db (2.12.0-4build2) ...\r\n"}
+,{"stream_name":"stdout","time":21.0958585,"data":"Processing triggers for man-db (2.12.0-4build2) ...\r\n"}
+,{"stream_name":"stdout","time":23.323905204,"data":"Detected Python 3.13.16 -\u003e creating Python 3.11 venv via uv...\n"}
+,{"stream_name":"stderr","time":28.532167262,"data":"Downloading cpython-3.11.18-linux-x86_64-gnu (download) (27.2MiB)\n"}
+,{"stream_name":"stderr","time":28.73528818,"data":"Downloading cpython-3.11.18-linux-x86_64-gnu (download) (27.2MiB)\n"}
+,{"stream_name":"stderr","time":28.735324604,"data":"\n"}
+,{"stream_name":"stderr","time":28.735343918,"data":"Downloading cpython-3.11.18-linux-x86_64-gnu (download) (27.2MiB)\n"}
+,{"stream_name":"stderr","time":29.284188684,"data":" Downloaded cpython-3.11.18-linux-x86_64-gnu (download)\n"}
+,{"stream_name":"stderr","time":29.453219103,"data":"Using CPython 3.11.18\n"}
+,{"stream_name":"stderr","time":29.453241051,"data":"Creating virtual environment with seed packages at: /content/ms3_py311\n"}
+,{"stream_name":"stderr","time":29.486551729,"data":" Downloaded cpython-3.11.18-linux-x86_64-gnu (download)\n"}
+,{"stream_name":"stderr","time":29.48657554,"data":"Using CPython 3.11.18\n"}
+,{"stream_name":"stderr","time":29.486580232,"data":"Creating virtual environment with seed packages at: /content/ms3_py311\n"}
+,{"stream_name":"stderr","time":29.486584184,"data":"\n"}
+,{"stream_name":"stderr","time":29.486587672,"data":" Downloaded cpython-3.11.18-linux-x86_64-gnu (download)\n"}
+,{"stream_name":"stderr","time":29.486590966,"data":"Using CPython 3.11.18\n"}
+,{"stream_name":"stderr","time":29.48659423,"data":"Creating virtual environment with seed packages at: /content/ms3_py311\n"}
+,{"stream_name":"stderr","time":29.736935651,"data":" + packaging==26.4\n"}
+,{"stream_name":"stderr","time":29.73696374,"data":" + pip==26.3.1\n"}
+,{"stream_name":"stderr","time":29.73696882,"data":" + setuptools==84.2.1\n"}
+,{"stream_name":"stderr","time":29.736973188,"data":" + wheel==0.48.0\n"}
+,{"stream_name":"stderr","time":29.73697726,"data":"Activate with: source /content/ms3_py311/bin/activate\n"}
+,{"stream_name":"stderr","time":29.751463996,"data":"warning: The `UV_SYSTEM_PYTHON` environment variable is deprecated and will be removed in a future release. Use `UV_PIP_SYSTEM_PYTHON` instead.\n"}
+,{"stream_name":"stderr","time":29.916663493,"data":"Using Python 3.11.18 environment at: /content/ms3_py311\n"}
+,{"stream_name":"stderr","time":29.939064081,"data":" + packaging==26.4\n"}
+,{"stream_name":"stderr","time":29.939085121,"data":" + pip==26.3.1\n"}
+,{"stream_name":"stderr","time":29.939090039,"data":" + setuptools==84.2.1\n"}
+,{"stream_name":"stderr","time":29.939093852,"data":" + wheel==0.48.0\n"}
+,{"stream_name":"stderr","time":29.939108397,"data":"Activate with: source /content/ms3_py311/bin/activate\n"}
+,{"stream_name":"stderr","time":29.939112309,"data":"warning: The `UV_SYSTEM_PYTHON` environment variable is deprecated and will be removed in a future release. Use `UV_PIP_SYSTEM_PYTHON` instead.\n"}
+,{"stream_name":"stderr","time":29.93912129,"data":"Using Python 3.11.18 environment at: /content/ms3_py311\n"}
+,{"stream_name":"stderr","time":29.939123754,"data":"\n"}
+,{"stream_name":"stderr","time":29.939125821,"data":" + packaging==26.4\n"}
+,{"stream_name":"stderr","time":29.939127965,"data":" + pip==26.3.1\n"}
+,{"stream_name":"stderr","time":29.939130067,"data":" + setuptools==84.2.1\n"}
+,{"stream_name":"stderr","time":29.939132295,"data":" + wheel==0.48.0\n"}
+,{"stream_name":"stderr","time":29.939134403,"data":"Activate with: source /content/ms3_py311/bin/activate\n"}
+,{"stream_name":"stderr","time":29.939136746,"data":"warning: The `UV_SYSTEM_PYTHON` environment variable is deprecated and will be removed in a future release. Use `UV_PIP_SYSTEM_PYTHON` instead.\n"}
+,{"stream_name":"stderr","time":29.939139106,"data":"Using Python 3.11.18 environment at: /content/ms3_py311\n"}
+,{"stream_name":"stderr","time":30.473026083,"data":"Resolved 26 packages in 555ms\n"}
+,{"stream_name":"stderr","time":30.488820873,"data":"Downloading nvidia-cusolver-cu12 (122.0MiB)\n"}
+,{"stream_name":"stderr","time":30.499265849,"data":"Downloading nvidia-cudnn-cu12 (634.0MiB)\n"}
+,{"stream_name":"stderr","time":30.501346795,"data":"Downloading sympy (5.9MiB)\n"}
+,{"stream_name":"stderr","time":30.501724132,"data":"Downloading numpy (16.1MiB)\n"}
+,{"stream_name":"stderr","time":30.502369648,"data":"Downloading networkx (2.0MiB)\n"}
+,{"stream_name":"stderr","time":30.509255225,"data":"Downloading torchvision (6.9MiB)\n"}
+,{"stream_name":"stderr","time":30.529949365,"data":"Downloading triton (159.0MiB)\n"}
+,{"stream_name":"stderr","time":30.530188677,"data":"Downloading torch (732.9MiB)\n"}
+,{"stream_name":"stderr","time":30.534464108,"data":"Downloading pillow (6.8MiB)\n"}
+,{"stream_name":"stderr","time":30.559386732,"data":"Downloading nvidia-nvjitlink-cu12 (20.1MiB)\n"}
+,{"stream_name":"stderr","time":30.679177903,"data":"Resolved 26 packages in 555ms\n"}
+,{"stream_name":"stderr","time":30.679205163,"data":"Downloading nvidia-cusolver-cu12 (122.0MiB)\n"}
+,{"stream_name":"stderr","time":30.679211582,"data":"Downloading nvidia-cudnn-cu12 (634.0MiB)\n"}
+,{"stream_name":"stderr","time":30.679216779,"data":"Downloading sympy (5.9MiB)\n"}
+,{"stream_name":"stderr","time":30.679221324,"data":"Downloading numpy (16.1MiB)\n"}
+,{"stream_name":"stderr","time":30.67922558,"data":"Downloading networkx (2.0MiB)\n"}
+,{"stream_name":"stderr","time":30.679231943,"data":"Downloading torchvision (6.9MiB)\n"}
+,{"stream_name":"stderr","time":30.679247433,"data":"Downloading triton (159.0MiB)\n"}
+,{"stream_name":"stderr","time":30.679250873,"data":"Downloading torch (732.9MiB)\n"}
+,{"stream_name":"stderr","time":30.679253801,"data":"Downloading pillow (6.8MiB)\n"}
+,{"stream_name":"stderr","time":30.679256748,"data":"Downloading nvidia-nvjitlink-cu12 (20.1MiB)\n"}
+,{"stream_name":"stderr","time":30.679259738,"data":"\n"}
+,{"stream_name":"stderr","time":30.679267338,"data":"Resolved 26 packages in 555ms\n"}
+,{"stream_name":"stderr","time":30.67927033,"data":"Downloading nvidia-cusolver-cu12 (122.0MiB)\n"}
+,{"stream_name":"stderr","time":30.679274124,"data":"Downloading nvidia-cudnn-cu12 (634.0MiB)\n"}
+,{"stream_name":"stderr","time":30.679300915,"data":"Downloading sympy (5.9MiB)\n"}
+,{"stream_name":"stderr","time":30.679317483,"data":"Downloading numpy (16.1MiB)\n"}
+,{"stream_name":"stderr","time":30.67932316,"data":"Downloading networkx (2.0MiB)\n"}
+,{"stream_name":"stderr","time":30.679328347,"data":"Downloading torchvision (6.9MiB)\n"}
+,{"stream_name":"stderr","time":30.679332698,"data":"Downloading triton (159.0MiB)\n"}
+,{"stream_name":"stderr","time":30.679336956,"data":"Downloading torch (732.9MiB)\n"}
+,{"stream_name":"stderr","time":30.679341172,"data":"Downloading pillow (6.8MiB)\n"}
+,{"stream_name":"stderr","time":30.679345723,"data":"Downloading nvidia-nvjitlink-cu12 (20.1MiB)\n"}
+,{"stream_name":"stderr","time":31.477059562,"data":" Downloaded torchvision\n"}
+,{"stream_name":"stderr","time":31.570911311,"data":"Downloading nvidia-cublas-cu12 (346.6MiB)\n"}
+,{"stream_name":"stderr","time":31.68080923,"data":" Downloaded torchvision\n"}
+,{"stream_name":"stderr","time":31.680834991,"data":"Downloading nvidia-cublas-cu12 (346.6MiB)\n"}
+,{"stream_name":"stderr","time":31.680840528,"data":"\n"}
+,{"stream_name":"stderr","time":31.681048999,"data":" Downloaded torchvision\n"}
+,{"stream_name":"stderr","time":31.681060887,"data":"Downloading nvidia-cublas-cu12 (346.6MiB)\n"}
+,{"stream_name":"stderr","time":31.783236431,"data":"Downloading nvidia-cuda-nvrtc-cu12 (23.5MiB)\n"}
+,{"stream_name":"stderr","time":31.982939507,"data":"Downloading nvidia-cusparselt-cu12 (143.1MiB)\n"}
+,{"stream_name":"stderr","time":31.986220991,"data":"Downloading nvidia-curand-cu12 (53.7MiB)\n"}
+,{"stream_name":"stderr","time":31.987581403,"data":"Downloading nvidia-cuda-nvrtc-cu12 (23.5MiB)\n"}
+,{"stream_name":"stderr","time":31.987598742,"data":"Downloading nvidia-cusparselt-cu12 (143.1MiB)\n"}
+,{"stream_name":"stderr","time":31.987603661,"data":"\n"}
+,{"stream_name":"stderr","time":31.987849024,"data":"Downloading nvidia-cuda-nvrtc-cu12 (23.5MiB)\n"}
+,{"stream_name":"stderr","time":31.98785954,"data":"Downloading nvidia-cusparselt-cu12 (143.1MiB)\n"}
+,{"stream_name":"stderr","time":32.086187453,"data":"Downloading nvidia-cufft-cu12 (201.7MiB)\n"}
+,{"stream_name":"stderr","time":32.089576358,"data":"Downloading nvidia-cusparse-cu12 (197.8MiB)\n"}
+,{"stream_name":"stderr","time":32.189589713,"data":"Downloading nvidia-curand-cu12 (53.7MiB)\n"}
+,{"stream_name":"stderr","time":32.189624959,"data":"Downloading nvidia-cufft-cu12 (201.7MiB)\n"}
+,{"stream_name":"stderr","time":32.189630022,"data":"Downloading nvidia-cusparse-cu12 (197.8MiB)\n"}
+,{"stream_name":"stderr","time":32.189634555,"data":"\n"}
+,{"stream_name":"stderr","time":32.189897007,"data":"Downloading nvidia-curand-cu12 (53.7MiB)\n"}
+,{"stream_name":"stderr","time":32.18990647,"data":"Downloading nvidia-cufft-cu12 (201.7MiB)\n"}
+,{"stream_name":"stderr","time":32.189911112,"data":"Downloading nvidia-cusparse-cu12 (197.8MiB)\n"}
+,{"stream_name":"stderr","time":32.192276928,"data":"Downloading nvidia-cuda-cupti-cu12 (13.2MiB)\n"}
+,{"stream_name":"stderr","time":32.395195421,"data":"Downloading nvidia-cuda-cupti-cu12 (13.2MiB)\n"}
+,{"stream_name":"stderr","time":32.395223521,"data":"\n"}
+,{"stream_name":"stderr","time":32.395228273,"data":"Downloading nvidia-cuda-cupti-cu12 (13.2MiB)\n"}
+,{"stream_name":"stderr","time":32.520038737,"data":"Downloading nvidia-nccl-cu12 (179.9MiB)\n"}
+,{"stream_name":"stderr","time":32.722586924,"data":"Downloading nvidia-nccl-cu12 (179.9MiB)\n"}
+,{"stream_name":"stderr","time":32.722611663,"data":"\n"}
+,{"stream_name":"stderr","time":32.722616412,"data":"Downloading nvidia-nccl-cu12 (179.9MiB)\n"}
+,{"stream_name":"stderr","time":33.654944331,"data":" Downloaded networkx\n"}
+,{"stream_name":"stderr","time":33.858496312,"data":" Downloaded networkx\n"}
+,{"stream_name":"stderr","time":33.85852583,"data":"\n"}
+,{"stream_name":"stderr","time":33.858531968,"data":" Downloaded networkx\n"}
+,{"stream_name":"stderr","time":34.309100848,"data":" Downloaded nvidia-nvjitlink-cu12\n"}
+,{"stream_name":"stderr","time":34.51238032,"data":" Downloaded nvidia-nvjitlink-cu12\n"}
+,{"stream_name":"stderr","time":34.512450315,"data":"\n"}
+,{"stream_name":"stderr","time":34.512455815,"data":" Downloaded nvidia-nvjitlink-cu12\n"}
+,{"stream_name":"stderr","time":35.313431829,"data":" Downloaded nvidia-cuda-cupti-cu12\n"}
+,{"stream_name":"stderr","time":35.515995615,"data":" Downloaded nvidia-cuda-cupti-cu12\n"}
+,{"stream_name":"stderr","time":35.516024394,"data":"\n"}
+,{"stream_name":"stderr","time":35.5160293,"data":" Downloaded nvidia-cuda-cupti-cu12\n"}
+,{"stream_name":"stderr","time":36.121598525,"data":" Downloaded sympy\n"}
+,{"stream_name":"stderr","time":36.326857658,"data":" Downloaded sympy\n"}
+,{"stream_name":"stderr","time":36.326882952,"data":"\n"}
+,{"stream_name":"stderr","time":36.326887937,"data":" Downloaded sympy\n"}
+,{"stream_name":"stderr","time":36.412141537,"data":" Downloaded nvidia-cuda-nvrtc-cu12\n"}
+,{"stream_name":"stderr","time":36.61505116,"data":" Downloaded nvidia-cuda-nvrtc-cu12\n"}
+,{"stream_name":"stderr","time":36.615079572,"data":"\n"}
+,{"stream_name":"stderr","time":36.615084912,"data":" Downloaded nvidia-cuda-nvrtc-cu12\n"}
+,{"stream_name":"stderr","time":36.808628915,"data":" Downloaded pillow\n"}
+,{"stream_name":"stderr","time":37.011296823,"data":" Downloaded pillow\n"}
+,{"stream_name":"stderr","time":37.011323472,"data":"\n"}
+,{"stream_name":"stderr","time":37.011328222,"data":" Downloaded pillow\n"}
+,{"stream_name":"stderr","time":38.18578247,"data":" Downloaded numpy\n"}
+,{"stream_name":"stderr","time":38.388336491,"data":" Downloaded numpy\n"}
+,{"stream_name":"stderr","time":38.388362592,"data":"\n"}
+,{"stream_name":"stderr","time":38.388368471,"data":" Downloaded numpy\n"}
+,{"stream_name":"stderr","time":38.414143212,"data":" Downloaded nvidia-cusolver-cu12\n"}
+,{"stream_name":"stderr","time":38.617210654,"data":" Downloaded nvidia-cusolver-cu12\n"}
+,{"stream_name":"stderr","time":38.617247773,"data":"\n"}
+,{"stream_name":"stderr","time":38.617253972,"data":" Downloaded nvidia-cusolver-cu12\n"}
+,{"stream_name":"stderr","time":40.827240506,"data":" Downloaded nvidia-curand-cu12\n"}
+,{"stream_name":"stderr","time":41.030569246,"data":" Downloaded nvidia-curand-cu12\n"}
+,{"stream_name":"stderr","time":41.030595503,"data":"\n"}
+,{"stream_name":"stderr","time":41.030600696,"data":" Downloaded nvidia-curand-cu12\n"}
+,{"stream_name":"stderr","time":43.262174285,"data":" Downloaded nvidia-cusparselt-cu12\n"}
+,{"stream_name":"stderr","time":43.48180182,"data":" Downloaded nvidia-cusparselt-cu12\n"}
+,{"stream_name":"stderr","time":43.481831361,"data":"\n"}
+,{"stream_name":"stderr","time":43.482950307,"data":" Downloaded nvidia-cusparselt-cu12\n"}
+,{"stream_name":"stderr","time":46.584541842,"data":" Downloaded triton\n"}
+,{"stream_name":"stderr","time":46.787297261,"data":" Downloaded triton\n"}
+,{"stream_name":"stderr","time":46.787329871,"data":"\n"}
+,{"stream_name":"stderr","time":46.787337749,"data":" Downloaded triton\n"}
+,{"stream_name":"stderr","time":50.261602095,"data":" Downloaded nvidia-cublas-cu12\n"}
+,{"stream_name":"stderr","time":50.363949843,"data":" Downloaded nvidia-cufft-cu12\n"}
+,{"stream_name":"stderr","time":50.463966654,"data":" Downloaded nvidia-cublas-cu12\n"}
+,{"stream_name":"stderr","time":50.463995894,"data":" Downloaded nvidia-cufft-cu12\n"}
+,{"stream_name":"stderr","time":50.464017663999996,"data":"\n"}
+,{"stream_name":"stderr","time":50.464022922,"data":" Downloaded nvidia-cublas-cu12\n"}
+,{"stream_name":"stderr","time":50.464027903,"data":" Downloaded nvidia-cufft-cu12\n"}
+,{"stream_name":"stderr","time":52.773847392,"data":" Downloaded nvidia-cusparse-cu12\n"}
+,{"stream_name":"stderr","time":52.97653619,"data":" Downloaded nvidia-cusparse-cu12\n"}
+,{"stream_name":"stderr","time":52.976566241,"data":"\n"}
+,{"stream_name":"stderr","time":52.976571184,"data":" Downloaded nvidia-cusparse-cu12\n"}
+,{"stream_name":"stderr","time":53.181845839,"data":" Downloaded nvidia-nccl-cu12\n"}
+,{"stream_name":"stderr","time":53.384663262,"data":" Downloaded nvidia-nccl-cu12\n"}
+,{"stream_name":"stderr","time":53.384741082,"data":"\n"}
+,{"stream_name":"stderr","time":53.384745733,"data":" Downloaded nvidia-nccl-cu12\n"}
+,{"stream_name":"stderr","time":63.809475551,"data":" Downloaded nvidia-cudnn-cu12\n"}
+,{"stream_name":"stderr","time":64.011084377,"data":" Downloaded nvidia-cudnn-cu12\n"}
+,{"stream_name":"stderr","time":64.011121561,"data":"\n"}
+,{"stream_name":"stderr","time":64.01112597,"data":" Downloaded nvidia-cudnn-cu12\n"}
+,{"stream_name":"stderr","time":66.405694913,"data":" Downloaded torch\n"}
+,{"stream_name":"stderr","time":66.406306688,"data":"Prepared 26 packages in 35.93s\n"}
+,{"stream_name":"stderr","time":66.608925968,"data":" Downloaded torch\n"}
+,{"stream_name":"stderr","time":66.608988289,"data":"Prepared 26 packages in 35.93s\n"}
+,{"stream_name":"stderr","time":66.60899285,"data":"\n"}
+,{"stream_name":"stderr","time":66.608996143,"data":" Downloaded torch\n"}
+,{"stream_name":"stderr","time":66.608999368,"data":"Prepared 26 packages in 35.93s\n"}
+,{"stream_name":"stderr","time":66.660701652,"data":"Installed 26 packages in 254ms\n"}
+,{"stream_name":"stderr","time":66.661273053,"data":" + filelock==4.6.1\n"}
+,{"stream_name":"stderr","time":66.661290633,"data":" + fsspec==2026.9.0\n"}
+,{"stream_name":"stderr","time":66.661295007,"data":" + jinja2==3.1.6\n"}
+,{"stream_name":"stderr","time":66.66129922,"data":" + markupsafe==3.0.3\n"}
+,{"stream_name":"stderr","time":66.661303473,"data":" + mpmath==1.3.0\n"}
+,{"stream_name":"stderr","time":66.661307739,"data":" + networkx==3.6.1\n"}
+,{"stream_name":"stderr","time":66.66131198,"data":" + numpy==2.4.6\n"}
+,{"stream_name":"stderr","time":66.661316061,"data":" + nvidia-cublas-cu12==12.4.5.8\n"}
+,{"stream_name":"stderr","time":66.661320285,"data":" + nvidia-cuda-cupti-cu12==12.4.127\n"}
+,{"stream_name":"stderr","time":66.661324544,"data":" + nvidia-cuda-nvrtc-cu12==12.4.127\n"}
+,{"stream_name":"stderr","time":66.661338353,"data":" + nvidia-cuda-runtime-cu12==12.4.127\n"}
+,{"stream_name":"stderr","time":66.661387279,"data":" + nvidia-cudnn-cu12==9.1.0.70\n"}
+,{"stream_name":"stderr","time":66.661577199,"data":" + nvidia-cufft-cu12==11.2.1.3\n"}
+,{"stream_name":"stderr","time":66.661586351,"data":" + nvidia-curand-cu12==10.3.5.147\n"}
+,{"stream_name":"stderr","time":66.66160118,"data":" + nvidia-cusolver-cu12==11.6.1.9\n"}
+,{"stream_name":"stderr","time":66.661842873,"data":" + nvidia-cusparse-cu12==12.3.1.170\n"}
+,{"stream_name":"stderr","time":66.661860905,"data":" + nvidia-cusparselt-cu12==0.6.2\n"}
+,{"stream_name":"stderr","time":66.661894245,"data":" + nvidia-nccl-cu12==2.21.5\n"}
+,{"stream_name":"stderr","time":66.662041036,"data":" + nvidia-nvjitlink-cu12==12.4.127\n"}
+,{"stream_name":"stderr","time":66.662177545,"data":" + nvidia-nvtx-cu12==12.4.127\n"}
+,{"stream_name":"stderr","time":66.662184754,"data":" + pillow==13.0.0\n"}
+,{"stream_name":"stderr","time":66.662265742,"data":" + sympy==1.13.1\n"}
+,{"stream_name":"stderr","time":66.662272759,"data":" + torch==2.6.0+cu124\n"}
+,{"stream_name":"stderr","time":66.662442627,"data":" + torchvision==0.21.0+cu124\n"}
+,{"stream_name":"stderr","time":66.662451017,"data":" + triton==3.2.0\n"}
+,{"stream_name":"stderr","time":66.662459659,"data":" + typing-extensions==4.16.0\n"}
+,{"stream_name":"stderr","time":66.677061208,"data":"warning: The `UV_SYSTEM_PYTHON` environment variable is deprecated and will be removed in a future release. Use `UV_PIP_SYSTEM_PYTHON` instead.\n"}
+,{"stream_name":"stderr","time":66.677844874,"data":"Using Python 3.11.18 environment at: /content/ms3_py311\n"}
+,{"stream_name":"stderr","time":66.863568986,"data":"Installed 26 packages in 254ms\n"}
+,{"stream_name":"stderr","time":66.863591982,"data":" + filelock==4.6.1\n"}
+,{"stream_name":"stderr","time":66.863596838,"data":" + fsspec==2026.9.0\n"}
+,{"stream_name":"stderr","time":66.86360131,"data":" + jinja2==3.1.6\n"}
+,{"stream_name":"stderr","time":66.863605881,"data":" + markupsafe==3.0.3\n"}
+,{"stream_name":"stderr","time":66.863610311,"data":" + mpmath==1.3.0\n"}
+,{"stream_name":"stderr","time":66.863614995,"data":" + networkx==3.6.1\n"}
+,{"stream_name":"stderr","time":66.863619278,"data":" + numpy==2.4.6\n"}
+,{"stream_name":"stderr","time":66.86362388,"data":" + nvidia-cublas-cu12==12.4.5.8\n"}
+,{"stream_name":"stderr","time":66.863628121,"data":" + nvidia-cuda-cupti-cu12==12.4.127\n"}
+,{"stream_name":"stderr","time":66.863632059,"data":" + nvidia-cuda-nvrtc-cu12==12.4.127\n"}
+,{"stream_name":"stderr","time":66.863635879,"data":" + nvidia-cuda-runtime-cu12==12.4.127\n"}
+,{"stream_name":"stderr","time":66.863639758,"data":" + nvidia-cudnn-cu12==9.1.0.70\n"}
+,{"stream_name":"stderr","time":66.863643549,"data":" + nvidia-cufft-cu12==11.2.1.3\n"}
+,{"stream_name":"stderr","time":66.86364739,"data":" + nvidia-curand-cu12==10.3.5.147\n"}
+,{"stream_name":"stderr","time":66.863653009,"data":" + nvidia-cusolver-cu12==11.6.1.9\n"}
+,{"stream_name":"stderr","time":66.86366172,"data":" + nvidia-cusparse-cu12==12.3.1.170\n"}
+,{"stream_name":"stderr","time":66.863664385,"data":" + nvidia-cusparselt-cu12==0.6.2\n"}
+,{"stream_name":"stderr","time":66.86366699,"data":" + nvidia-nccl-cu12==2.21.5\n"}
+,{"stream_name":"stderr","time":66.86366953,"data":" + nvidia-nvjitlink-cu12==12.4.127\n"}
+,{"stream_name":"stderr","time":66.863672068,"data":" + nvidia-nvtx-cu12==12.4.127\n"}
+,{"stream_name":"stderr","time":66.863674749,"data":" + pillow==13.0.0\n"}
+,{"stream_name":"stderr","time":66.863677366,"data":" + sympy==1.13.1\n"}
+,{"stream_name":"stderr","time":66.863679886,"data":" + torch==2.6.0+cu124\n"}
+,{"stream_name":"stderr","time":66.863682403,"data":" + torchvision==0.21.0+cu124\n"}
+,{"stream_name":"stderr","time":66.863685063,"data":" + triton==3.2.0\n"}
+,{"stream_name":"stderr","time":66.863687611,"data":" + typing-extensions==4.16.0\n"}
+,{"stream_name":"stderr","time":66.863690467,"data":"warning: The `UV_SYSTEM_PYTHON` environment variable is deprecated and will be removed in a future release. Use `UV_PIP_SYSTEM_PYTHON` instead.\n"}
+,{"stream_name":"stderr","time":66.863693255,"data":"Using Python 3.11.18 environment at: /content/ms3_py311\n"}
+,{"stream_name":"stderr","time":66.863704264,"data":"\n"}
+,{"stream_name":"stderr","time":66.863706975,"data":"Installed 26 packages in 254ms\n"}
+,{"stream_name":"stderr","time":66.863709558,"data":" + filelock==4.6.1\n"}
+,{"stream_name":"stderr","time":66.863712051,"data":" + fsspec==2026.9.0\n"}
+,{"stream_name":"stderr","time":66.863714557,"data":" + jinja2==3.1.6\n"}
+,{"stream_name":"stderr","time":66.863717117,"data":" + markupsafe==3.0.3\n"}
+,{"stream_name":"stderr","time":66.863719618,"data":" + mpmath==1.3.0\n"}
+,{"stream_name":"stderr","time":66.863722101,"data":" + networkx==3.6.1\n"}
+,{"stream_name":"stderr","time":66.863724603,"data":" + numpy==2.4.6\n"}
+,{"stream_name":"stderr","time":66.863727172,"data":" + nvidia-cublas-cu12==12.4.5.8\n"}
+,{"stream_name":"stderr","time":66.863729724,"data":" + nvidia-cuda-cupti-cu12==12.4.127\n"}
+,{"stream_name":"stderr","time":66.86373228,"data":" + nvidia-cuda-nvrtc-cu12==12.4.127\n"}
+,{"stream_name":"stderr","time":66.863735099,"data":" + nvidia-cuda-runtime-cu12==12.4.127\n"}
+,{"stream_name":"stderr","time":66.863737816,"data":" + nvidia-cudnn-cu12==9.1.0.70\n"}
+,{"stream_name":"stderr","time":66.863740307,"data":" + nvidia-cufft-cu12==11.2.1.3\n"}
+,{"stream_name":"stderr","time":66.863743047,"data":" + nvidia-curand-cu12==10.3.5.147\n"}
+,{"stream_name":"stderr","time":66.863745581,"data":" + nvidia-cusolver-cu12==11.6.1.9\n"}
+,{"stream_name":"stderr","time":66.863748109,"data":" + nvidia-cusparse-cu12==12.3.1.170\n"}
+,{"stream_name":"stderr","time":66.863750672,"data":" + nvidia-cusparselt-cu12==0.6.2\n"}
+,{"stream_name":"stderr","time":66.863753298,"data":" + nvidia-nccl-cu12==2.21.5\n"}
+,{"stream_name":"stderr","time":66.863755829,"data":" + nvidia-nvjitlink-cu12==12.4.127\n"}
+,{"stream_name":"stderr","time":66.863758376,"data":" + nvidia-nvtx-cu12==12.4.127\n"}
+,{"stream_name":"stderr","time":66.863760884,"data":" + pillow==13.0.0\n"}
+,{"stream_name":"stderr","time":66.863763444,"data":" + sympy==1.13.1\n"}
+,{"stream_name":"stderr","time":66.863765923,"data":" + torch==2.6.0+cu124\n"}
+,{"stream_name":"stderr","time":66.86376842600001,"data":" + torchvision==0.21.0+cu124\n"}
+,{"stream_name":"stderr","time":66.863770942,"data":" + triton==3.2.0\n"}
+,{"stream_name":"stderr","time":66.863773496,"data":" + typing-extensions==4.16.0\n"}
+,{"stream_name":"stderr","time":66.863776192,"data":"warning: The `UV_SYSTEM_PYTHON` environment variable is deprecated and will be removed in a future release. Use `UV_PIP_SYSTEM_PYTHON` instead.\n"}
+,{"stream_name":"stderr","time":66.863779056,"data":"Using Python 3.11.18 environment at: /content/ms3_py311\n"}
+,{"stream_name":"stderr","time":67.21767225400001,"data":"Resolved 98 packages in 537ms\n"}
+,{"stream_name":"stderr","time":67.257000218,"data":"Downloading lxml (5.0MiB)\n"}
+,{"stream_name":"stderr","time":67.263047965,"data":"Downloading mplib (11.5MiB)\n"}
+,{"stream_name":"stderr","time":67.267167896,"data":"Downloading matplotlib (9.4MiB)\n"}
+,{"stream_name":"stderr","time":67.267187241,"data":"Downloading mani-skill (97.0MiB)\n"}
+,{"stream_name":"stderr","time":67.267286987,"data":"Downloading transforms3d (1.3MiB)\n"}
+,{"stream_name":"stderr","time":67.268417697,"data":"Downloading sapien (48.9MiB)\n"}
+,{"stream_name":"stderr","time":67.268804948,"data":"Downloading h5py (4.8MiB)\n"}
+,{"stream_name":"stderr","time":67.26987918,"data":"Downloading pandas (11.8MiB)\n"}
+,{"stream_name":"stderr","time":67.271671888,"data":"Downloading fonttools (6.5MiB)\n"}
+,{"stream_name":"stderr","time":67.272181703,"data":"Downloading opencv-python (75.6MiB)\n"}
+,{"stream_name":"stderr","time":67.272590832,"data":"Downloading pygments (1.2MiB)\n"}
+,{"stream_name":"stderr","time":67.2737541,"data":"Downloading hf-xet (4.2MiB)\n"}
+,{"stream_name":"stderr","time":67.274681194,"data":"Downloading imageio-ffmpeg (64.8MiB)\n"}
+,{"stream_name":"stderr","time":67.275152741,"data":"Downloading jedi (4.7MiB)\n"}
+,{"stream_name":"stderr","time":67.275876285,"data":"Downloading scipy (33.7MiB)\n"}
+,{"stream_name":"stderr","time":67.276392818,"data":"Downloading kiwisolver (1.4MiB)\n"}
+,{"stream_name":"stderr","time":67.422078912,"data":"Resolved 98 packages in 537ms\n"}
+,{"stream_name":"stderr","time":67.422105226,"data":"Downloading lxml (5.0MiB)\n"}
+,{"stream_name":"stderr","time":67.422111247,"data":"Downloading mplib (11.5MiB)\n"}
+,{"stream_name":"stderr","time":67.422116531,"data":"Downloading matplotlib (9.4MiB)\n"}
+,{"stream_name":"stderr","time":67.422120865,"data":"Downloading mani-skill (97.0MiB)\n"}
+,{"stream_name":"stderr","time":67.422125025,"data":"Downloading transforms3d (1.3MiB)\n"}
+,{"stream_name":"stderr","time":67.422129482,"data":"Downloading sapien (48.9MiB)\n"}
+,{"stream_name":"stderr","time":67.422133852,"data":"Downloading h5py (4.8MiB)\n"}
+,{"stream_name":"stderr","time":67.422138295,"data":"Downloading pandas (11.8MiB)\n"}
+,{"stream_name":"stderr","time":67.422142718,"data":"Downloading fonttools (6.5MiB)\n"}
+,{"stream_name":"stderr","time":67.42214722,"data":"Downloading opencv-python (75.6MiB)\n"}
+,{"stream_name":"stderr","time":67.422151745,"data":"Downloading pygments (1.2MiB)\n"}
+,{"stream_name":"stderr","time":67.422156075,"data":"Downloading hf-xet (4.2MiB)\n"}
+,{"stream_name":"stderr","time":67.422160843,"data":"Downloading imageio-ffmpeg (64.8MiB)\n"}
+,{"stream_name":"stderr","time":67.422165347,"data":"Downloading jedi (4.7MiB)\n"}
+,{"stream_name":"stderr","time":67.422170251,"data":"Downloading scipy (33.7MiB)\n"}
+,{"stream_name":"stderr","time":67.422175349,"data":"Downloading kiwisolver (1.4MiB)\n"}
+,{"stream_name":"stderr","time":67.422179867,"data":"\n"}
+,{"stream_name":"stderr","time":67.422184084,"data":"Resolved 98 packages in 537ms\n"}
+,{"stream_name":"stderr","time":67.422188674,"data":"Downloading lxml (5.0MiB)\n"}
+,{"stream_name":"stderr","time":67.422193054,"data":"Downloading mplib (11.5MiB)\n"}
+,{"stream_name":"stderr","time":67.422197497,"data":"Downloading matplotlib (9.4MiB)\n"}
+,{"stream_name":"stderr","time":67.42220196,"data":"Downloading mani-skill (97.0MiB)\n"}
+,{"stream_name":"stderr","time":67.422206464,"data":"Downloading transforms3d (1.3MiB)\n"}
+,{"stream_name":"stderr","time":67.422210837,"data":"Downloading sapien (48.9MiB)\n"}
+,{"stream_name":"stderr","time":67.422215214,"data":"Downloading h5py (4.8MiB)\n"}
+,{"stream_name":"stderr","time":67.422229502,"data":"Downloading pandas (11.8MiB)\n"}
+,{"stream_name":"stderr","time":67.422234221,"data":"Downloading fonttools (6.5MiB)\n"}
+,{"stream_name":"stderr","time":67.422238706,"data":"Downloading opencv-python (75.6MiB)\n"}
+,{"stream_name":"stderr","time":67.422243177,"data":"Downloading pygments (1.2MiB)\n"}
+,{"stream_name":"stderr","time":67.422247535,"data":"Downloading hf-xet (4.2MiB)\n"}
+,{"stream_name":"stderr","time":67.422251981,"data":"Downloading imageio-ffmpeg (64.8MiB)\n"}
+,{"stream_name":"stderr","time":67.42225647,"data":"Downloading jedi (4.7MiB)\n"}
+,{"stream_name":"stderr","time":67.422260887,"data":"Downloading scipy (33.7MiB)\n"}
+,{"stream_name":"stderr","time":67.422270316,"data":"Downloading kiwisolver (1.4MiB)\n"}
+,{"stream_name":"stderr","time":67.758538701,"data":" Downloaded transforms3d\n"}
+,{"stream_name":"stderr","time":67.759002617,"data":" Downloaded pygments\n"}
+,{"stream_name":"stderr","time":67.857569801,"data":" Downloaded kiwisolver\n"}
+,{"stream_name":"stderr","time":67.961873517,"data":" Downloaded transforms3d\n"}
+,{"stream_name":"stderr","time":67.961899139,"data":" Downloaded pygments\n"}
+,{"stream_name":"stderr","time":67.961904367,"data":" Downloaded kiwisolver\n"}
+,{"stream_name":"stderr","time":67.961909074,"data":"\n"}
+,{"stream_name":"stderr","time":67.962159278,"data":" Downloaded transforms3d\n"}
+,{"stream_name":"stderr","time":67.962203222,"data":" Downloaded pygments\n"}
+,{"stream_name":"stderr","time":67.962208636,"data":" Downloaded kiwisolver\n"}
+,{"stream_name":"stderr","time":68.293856437,"data":" Downloaded hf-xet\n"}
+,{"stream_name":"stderr","time":68.40054649,"data":" Downloaded h5py\n"}
+,{"stream_name":"stderr","time":68.40105721,"data":" Downloaded jedi\n"}
+,{"stream_name":"stderr","time":68.403166173,"data":" Downloaded lxml\n"}
+,{"stream_name":"stderr","time":68.495672801,"data":" Downloaded hf-xet\n"}
+,{"stream_name":"stderr","time":68.495697997,"data":" Downloaded h5py\n"}
+,{"stream_name":"stderr","time":68.49570311,"data":" Downloaded jedi\n"}
+,{"stream_name":"stderr","time":68.495707331,"data":" Downloaded lxml\n"}
+,{"stream_name":"stderr","time":68.495711536,"data":"\n"}
+,{"stream_name":"stderr","time":68.495715757,"data":" Downloaded hf-xet\n"}
+,{"stream_name":"stderr","time":68.495719288,"data":" Downloaded h5py\n"}
+,{"stream_name":"stderr","time":68.495723645,"data":" Downloaded jedi\n"}
+,{"stream_name":"stderr","time":68.495727817,"data":" Downloaded lxml\n"}
+,{"stream_name":"stderr","time":68.573044843,"data":" Downloaded fonttools\n"}
+,{"stream_name":"stderr","time":68.777944008,"data":" Downloaded fonttools\n"}
+,{"stream_name":"stderr","time":68.777970506,"data":"\n"}
+,{"stream_name":"stderr","time":68.77797519,"data":" Downloaded fonttools\n"}
+,{"stream_name":"stderr","time":68.895085667,"data":" Downloaded matplotlib\n"}
+,{"stream_name":"stderr","time":69.024646928,"data":" Downloaded pandas\n"}
+,{"stream_name":"stderr","time":69.066276433,"data":" Downloaded mplib\n"}
+,{"stream_name":"stderr","time":69.097804513,"data":" Downloaded matplotlib\n"}
+,{"stream_name":"stderr","time":69.097858554,"data":" Downloaded pandas\n"}
+,{"stream_name":"stderr","time":69.097866456,"data":" Downloaded mplib\n"}
+,{"stream_name":"stderr","time":69.097871873,"data":"\n"}
+,{"stream_name":"stderr","time":69.097876897,"data":" Downloaded matplotlib\n"}
+,{"stream_name":"stderr","time":69.097881193,"data":" Downloaded pandas\n"}
+,{"stream_name":"stderr","time":69.097885954,"data":" Downloaded mplib\n"}
+,{"stream_name":"stderr","time":70.210716391,"data":" Downloaded scipy\n"}
+,{"stream_name":"stderr","time":70.413304278,"data":" Downloaded scipy\n"}
+,{"stream_name":"stderr","time":70.413380248,"data":"\n"}
+,{"stream_name":"stderr","time":70.413385662,"data":" Downloaded scipy\n"}
+,{"stream_name":"stderr","time":70.975690611,"data":" Downloaded sapien\n"}
+,{"stream_name":"stderr","time":71.178594196,"data":" Downloaded sapien\n"}
+,{"stream_name":"stderr","time":71.178619866,"data":"\n"}
+,{"stream_name":"stderr","time":71.178624216,"data":" Downloaded sapien\n"}
+,{"stream_name":"stderr","time":71.335225661,"data":" Downloaded imageio-ffmpeg\n"}
+,{"stream_name":"stderr","time":71.540162815,"data":" Downloaded imageio-ffmpeg\n"}
+,{"stream_name":"stderr","time":71.54020364,"data":"\n"}
+,{"stream_name":"stderr","time":71.540777857,"data":" Downloaded imageio-ffmpeg\n"}
+,{"stream_name":"stderr","time":71.676609416,"data":" Downloaded opencv-python\n"}
+,{"stream_name":"stderr","time":71.880773654,"data":" Downloaded opencv-python\n"}
+,{"stream_name":"stderr","time":71.880831454,"data":"\n"}
+,{"stream_name":"stderr","time":71.880837112,"data":" Downloaded opencv-python\n"}
+,{"stream_name":"stderr","time":71.943859321,"data":" Downloaded mani-skill\n"}
+,{"stream_name":"stderr","time":71.9452664,"data":"Prepared 71 packages in 4.72s\n"}
+,{"stream_name":"stderr","time":72.147562436,"data":" Downloaded mani-skill\n"}
+,{"stream_name":"stderr","time":72.14758859,"data":"Prepared 71 packages in 4.72s\n"}
+,{"stream_name":"stderr","time":72.147594105,"data":"\n"}
+,{"stream_name":"stderr","time":72.147598405,"data":" Downloaded mani-skill\n"}
+,{"stream_name":"stderr","time":72.147602472,"data":"Prepared 71 packages in 4.72s\n"}
+,{"stream_name":"stderr","time":72.773125579,"data":"Installed 71 packages in 827ms\n"}
+,{"stream_name":"stderr","time":72.773347457,"data":" + absl-py==2.5.1\n"}
+,{"stream_name":"stderr","time":72.773745928,"data":" + anyio==4.16.0\n"}
+,{"stream_name":"stderr","time":72.773755445,"data":" + arm-pytorch-utilities==0.5.0\n"}
+,{"stream_name":"stderr","time":72.773760814,"data":" + asttokens==3.0.2\n"}
+,{"stream_name":"stderr","time":72.77376483,"data":" + certifi==2026.11.20\n"}
+,{"stream_name":"stderr","time":72.773769106,"data":" + charset-normalizer==3.5.3\n"}
+,{"stream_name":"stderr","time":72.773773401,"data":" + click==8.5.1\n"}
+,{"stream_name":"stderr","time":72.773777937,"data":" + cloudpickle==3.1.3\n"}
+,{"stream_name":"stderr","time":72.77385956,"data":" + contourpy==1.3.3\n"}
+,{"stream_name":"stderr","time":72.773890994,"data":" + cycler==0.12.1\n"}
+,{"stream_name":"stderr","time":72.773895765,"data":" + dacite==1.9.3\n"}
+,{"stream_name":"stderr","time":72.773976057,"data":" + defusedxml==0.7.1\n"}
+,{"stream_name":"stderr","time":72.774097088,"data":" + docstring-parser==0.18.0\n"}
+,{"stream_name":"stderr","time":72.774106345,"data":" + executing==2.3.0\n"}
+,{"stream_name":"stderr","time":72.774187217,"data":" + farama-notifications==0.0.6\n"}
+,{"stream_name":"stderr","time":72.77420131,"data":" + fonttools==4.69.1\n"}
+,{"stream_name":"stderr","time":72.774366575,"data":" + gitdb==4.0.12\n"}
+,{"stream_name":"stderr","time":72.77444021,"data":" + gitpython==3.2.1\n"}
+,{"stream_name":"stderr","time":72.774448068,"data":" + gymnasium==1.4.0\n"}
+,{"stream_name":"stderr","time":72.77450245,"data":" + h11==0.16.0\n"}
+,{"stream_name":"stderr","time":72.774543887,"data":" + h5py==3.16.0\n"}
+,{"stream_name":"stderr","time":72.774629699,"data":" + hf-xet==1.8.2\n"}
+,{"stream_name":"stderr","time":72.774684255,"data":" + httpcore2==2.18.2\n"}
+,{"stream_name":"stderr","time":72.774766269,"data":" + httpx2==2.18.2\n"}
+,{"stream_name":"stderr","time":72.774807028,"data":" + huggingface-hub==2.8.0\n"}
+,{"stream_name":"stderr","time":72.774878738,"data":" + idna==3.22\n"}
+,{"stream_name":"stderr","time":72.774994256,"data":" + imageio==2.39.0\n"}
+,{"stream_name":"stderr","time":72.775073739,"data":" + imageio-ffmpeg==0.8.2\n"}
+,{"stream_name":"stderr","time":72.775080593,"data":" + importlib-resources==7.1.0\n"}
+,{"stream_name":"stderr","time":72.775167863,"data":" + ipython==9.19.1\n"}
+,{"stream_name":"stderr","time":72.77525038,"data":" + ipython-pygments-lexers==1.2.0\n"}
+,{"stream_name":"stderr","time":72.77536935,"data":" + jedi==0.20.2\n"}
+,{"stream_name":"stderr","time":72.775415861,"data":" + kiwisolver==1.5.1\n"}
+,{"stream_name":"stderr","time":72.775438501,"data":" + lxml==6.2.1\n"}
+,{"stream_name":"stderr","time":72.775516771,"data":" + mani-skill==3.0.1\n"}
+,{"stream_name":"stderr","time":72.775606934,"data":" + matplotlib==3.11.2\n"}
+,{"stream_name":"stderr","time":72.775739073,"data":" + matplotlib-inline==0.2.2\n"}
+,{"stream_name":"stderr","time":72.775745341,"data":" + mplib==0.1.1\n"}
+,{"stream_name":"stderr","time":72.77585362,"data":" + nvidia-ml-py==13.620.70\n"}
+,{"stream_name":"stderr","time":72.775905398,"data":" + opencv-python==5.1.0.95\n"}
+,{"stream_name":"stderr","time":72.77598799,"data":" + pandas==3.1.2\n"}
+,{"stream_name":"stderr","time":72.776079901,"data":" + parso==0.8.8\n"}
+,{"stream_name":"stderr","time":72.776150297,"data":" + pexpect==4.9.0\n"}
+,{"stream_name":"stderr","time":72.776247687,"data":" + prompt-toolkit==3.0.53\n"}
+,{"stream_name":"stderr","time":72.776306378,"data":" + psutil==7.2.2\n"}
+,{"stream_name":"stderr","time":72.776362242,"data":" + ptyprocess==0.7.0\n"}
+,{"stream_name":"stderr","time":72.776435384,"data":" + pure-eval==0.2.4\n"}
+,{"stream_name":"stderr","time":72.776502698,"data":" + pygments==2.21.1\n"}
+,{"stream_name":"stderr","time":72.776541831,"data":" + pyparsing==3.3.4\n"}
+,{"stream_name":"stderr","time":72.776622868,"data":" + pyperclip==1.11.0\n"}
+,{"stream_name":"stderr","time":72.776744924,"data":" + python-dateutil==4.0.0\n"}
+,{"stream_name":"stderr","time":72.776758528,"data":" + pytorch-kinematics==0.7.6\n"}
+,{"stream_name":"stderr","time":72.776836496,"data":" + pytorch-seed==0.2.0\n"}
+,{"stream_name":"stderr","time":72.776891949,"data":" + pyyaml==6.0.5\n"}
+,{"stream_name":"stderr","time":72.776986446,"data":" + requests==2.34.2\n"}
+,{"stream_name":"stderr","time":72.777055636,"data":" + sapien==3.0.3\n"}
+,{"stream_name":"stderr","time":72.777126721,"data":" + scipy==1.17.1\n"}
+,{"stream_name":"stderr","time":72.777187265,"data":" + smmap==5.0.3\n"}
+,{"stream_name":"stderr","time":72.777304377,"data":" + stack-data==0.6.3\n"}
+,{"stream_name":"stderr","time":72.777398766,"data":" + tabulate==0.10.0\n"}
+,{"stream_name":"stderr","time":72.777404543,"data":" + toppra==0.6.11\n"}
+,{"stream_name":"stderr","time":72.777531171,"data":" + tqdm==4.70.2\n"}
+,{"stream_name":"stderr","time":72.777557541,"data":" + traitlets==5.16.1\n"}
+,{"stream_name":"stderr","time":72.777634172,"data":" + transforms3d==0.4.2\n"}
+,{"stream_name":"stderr","time":72.777722538,"data":" + trimesh==5.2.6\n"}
+,{"stream_name":"stderr","time":72.777784236,"data":" + truststore==0.10.5\n"}
+,{"stream_name":"stderr","time":72.777885114,"data":" + typeguard==4.7.0\n"}
+,{"stream_name":"stderr","time":72.777951518,"data":" + tyro==1.0.17\n"}
+,{"stream_name":"stderr","time":72.778013347,"data":" + tzdata==2026.6\n"}
+,{"stream_name":"stderr","time":72.778084894,"data":" + urllib3==2.8.1\n"}
+,{"stream_name":"stderr","time":72.778163657,"data":" + wcwidth==0.9.6\n"}
+,{"stream_name":"stderr","time":72.976026793,"data":"Installed 71 packages in 827ms\n"}
+,{"stream_name":"stderr","time":72.976054031,"data":" + absl-py==2.5.1\n"}
+,{"stream_name":"stderr","time":72.976058913,"data":" + anyio==4.16.0\n"}
+,{"stream_name":"stderr","time":72.976063177,"data":" + arm-pytorch-utilities==0.5.0\n"}
+,{"stream_name":"stderr","time":72.976071785,"data":" + asttokens==3.0.2\n"}
+,{"stream_name":"stderr","time":72.976084345,"data":" + certifi==2026.11.20\n"}
+,{"stream_name":"stderr","time":72.9760871,"data":" + charset-normalizer==3.5.3\n"}
+,{"stream_name":"stderr","time":72.976089677,"data":" + click==8.5.1\n"}
+,{"stream_name":"stderr","time":72.976092298,"data":" + cloudpickle==3.1.3\n"}
+,{"stream_name":"stderr","time":72.976098833,"data":" + contourpy==1.3.3\n"}
+,{"stream_name":"stderr","time":72.97610144,"data":" + cycler==0.12.1\n"}
+,{"stream_name":"stderr","time":72.976103927,"data":" + dacite==1.9.3\n"}
+,{"stream_name":"stderr","time":72.976106368,"data":" + defusedxml==0.7.1\n"}
+,{"stream_name":"stderr","time":72.976109073,"data":" + docstring-parser==0.18.0\n"}
+,{"stream_name":"stderr","time":72.976111543,"data":" + executing==2.3.0\n"}
+,{"stream_name":"stderr","time":72.976113949,"data":" + farama-notifications==0.0.6\n"}
+,{"stream_name":"stderr","time":72.976116393,"data":" + fonttools==4.69.1\n"}
+,{"stream_name":"stderr","time":72.976118905,"data":" + gitdb==4.0.12\n"}
+,{"stream_name":"stderr","time":72.976121308,"data":" + gitpython==3.2.1\n"}
+,{"stream_name":"stderr","time":72.976123738,"data":" + gymnasium==1.4.0\n"}
+,{"stream_name":"stderr","time":72.9761262,"data":" + h11==0.16.0\n"}
+,{"stream_name":"stderr","time":72.976128683,"data":" + h5py==3.16.0\n"}
+,{"stream_name":"stderr","time":72.976131108,"data":" + hf-xet==1.8.2\n"}
+,{"stream_name":"stderr","time":72.9761336,"data":" + httpcore2==2.18.2\n"}
+,{"stream_name":"stderr","time":72.976136003,"data":" + httpx2==2.18.2\n"}
+,{"stream_name":"stderr","time":72.976138492,"data":" + huggingface-hub==2.8.0\n"}
+,{"stream_name":"stderr","time":72.97614098,"data":" + idna==3.22\n"}
+,{"stream_name":"stderr","time":72.976143379,"data":" + imageio==2.39.0\n"}
+,{"stream_name":"stderr","time":72.976145805,"data":" + imageio-ffmpeg==0.8.2\n"}
+,{"stream_name":"stderr","time":72.976148253,"data":" + importlib-resources==7.1.0\n"}
+,{"stream_name":"stderr","time":72.976150707,"data":" + ipython==9.19.1\n"}
+,{"stream_name":"stderr","time":72.976153172,"data":" + ipython-pygments-lexers==1.2.0\n"}
+,{"stream_name":"stderr","time":72.976155628,"data":" + jedi==0.20.2\n"}
+,{"stream_name":"stderr","time":72.976158053,"data":" + kiwisolver==1.5.1\n"}
+,{"stream_name":"stderr","time":72.976160481,"data":" + lxml==6.2.1\n"}
+,{"stream_name":"stderr","time":72.976162883,"data":" + mani-skill==3.0.1\n"}
+,{"stream_name":"stderr","time":72.9761653,"data":" + matplotlib==3.11.2\n"}
+,{"stream_name":"stderr","time":72.976167719,"data":" + matplotlib-inline==0.2.2\n"}
+,{"stream_name":"stderr","time":72.976170151,"data":" + mplib==0.1.1\n"}
+,{"stream_name":"stderr","time":72.976172554,"data":" + nvidia-ml-py==13.620.70\n"}
+,{"stream_name":"stderr","time":72.976174983,"data":" + opencv-python==5.1.0.95\n"}
+,{"stream_name":"stderr","time":72.976177407,"data":" + pandas==3.1.2\n"}
+,{"stream_name":"stderr","time":72.976179812,"data":" + parso==0.8.8\n"}
+,{"stream_name":"stderr","time":72.976182216,"data":" + pexpect==4.9.0\n"}
+,{"stream_name":"stderr","time":72.976184606,"data":" + prompt-toolkit==3.0.53\n"}
+,{"stream_name":"stderr","time":72.976187038,"data":" + psutil==7.2.2\n"}
+,{"stream_name":"stderr","time":72.976189469,"data":" + ptyprocess==0.7.0\n"}
+,{"stream_name":"stderr","time":72.976191867,"data":" + pure-eval==0.2.4\n"}
+,{"stream_name":"stderr","time":72.976194284,"data":" + pygments==2.21.1\n"}
+,{"stream_name":"stderr","time":72.976196673,"data":" + pyparsing==3.3.4\n"}
+,{"stream_name":"stderr","time":72.976201826,"data":" + pyperclip==1.11.0\n"}
+,{"stream_name":"stderr","time":72.976204343,"data":" + python-dateutil==4.0.0\n"}
+,{"stream_name":"stderr","time":72.976206988,"data":" + pytorch-kinematics==0.7.6\n"}
+,{"stream_name":"stderr","time":72.976209533,"data":" + pytorch-seed==0.2.0\n"}
+,{"stream_name":"stderr","time":72.976211972,"data":" + pyyaml==6.0.5\n"}
+,{"stream_name":"stderr","time":72.976214388,"data":" + requests==2.34.2\n"}
+,{"stream_name":"stderr","time":72.976216833,"data":" + sapien==3.0.3\n"}
+,{"stream_name":"stderr","time":72.976219253,"data":" + scipy==1.17.1\n"}
+,{"stream_name":"stderr","time":72.976221656,"data":" + smmap==5.0.3\n"}
+,{"stream_name":"stderr","time":72.976224121,"data":" + stack-data==0.6.3\n"}
+,{"stream_name":"stderr","time":72.976226549,"data":" + tabulate==0.10.0\n"}
+,{"stream_name":"stderr","time":72.976228963,"data":" + toppra==0.6.11\n"}
+,{"stream_name":"stderr","time":72.976231377,"data":" + tqdm==4.70.2\n"}
+,{"stream_name":"stderr","time":72.976233775,"data":" + traitlets==5.16.1\n"}
+,{"stream_name":"stderr","time":72.976236204,"data":" + transforms3d==0.4.2\n"}
+,{"stream_name":"stderr","time":72.976238634,"data":" + trimesh==5.2.6\n"}
+,{"stream_name":"stderr","time":72.976241058,"data":" + truststore==0.10.5\n"}
+,{"stream_name":"stderr","time":72.976262005,"data":" + typeguard==4.7.0\n"}
+,{"stream_name":"stderr","time":72.976264449,"data":" + tyro==1.0.17\n"}
+,{"stream_name":"stderr","time":72.976266841,"data":" + tzdata==2026.6\n"}
+,{"stream_name":"stderr","time":72.976269221,"data":" + urllib3==2.8.1\n"}
+,{"stream_name":"stderr","time":72.976271613,"data":" + wcwidth==0.9.6\n"}
+,{"stream_name":"stderr","time":72.976274135,"data":"\n"}
+,{"stream_name":"stderr","time":72.976276523,"data":"Installed 71 packages in 827ms\n"}
+,{"stream_name":"stderr","time":72.976278987,"data":" + absl-py==2.5.1\n"}
+,{"stream_name":"stderr","time":72.976281397,"data":" + anyio==4.16.0\n"}
+,{"stream_name":"stderr","time":72.976283795,"data":" + arm-pytorch-utilities==0.5.0\n"}
+,{"stream_name":"stderr","time":72.976286227,"data":" + asttokens==3.0.2\n"}
+,{"stream_name":"stderr","time":72.976288632,"data":" + certifi==2026.11.20\n"}
+,{"stream_name":"stderr","time":72.97629105,"data":" + charset-normalizer==3.5.3\n"}
+,{"stream_name":"stderr","time":72.976293493,"data":" + click==8.5.1\n"}
+,{"stream_name":"stderr","time":72.976295893,"data":" + cloudpickle==3.1.3\n"}
+,{"stream_name":"stderr","time":72.976298308,"data":" + contourpy==1.3.3\n"}
+,{"stream_name":"stderr","time":72.976300728,"data":" + cycler==0.12.1\n"}
+,{"stream_name":"stderr","time":72.976303143,"data":" + dacite==1.9.3\n"}
+,{"stream_name":"stderr","time":72.97630569,"data":" + defusedxml==0.7.1\n"}
+,{"stream_name":"stderr","time":72.976308139,"data":" + docstring-parser==0.18.0\n"}
+,{"stream_name":"stderr","time":72.976310557,"data":" + executing==2.3.0\n"}
+,{"stream_name":"stderr","time":72.976312969,"data":" + farama-notifications==0.0.6\n"}
+,{"stream_name":"stderr","time":72.976315411,"data":" + fonttools==4.69.1\n"}
+,{"stream_name":"stderr","time":72.976317813,"data":" + gitdb==4.0.12\n"}
+,{"stream_name":"stderr","time":72.976320197,"data":" + gitpython==3.2.1\n"}
+,{"stream_name":"stderr","time":72.976322603,"data":" + gymnasium==1.4.0\n"}
+,{"stream_name":"stderr","time":72.976324995,"data":" + h11==0.16.0\n"}
+,{"stream_name":"stderr","time":72.976327398,"data":" + h5py==3.16.0\n"}
+,{"stream_name":"stderr","time":72.9763298,"data":" + hf-xet==1.8.2\n"}
+,{"stream_name":"stderr","time":72.976334475,"data":" + httpcore2==2.18.2\n"}
+,{"stream_name":"stderr","time":72.97633703,"data":" + httpx2==2.18.2\n"}
+,{"stream_name":"stderr","time":72.97634038,"data":" + huggingface-hub==2.8.0\n"}
+,{"stream_name":"stderr","time":72.976342927,"data":" + idna==3.22\n"}
+,{"stream_name":"stderr","time":72.976345331,"data":" + imageio==2.39.0\n"}
+,{"stream_name":"stderr","time":72.976347753,"data":" + imageio-ffmpeg==0.8.2\n"}
+,{"stream_name":"stderr","time":72.976350199,"data":" + importlib-resources==7.1.0\n"}
+,{"stream_name":"stderr","time":72.976352638,"data":" + ipython==9.19.1\n"}
+,{"stream_name":"stderr","time":72.976355107,"data":" + ipython-pygments-lexers==1.2.0\n"}
+,{"stream_name":"stderr","time":72.976357603,"data":" + jedi==0.20.2\n"}
+,{"stream_name":"stderr","time":72.976360014,"data":" + kiwisolver==1.5.1\n"}
+,{"stream_name":"stderr","time":72.976362524,"data":" + lxml==6.2.1\n"}
+,{"stream_name":"stderr","time":72.976364928,"data":" + mani-skill==3.0.1\n"}
+,{"stream_name":"stderr","time":72.976367373,"data":" + matplotlib==3.11.2\n"}
+,{"stream_name":"stderr","time":72.976369813,"data":" + matplotlib-inline==0.2.2\n"}
+,{"stream_name":"stderr","time":72.976372331,"data":" + mplib==0.1.1\n"}
+,{"stream_name":"stderr","time":72.976374745,"data":" + nvidia-ml-py==13.620.70\n"}
+,{"stream_name":"stderr","time":72.976377178,"data":" + opencv-python==5.1.0.95\n"}
+,{"stream_name":"stderr","time":72.976379634,"data":" + pandas==3.1.2\n"}
+,{"stream_name":"stderr","time":72.976382128,"data":" + parso==0.8.8\n"}
+,{"stream_name":"stderr","time":72.976384552,"data":" + pexpect==4.9.0\n"}
+,{"stream_name":"stderr","time":72.976386974,"data":" + prompt-toolkit==3.0.53\n"}
+,{"stream_name":"stderr","time":72.976389425,"data":" + psutil==7.2.2\n"}
+,{"stream_name":"stderr","time":72.976391898,"data":" + ptyprocess==0.7.0\n"}
+,{"stream_name":"stderr","time":72.976394348,"data":" + pure-eval==0.2.4\n"}
+,{"stream_name":"stderr","time":72.976396791,"data":" + pygments==2.21.1\n"}
+,{"stream_name":"stderr","time":72.976399218,"data":" + pyparsing==3.3.4\n"}
+,{"stream_name":"stderr","time":72.976401903,"data":" + pyperclip==1.11.0\n"}
+,{"stream_name":"stderr","time":72.976404401,"data":" + python-dateutil==4.0.0\n"}
+,{"stream_name":"stderr","time":72.976406851,"data":" + pytorch-kinematics==0.7.6\n"}
+,{"stream_name":"stderr","time":72.976409302,"data":" + pytorch-seed==0.2.0\n"}
+,{"stream_name":"stderr","time":72.976411749,"data":" + pyyaml==6.0.5\n"}
+,{"stream_name":"stderr","time":72.976414155,"data":" + requests==2.34.2\n"}
+,{"stream_name":"stderr","time":72.97641659,"data":" + sapien==3.0.3\n"}
+,{"stream_name":"stderr","time":72.976419004,"data":" + scipy==1.17.1\n"}
+,{"stream_name":"stderr","time":72.976421417,"data":" + smmap==5.0.3\n"}
+,{"stream_name":"stderr","time":72.976423825,"data":" + stack-data==0.6.3\n"}
+,{"stream_name":"stderr","time":72.976426245,"data":" + tabulate==0.10.0\n"}
+,{"stream_name":"stderr","time":72.976428737,"data":" + toppra==0.6.11\n"}
+,{"stream_name":"stderr","time":72.976431314,"data":" + tqdm==4.70.2\n"}
+,{"stream_name":"stderr","time":72.97643372900001,"data":" + traitlets==5.16.1\n"}
+,{"stream_name":"stderr","time":72.976436246,"data":" + transforms3d==0.4.2\n"}
+,{"stream_name":"stderr","time":72.976438695,"data":" + trimesh==5.2.6\n"}
+,{"stream_name":"stderr","time":72.976441118,"data":" + truststore==0.10.5\n"}
+,{"stream_name":"stderr","time":72.97644357,"data":" + typeguard==4.7.0\n"}
+,{"stream_name":"stderr","time":72.97644834,"data":" + tyro==1.0.17\n"}
+,{"stream_name":"stderr","time":72.976450906,"data":" + tzdata==2026.6\n"}
+,{"stream_name":"stderr","time":72.976453333,"data":" + urllib3==2.8.1\n"}
+,{"stream_name":"stderr","time":72.976455793,"data":" + wcwidth==0.9.6\n"}
+,{"stream_name":"stderr","time":82.094585458,"data":"/content/ms3_py311/lib/python3.11/site-packages/sapien/_vulkan_tricks.py:100: UserWarning: Failed to find glvnd ICD file. This is probably due to an incorrect or partial installation of the NVIDIA driver. SAPIEN will attempt to provide an ICD file anyway but it may not work.\n"}
+,{"stream_name":"stderr","time":82.094632146,"data":"  warn(\n"}
+,{"stream_name":"stderr","time":82.303241384,"data":"/content/ms3_py311/lib/python3.11/site-packages/sapien/_vulkan_tricks.py:100: UserWarning: Failed to find glvnd ICD file. This is probably due to an incorrect or partial installation of the NVIDIA driver. SAPIEN will attempt to provide an ICD file anyway but it may not work.\n"}
+,{"stream_name":"stderr","time":82.303268088,"data":"  warn(\n"}
+,{"stream_name":"stderr","time":82.303273705,"data":"\n"}
+,{"stream_name":"stderr","time":82.303278713,"data":"/content/ms3_py311/lib/python3.11/site-packages/sapien/_vulkan_tricks.py:100: UserWarning: Failed to find glvnd ICD file. This is probably due to an incorrect or partial installation of the NVIDIA driver. SAPIEN will attempt to provide an ICD file anyway but it may not work.\n"}
+,{"stream_name":"stderr","time":82.303284502,"data":"  warn(\n"}
+,{"stream_name":"stderr","time":87.02500058,"data":"\u003cfrozen runpy\u003e:128: RuntimeWarning: 'mani_skill.utils.download_asset' found in sys.modules after import of package 'mani_skill.utils', but prior to execution of 'mani_skill.utils.download_asset'; this may result in unpredictable behaviour\n"}
+,{"stream_name":"stdout","time":87.02695069,"data":"Downloading https://huggingface.co/datasets/haosulab/ManiSkill2/resolve/main/data/mani_skill2_ycb.zip\n"}
+,{"stream_name":"stderr","time":87.227669186,"data":"\r0.00iB [00:00, ?iB/s]\u003cfrozen runpy\u003e:128: RuntimeWarning: 'mani_skill.utils.download_asset' found in sys.modules after import of package 'mani_skill.utils', but prior to execution of 'mani_skill.utils.download_asset'; this may result in unpredictable behaviour\n"}
+,{"stream_name":"stderr","time":87.227705923,"data":"\r0.00iB [00:00, ?iB/s]\n"}
+,{"stream_name":"stderr","time":87.227712369,"data":"\u003cfrozen runpy\u003e:128: RuntimeWarning: 'mani_skill.utils.download_asset' found in sys.modules after import of package 'mani_skill.utils', but prior to execution of 'mani_skill.utils.download_asset'; this may result in unpredictable behaviour\n"}
+,{"stream_name":"stdout","time":87.228571487,"data":"Downloading https://huggingface.co/datasets/haosulab/ManiSkill2/resolve/main/data/mani_skill2_ycb.zip\n"}
+,{"stream_name":"stderr","time":87.805702007,"data":"\r0.00iB [00:00, ?iB/s]\r  0%|          | 8.00k/25.0M [00:00\u003c30:43, 14.2kiB/s]\r 48%|████▊     | 12.0M/25.0M [00:00\u003c00:00, 25.1MiB/s]\r 94%|█████████▍| 23.6M/25.0M [00:00\u003c00:00, 46.3MiB/s]\r  0%|          | 8.00k/25.0M [00:00\u003c30:43, 14.2kiB/s]\r 48%|████▊     | 12.0M/25.0M [00:00\u003c00:00, 25.1MiB/s]\r 94%|█████████▍| 23.6M/25.0M [00:00\u003c00:00, 46.3MiB/s]\n"}
+,{"stream_name":"stderr","time":87.813162796,"data":"\r  0%|          | 8.00k/25.0M [00:00\u003c30:43, 14.2kiB/s]\r 48%|████▊     | 12.0M/25.0M [00:00\u003c00:00, 25.1MiB/s]\r 94%|█████████▍| 23.6M/25.0M [00:00\u003c00:00, 46.3MiB/s]\r25.0MiB [00:00, 33.4MiB/s]                           \n"}
+,{"stream_name":"stderr","time":88.015682042,"data":"\r  0%|          | 0/550 [00:00\u003c?, ?it/s]\r 22%|██▏       | 119/550 [00:00\u003c00:00, 1189.78it/s]\r25.0MiB [00:00, 33.4MiB/s]                           \n"}
+,{"stream_name":"stderr","time":88.015722611,"data":"\r  0%|          | 0/550 [00:00\u003c?, ?it/s]\r 22%|██▏       | 119/550 [00:00\u003c00:00, 1189.78it/s]\n"}
+,{"stream_name":"stderr","time":88.015728097,"data":"\r25.0MiB [00:00, 33.4MiB/s]                           \n"}
+,{"stream_name":"stderr","time":88.319345048,"data":"\r  0%|          | 0/550 [00:00\u003c?, ?it/s]\r 22%|██▏       | 119/550 [00:00\u003c00:00, 1189.78it/s]\r 43%|████▎     | 238/550 [00:00\u003c00:00, 1130.61it/s]\r 64%|██████▍   | 352/550 [00:00\u003c00:00, 1119.79it/s]\r 43%|████▎     | 238/550 [00:00\u003c00:00, 1130.61it/s]\r 64%|██████▍   | 352/550 [00:00\u003c00:00, 1119.79it/s]\n"}
+,{"stream_name":"stderr","time":88.402109306,"data":"\r 43%|████▎     | 238/550 [00:00\u003c00:00, 1130.61it/s]\r 64%|██████▍   | 352/550 [00:00\u003c00:00, 1119.79it/s]\r 85%|████████▍ | 465/550 [00:00\u003c00:00, 1095.30it/s]\r100%|██████████| 550/550 [00:00\u003c00:00, 1112.80it/s]\n"}
+,{"stream_name":"stdout","time":88.407114141,"data":"================================================================================\n"}
+,{"stream_name":"stdout","time":88.40713452,"data":"Asset (ycb) is successfully downloaded to /root/.maniskill/data/assets/mani_skill2_ycb.\n"}
+,{"stream_name":"stdout","time":88.40713935,"data":"================================================================================\n"}
+,{"stream_name":"stderr","time":88.52957686,"data":"\r 85%|████████▍ | 465/550 [00:00\u003c00:00, 1095.30it/s]\r100%|██████████| 550/550 [00:00\u003c00:00, 1112.80it/s]\n"}
+,{"stream_name":"stderr","time":88.529611607,"data":"\n"}
+,{"stream_name":"stderr","time":88.52961591,"data":"\r 85%|████████▍ | 465/550 [00:00\u003c00:00, 1095.30it/s]\r100%|██████████| 550/550 [00:00\u003c00:00, 1112.80it/s]\n"}
+,{"stream_name":"stdout","time":88.610379664,"data":"================================================================================\n"}
+,{"stream_name":"stdout","time":88.610414971,"data":"Asset (ycb) is successfully downloaded to /root/.maniskill/data/assets/mani_skill2_ycb.\n"}
+,{"stream_name":"stdout","time":88.610420447,"data":"================================================================================\n"}
+,{"stream_name":"stderr","time":91.667754754,"data":"/content/ms3_py311/lib/python3.11/site-packages/sapien/_vulkan_tricks.py:100: UserWarning: Failed to find glvnd ICD file. This is probably due to an incorrect or partial installation of the NVIDIA driver. SAPIEN will attempt to provide an ICD file anyway but it may not work.\n"}
+,{"stream_name":"stderr","time":91.667801423,"data":"  warn(\n"}
+,{"stream_name":"stderr","time":91.870536595,"data":"/content/ms3_py311/lib/python3.11/site-packages/sapien/_vulkan_tricks.py:100: UserWarning: Failed to find glvnd ICD file. This is probably due to an incorrect or partial installation of the NVIDIA driver. SAPIEN will attempt to provide an ICD file anyway but it may not work.\n"}
+,{"stream_name":"stderr","time":91.870564262,"data":"  warn(\n"}
+,{"stream_name":"stderr","time":91.870568409,"data":"\n"}
+,{"stream_name":"stderr","time":91.870573474,"data":"/content/ms3_py311/lib/python3.11/site-packages/sapien/_vulkan_tricks.py:100: UserWarning: Failed to find glvnd ICD file. This is probably due to an incorrect or partial installation of the NVIDIA driver. SAPIEN will attempt to provide an ICD file anyway but it may not work.\n"}
+,{"stream_name":"stderr","time":91.870580697,"data":"  warn(\n"}
+,{"stream_name":"stdout","time":93.361034776,"data":"PyTorch: 2.6.0+cu124 | GPU: Tesla T4\n"}
+,{"stream_name":"stdout","time":93.563997152,"data":"PyTorch: 2.6.0+cu124 | GPU: Tesla T4\n"}
+,{"stream_name":"stdout","time":94.128511674,"data":"READY! PY_BIN = /content/ms3_py311/bin/python\n"}
+,{"stream_name":"stdout","time":94.551290673,"data":"Unpacked 16 clean Python modules to src/ | MODE=full | CKPT_DIR=checkpoints_v7_full_seed42\n"}
+,{"stream_name":"stdout","time":94.754156564,"data":"Running: /content/ms3_py311/bin/python -u tests/test_core.py\n"}
+,{"stream_name":"stdout","time":96.66951621,"data":"[PASS] test_conformal_finite_sample_guarantee\n"}
+,{"stream_name":"stdout","time":97.18156346,"data":"[PASS] test_composite_abort_rule (Monte Carlo unsafe rate 0.052)\n"}
+,{"stream_name":"stdout","time":97.181611211,"data":"[PASS] test_physics_3d_voxel_and_adaptive_grasp (vis=0.392, adaptive_z=0.105m)\n"}
+,{"stream_name":"stdout","time":97.406291301,"data":"[PASS] PICLAWWorldModel(Full) params=252,646\n"}
+,{"stream_name":"stdout","time":97.406327023,"data":"[PASS] PICLAWWorldModel(NoPhys3D) params=236,006\n"}
+,{"stream_name":"stdout","time":97.406330575,"data":"[PASS] PICLAWWorldModel(NoGRU) params=174,438\n"}
+,{"stream_name":"stdout","time":97.406333169,"data":"[PASS] PICLAWWorldModel(M1) params=214,754\n"}
+,{"stream_name":"stdout","time":97.406335678,"data":"[PASS] SimpleMLPVisibilityPredictor\n"}
+,{"stream_name":"stdout","time":97.938826359,"data":"[PASS] test_energy_meter (arm_step=4.461J, gpu_call=0.0028J)\n"}
+,{"stream_name":"stdout","time":97.938864386,"data":"[PASS] test_gripper_turns_only_for_wide_objects\n"}
+,{"stream_name":"stdout","time":97.938868248,"data":"[PASS] test_v7_continuous_ray_offset_steep_vs_side (top=0.0000m, steep=0.0103m, side=0.0220m, cup_z=0.034m)\n"}
+,{"stream_name":"stdout","time":97.938871216,"data":"[PASS] test_v7_short_object_grasp_z_and_bowl_rim_grasp (can_z=0.018m, bowl_x=-0.066m)\n"}
+,{"stream_name":"stdout","time":97.938873861,"data":"[PASS] test_v7_orthogonal_retry_includes_far_views ([4, 5, 3, 6, 7, 1, 2])\n"}
+,{"stream_name":"stdout","time":97.938876345,"data":"[PASS] test_v7_triangulation_azimuth_bonus (cam4=0.949, cam5=0.949, cam3=0.000)\n"}
+,{"stream_name":"stdout","time":97.938878784,"data":"[PASS] test_v7_real_ycbv_has_belief_current_guard\n"}
+,{"stream_name":"stdout","time":97.938881171,"data":"\n"}
+,{"stream_name":"stdout","time":97.938884323,"data":"ALL 11 V7 CORE + REGRESSION UNIT TESTS PASSED!\n"}
+,{"stream_name":"stdout","time":98.523884193,"data":"Running: /content/ms3_py311/bin/python -u -m src.grasp_fix_check --out checkpoints_v7_full_seed42_arm_fix/grasp_fix.csv --n 30 --shard 0 --n-shards 2\n"}
+,{"stream_name":"stdout","time":98.523913883,"data":"Running: /content/ms3_py311/bin/python -u -m src.grasp_fix_check --out checkpoints_v7_full_seed42_arm_fix/grasp_fix.csv --n 30 --shard 1 --n-shards 2\n"}
+,{"stream_name":"stdout","time":3377.494390035,"data":"--- shard 0 (exit code 0) ---\n"}
+,{"stream_name":"stdout","time":3377.494438832,"data":"  warnings.warn(message)\n"}
+,{"stream_name":"stdout","time":3377.494444252,"data":"  [HiddenCupLab-v5] Seen (5): ['ceramic_cup', 'ycb:065-a_cups', 'ycb:065-b_cups', 'ycb:005_tomato_soup_can', 'ycb:010_potted_meat_can'] | Unseen (5): ['ycb:006_mustard_bottle', 'ycb:025_mug', 'ycb:007_tuna_fish_can', 'ycb:024_bowl', 'ycb:004_sugar_box']\n"}
+,{"stream_name":"stdout","time":3377.494450609,"data":"--- shard 1 (exit code 0) ---\n"}
+,{"stream_name":"stdout","time":3377.494454998,"data":"  warnings.warn(message)\n"}
+,{"stream_name":"stdout","time":3377.494460853,"data":"  [HiddenCupLab-v5] Seen (5): ['ceramic_cup', 'ycb:065-a_cups', 'ycb:065-b_cups', 'ycb:005_tomato_soup_can', 'ycb:010_potted_meat_can'] | Unseen (5): ['ycb:006_mustard_bottle', 'ycb:025_mug', 'ycb:007_tuna_fish_can', 'ycb:024_bowl', 'ycb:004_sugar_box']\n"}
+,{"stream_name":"stdout","time":3378.547112776,"data":"Lift success (%)\n"}
+,{"stream_name":"stdout","time":3378.735009415,"data":"Running: /content/ms3_py311/bin/python -u -m src.benchmark_runner --mode full --stage segnet --ckpt-dir checkpoints_v7_full_seed42 --out v7_results_full_seed42.json --train-seed 42\n"}
+,{"stream_name":"stdout","time":3382.047260592,"data":"=== Hidden CUP v5 (PI-CLAW) | stage=segnet | mode=FULL | device=cuda | nvml=nvml_hardware_mJ_counter ===\n"}
+,{"stream_name":"stdout","time":3383.040379061,"data":"/content/ms3_py311/lib/python3.11/site-packages/sapien/_vulkan_tricks.py:100: UserWarning: Failed to find glvnd ICD file. This is probably due to an incorrect or partial installation of the NVIDIA driver. SAPIEN will attempt to provide an ICD file anyway but it may not work.\n"}
+,{"stream_name":"stdout","time":3383.040416706,"data":"  warn(\n"}
+,{"stream_name":"stdout","time":3384.371799531,"data":"/content/ms3_py311/lib/python3.11/site-packages/torch/random.py:187: UserWarning: CUDA reports that you have 2 available devices, and you have used fork_rng without explicitly specifying which devices are being used. For safety, we initialize *every* CUDA device by default, which can be quite slow if you have a lot of CUDAs. If you know that you are only making use of a few CUDA devices, set the environment variable CUDA_VISIBLE_DEVICES or the 'devices' keyword argument of fork_rng with the set of devices you are actually using. For example, if you are using CPU only, set device.upper()_VISIBLE_DEVICES= or devices=[]; if you are using device 0 only, set CUDA_VISIBLE_DEVICES=0 or devices=[0].  To initialize all devices and suppress this warning, set the 'devices' keyword argument to `range(torch.cuda.device_count())`.\n"}
+,{"stream_name":"stdout","time":3384.37183761,"data":"  warnings.warn(message)\n"}
+,{"stream_name":"stdout","time":3385.596604673,"data":"  [HiddenCupLab-v5] Seen (5): ['ceramic_cup', 'ycb:065-a_cups', 'ycb:065-b_cups', 'ycb:005_tomato_soup_can', 'ycb:010_potted_meat_can'] | Unseen (5): ['ycb:006_mustard_bottle', 'ycb:025_mug', 'ycb:007_tuna_fish_can', 'ycb:024_bowl', 'ycb:004_sugar_box']\n"}
+,{"stream_name":"stdout","time":3386.569205254,"data":"\n"}
+,{"stream_name":"stdout","time":3386.56925506,"data":"[Stage 1] Collecting 900 TRAIN + 150 VAL dual-occluder 3-step scenes...\n"}
+,{"stream_name":"stdout","time":3394.183177932,"data":"  [Collect offset=10000] 100/900 scenes (7.6s)\n"}
+,{"stream_name":"stdout","time":3401.880229009,"data":"  [Collect offset=10000] 200/900 scenes (15.3s)\n"}
+,{"stream_name":"stdout","time":3409.736484951,"data":"  [Collect offset=10000] 300/900 scenes (23.2s)\n"}
+,{"stream_name":"stdout","time":3417.662380431,"data":"  [Collect offset=10000] 400/900 scenes (31.1s)\n"}
+,{"stream_name":"stdout","time":3425.521404813,"data":"  [Collect offset=10000] 500/900 scenes (39.0s)\n"}
+,{"stream_name":"stdout","time":3433.426063086,"data":"  [Collect offset=10000] 600/900 scenes (46.9s)\n"}
+,{"stream_name":"stdout","time":3441.134731599,"data":"  [Collect offset=10000] 700/900 scenes (54.6s)\n"}
+,{"stream_name":"stdout","time":3448.979019375,"data":"  [Collect offset=10000] 800/900 scenes (62.4s)\n"}
+,{"stream_name":"stdout","time":3456.716830761,"data":"  [Collect offset=10000] 900/900 scenes (70.1s)\n"}
+,{"stream_name":"stdout","time":3465.628132228,"data":"  [Collect offset=30000] 100/150 scenes (8.0s)\n"}
+,{"stream_name":"stdout","time":3469.492429767,"data":"  [Collect offset=30000] 150/150 scenes (11.9s)\n"}
+,{"stream_name":"stdout","time":3469.492457862,"data":"\n"}
+,{"stream_name":"stdout","time":3469.492464869,"data":"[Stage 1] Training CupBoxSegNet (24 epochs)...\n"}
+,{"stream_name":"stdout","time":3479.810587127,"data":"  [SegNet] Epoch 01/24 | Loss=0.9957 | 6.5s\n"}
+,{"stream_name":"stdout","time":3549.079450439,"data":"  [SegNet] Epoch 12/24 | Loss=0.0088 | 75.8s\n"}
+,{"stream_name":"stdout","time":3624.395679822,"data":"  [SegNet] Epoch 24/24 | Loss=0.0034 | 151.1s\n"}
+,{"stream_name":"stdout","time":3624.731291326,"data":"  Held-out SegNet Target IoU=0.9932 | Box IoU=0.9998\n"}
+,{"stream_name":"stdout","time":3629.516421343,"data":"\n"}
+,{"stream_name":"stdout","time":3629.516480407,"data":"[DONE] Stage segnet checkpointed cleanly!\n"}
+,{"stream_name":"stdout","time":3629.71886874,"data":"Running: /content/ms3_py311/bin/python -u -m src.benchmark_runner --mode full --stage worldmodel --ckpt-dir checkpoints_v7_full_seed42 --out v7_results_full_seed42.json --train-seed 42\n"}
+,{"stream_name":"stdout","time":3632.553090241,"data":"=== Hidden CUP v5 (PI-CLAW) | stage=worldmodel | mode=FULL | device=cuda | nvml=nvml_hardware_mJ_counter ===\n"}
+,{"stream_name":"stdout","time":3633.264327225,"data":"\n"}
+,{"stream_name":"stdout","time":3633.26436139,"data":"[Stage 2] Training PI-CLAW (Full) + 3 Controlled Ablations + SimpleMLP (50 ep)...\n"}
+,{"stream_name":"stdout","time":3639.802894075,"data":"  [PI-CLAW_Full    ] Epoch 01/50 | Loss=0.1924 | 5.3s\n"}
+,{"stream_name":"stdout","time":3754.215060194,"data":"  [PI-CLAW_Full    ] Epoch 25/50 | Loss=0.0695 | 119.7s\n"}
+,{"stream_name":"stdout","time":3872.684204657,"data":"  [PI-CLAW_Full    ] Epoch 50/50 | Loss=0.0672 | 238.1s\n"}
+,{"stream_name":"stdout","time":3877.192820711,"data":"  [NoPhys3D        ] Epoch 01/50 | Loss=0.2150 | 4.5s\n"}
+,{"stream_name":"stdout","time":3984.721837569,"data":"  [NoPhys3D        ] Epoch 25/50 | Loss=0.0993 | 112.0s\n"}
+,{"stream_name":"stdout","time":4095.373080855,"data":"  [NoPhys3D        ] Epoch 50/50 | Loss=0.0927 | 222.7s\n"}
+,{"stream_name":"stdout","time":4100.004279712,"data":"  [NoGRU           ] Epoch 01/50 | Loss=0.1861 | 4.6s\n"}
+,{"stream_name":"stdout","time":4213.424476704,"data":"  [NoGRU           ] Epoch 25/50 | Loss=0.0647 | 118.0s\n"}
+,{"stream_name":"stdout","time":4331.238745829,"data":"  [NoGRU           ] Epoch 50/50 | Loss=0.0603 | 235.9s\n"}
+,{"stream_name":"stdout","time":4333.309006146,"data":"  [SingleHead_M1   ] Epoch 01/50 | Loss=0.1920 | 2.1s\n"}
+,{"stream_name":"stdout","time":4380.438657922,"data":"  [SingleHead_M1   ] Epoch 25/50 | Loss=0.0624 | 49.2s\n"}
+,{"stream_name":"stdout","time":4430.09285948,"data":"  [SingleHead_M1   ] Epoch 50/50 | Loss=0.0593 | 98.8s\n"}
+,{"stream_name":"stdout","time":4430.772461996,"data":"  [SimpleMLP       ] Epoch 01/50 | Loss=0.1923 | 0.7s\n"}
+,{"stream_name":"stdout","time":4459.990166332,"data":"  [SimpleMLP       ] Epoch 50/50 | Loss=0.0830 | 29.9s\n"}
+,{"stream_name":"stdout","time":4460.394868378,"data":"\n"}
+,{"stream_name":"stdout","time":4460.394893792,"data":"--- Offline World Model \u0026 Controlled Architectural Ablations (Held-Out Dual-Occluder Val) ---\n"}
+,{"stream_name":"stdout","time":4460.394899695,"data":"Predictor                      MAE    RMSE     R^2  Spearman   Top-1%     ECE  ExistBrier\n"}
+,{"stream_name":"stdout","time":4460.394904373,"data":"PICLAW_Full                 0.1026  0.1382   0.889     0.780    99.7%  0.0191      0.0000\n"}
+,{"stream_name":"stdout","time":4460.394908459,"data":"Ablation_NoPhys3D           0.1531  0.2196   0.721     0.678    89.0%  0.0235      0.0001\n"}
+,{"stream_name":"stdout","time":4460.394913188,"data":"Ablation_NoGRU              0.0655  0.1133   0.926     0.915    97.7%  0.0179      0.0000\n"}
+,{"stream_name":"stdout","time":4460.394962731,"data":"Ablation_M1                 0.0519  0.1035   0.938     0.936    98.3%  0.0165      0.0000\n"}
+,{"stream_name":"stdout","time":4460.394972665,"data":"SimpleMLP_Baseline          0.1003  0.1732   0.826     0.850    99.0%  0.0248      0.0225\n"}
+,{"stream_name":"stdout","time":4460.39498602,"data":"Real3D_VoxelRayPrior        0.1386  0.2067   0.753     0.729    92.7%  0.0746         N/A\n"}
+,{"stream_name":"stdout","time":4461.15666988,"data":"\n"}
+,{"stream_name":"stdout","time":4461.156703038,"data":"[DONE] Stage worldmodel checkpointed cleanly!\n"}
+,{"stream_name":"stdout","time":4461.35762128,"data":"Running: /content/ms3_py311/bin/python -u -m src.benchmark_runner --mode full --stage calibrate --ckpt-dir checkpoints_v7_full_seed42 --out v7_results_full_seed42.json --train-seed 42\n"}
+,{"stream_name":"stdout","time":4464.082109374,"data":"=== Hidden CUP v5 (PI-CLAW) | stage=calibrate | mode=FULL | device=cuda | nvml=nvml_hardware_mJ_counter ===\n"}
+,{"stream_name":"stdout","time":4464.9290081,"data":"/content/ms3_py311/lib/python3.11/site-packages/sapien/_vulkan_tricks.py:100: UserWarning: Failed to find glvnd ICD file. This is probably due to an incorrect or partial installation of the NVIDIA driver. SAPIEN will attempt to provide an ICD file anyway but it may not work.\n"}
+,{"stream_name":"stdout","time":4464.929045505,"data":"  warn(\n"}
+,{"stream_name":"stdout","time":4466.339639085,"data":"/content/ms3_py311/lib/python3.11/site-packages/torch/random.py:187: UserWarning: CUDA reports that you have 2 available devices, and you have used fork_rng without explicitly specifying which devices are being used. For safety, we initialize *every* CUDA device by default, which can be quite slow if you have a lot of CUDAs. If you know that you are only making use of a few CUDA devices, set the environment variable CUDA_VISIBLE_DEVICES or the 'devices' keyword argument of fork_rng with the set of devices you are actually using. For example, if you are using CPU only, set device.upper()_VISIBLE_DEVICES= or devices=[]; if you are using device 0 only, set CUDA_VISIBLE_DEVICES=0 or devices=[0].  To initialize all devices and suppress this warning, set the 'devices' keyword argument to `range(torch.cuda.device_count())`.\n"}
+,{"stream_name":"stdout","time":4466.339688666,"data":"  warnings.warn(message)\n"}
+,{"stream_name":"stdout","time":4467.548397435,"data":"  [HiddenCupLab-v5] Seen (5): ['ceramic_cup', 'ycb:065-a_cups', 'ycb:065-b_cups', 'ycb:005_tomato_soup_can', 'ycb:010_potted_meat_can'] | Unseen (5): ['ycb:006_mustard_bottle', 'ycb:025_mug', 'ycb:007_tuna_fish_can', 'ycb:024_bowl', 'ycb:004_sugar_box']\n"}
+,{"stream_name":"stdout","time":4468.539611991,"data":"\n"}
+,{"stream_name":"stdout","time":4468.539652259,"data":"[Stage 3] Calibrating Split Conformal Safe-Abort on n_cal=60 disjoint absent scenes (delta=0.05)...\n"}
+,{"stream_name":"stdout","time":4665.305374787,"data":"  [Conformal Calibration] n_cal=60 | delta=0.050 | lambda_hat=0.0001 | cal_mean=0.0000 | theoretical_bound \u003c= 0.0492\n"}
+,{"stream_name":"stdout","time":4668.292096822,"data":"\n"}
+,{"stream_name":"stdout","time":4668.292134266,"data":"[DONE] Stage calibrate checkpointed cleanly!\n"}
+,{"stream_name":"stdout","time":4668.49810904,"data":"Running: /content/ms3_py311/bin/python -u -m src.benchmark_runner --mode full --stage eval --ckpt-dir checkpoints_v7_full_seed42 --out v7_results_full_seed42.json --train-seed 42\n"}
+,{"stream_name":"stdout","time":4671.685040579,"data":"=== Hidden CUP v5 (PI-CLAW) | stage=eval | mode=FULL | device=cuda | nvml=nvml_hardware_mJ_counter ===\n"}
+,{"stream_name":"stdout","time":4672.729688681,"data":"/content/ms3_py311/lib/python3.11/site-packages/sapien/_vulkan_tricks.py:100: UserWarning: Failed to find glvnd ICD file. This is probably due to an incorrect or partial installation of the NVIDIA driver. SAPIEN will attempt to provide an ICD file anyway but it may not work.\n"}
+,{"stream_name":"stdout","time":4672.729731734,"data":"  warn(\n"}
+,{"stream_name":"stdout","time":4674.313806208,"data":"/content/ms3_py311/lib/python3.11/site-packages/torch/random.py:187: UserWarning: CUDA reports that you have 2 available devices, and you have used fork_rng without explicitly specifying which devices are being used. For safety, we initialize *every* CUDA device by default, which can be quite slow if you have a lot of CUDAs. If you know that you are only making use of a few CUDA devices, set the environment variable CUDA_VISIBLE_DEVICES or the 'devices' keyword argument of fork_rng with the set of devices you are actually using. For example, if you are using CPU only, set device.upper()_VISIBLE_DEVICES= or devices=[]; if you are using device 0 only, set CUDA_VISIBLE_DEVICES=0 or devices=[0].  To initialize all devices and suppress this warning, set the 'devices' keyword argument to `range(torch.cuda.device_count())`.\n"}
+,{"stream_name":"stdout","time":4674.31385461,"data":"  warnings.warn(message)\n"}
+,{"stream_name":"stdout","time":4675.654414928,"data":"  [HiddenCupLab-v5] Seen (5): ['ceramic_cup', 'ycb:065-a_cups', 'ycb:065-b_cups', 'ycb:005_tomato_soup_can', 'ycb:010_potted_meat_can'] | Unseen (5): ['ycb:006_mustard_bottle', 'ycb:025_mug', 'ycb:007_tuna_fish_can', 'ycb:024_bowl', 'ycb:004_sugar_box']\n"}
+,{"stream_name":"stdout","time":4676.84458579,"data":"\n"}
+,{"stream_name":"stdout","time":4676.844626495,"data":"[Stage 4] Running 9-Method Paired Dual-Occluder Benchmark (10 seeds x 30 scenes)...\n"}
+,{"stream_name":"stdout","time":4751.994974298,"data":"    [Seed 101] 1/9 A_Direct               | SR=  6.7% | E= 210.2J | FalseAbort= 0.0% | 75.1s\n"}
+,{"stream_name":"stdout","time":4844.248451967,"data":"    [Seed 101] 2/9 B_AlwaysTop            | SR= 66.7% | E= 219.4J | FalseAbort= 0.0% | 92.2s\n"}
+,{"stream_name":"stdout","time":4937.745360332,"data":"    [Seed 101] 3/9 C_RandomView           | SR= 86.7% | E= 221.8J | FalseAbort= 0.0% | 93.5s\n"}
+,{"stream_name":"stdout","time":5032.065721429,"data":"    [Seed 101] 4/9 D_GeomRayNBV           | SR= 96.7% | E= 230.9J | FalseAbort= 0.0% | 94.3s\n"}
+,{"stream_name":"stdout","time":5124.712046792,"data":"    [Seed 101] 5/9 E_UncertNBV            | SR= 90.0% | E= 223.1J | FalseAbort= 0.0% | 92.6s\n"}
+,{"stream_name":"stdout","time":5216.297104022,"data":"    [Seed 101] 6/9 F_MLP_CostGate         | SR= 83.3% | E= 226.1J | FalseAbort= 0.0% | 91.6s\n"}
+,{"stream_name":"stdout","time":5312.770389426,"data":"    [Seed 101] 7/9 G_GreedyNBV            | SR= 86.7% | E= 228.1J | FalseAbort= 0.0% | 96.5s\n"}
+,{"stream_name":"stdout","time":5408.46952777,"data":"    [Seed 101] 8/9 H_PICLAW_Ours          | SR= 80.0% | E= 227.5J | FalseAbort= 0.0% | 95.7s\n"}
+,{"stream_name":"stdout","time":5555.135064359,"data":"    [Seed 101] 9/9 I_Exhaustive_GateOFF   | SR= 86.7% | E= 361.5J | FalseAbort= 0.0% | 146.7s\n"}
+,{"stream_name":"stdout","time":5555.135104659,"data":"  [Eval] Saved seed 101 (1/10) in 878.3s\n"}
+,{"stream_name":"stdout","time":5630.943094782,"data":"    [Seed 102] 1/9 A_Direct               | SR=  0.0% | E= 212.2J | FalseAbort= 0.0% | 75.8s\n"}
+,{"stream_name":"stdout","time":5723.012181521,"data":"    [Seed 102] 2/9 B_AlwaysTop            | SR= 83.3% | E= 218.5J | FalseAbort= 0.0% | 92.1s\n"}
+,{"stream_name":"stdout","time":5822.711580135,"data":"    [Seed 102] 3/9 C_RandomView           | SR= 83.3% | E= 236.3J | FalseAbort= 0.0% | 99.7s\n"}
+,{"stream_name":"stdout","time":5918.701902388,"data":"    [Seed 102] 4/9 D_GeomRayNBV           | SR= 93.3% | E= 229.4J | FalseAbort= 0.0% | 96.0s\n"}
+,{"stream_name":"stdout","time":6013.536934689,"data":"    [Seed 102] 5/9 E_UncertNBV            | SR= 83.3% | E= 224.8J | FalseAbort= 0.0% | 94.8s\n"}
+,{"stream_name":"stdout","time":6107.044959499,"data":"    [Seed 102] 6/9 F_MLP_CostGate         | SR= 83.3% | E= 225.5J | FalseAbort= 0.0% | 93.5s\n"}
+,{"stream_name":"stdout","time":6202.890520895,"data":"    [Seed 102] 7/9 G_GreedyNBV            | SR= 90.0% | E= 227.4J | FalseAbort= 0.0% | 95.8s\n"}
+,{"stream_name":"stdout","time":6297.378337701,"data":"    [Seed 102] 8/9 H_PICLAW_Ours          | SR= 83.3% | E= 226.9J | FalseAbort= 0.0% | 94.5s\n"}
+,{"stream_name":"stdout","time":6445.552119282,"data":"    [Seed 102] 9/9 I_Exhaustive_GateOFF   | SR= 86.7% | E= 372.9J | FalseAbort= 0.0% | 148.2s\n"}
+,{"stream_name":"stdout","time":6445.552164003,"data":"  [Eval] Saved seed 102 (2/10) in 890.4s\n"}
+,{"stream_name":"stdout","time":6520.451619578,"data":"    [Seed 103] 1/9 A_Direct               | SR=  3.3% | E= 213.0J | FalseAbort= 0.0% | 74.9s\n"}
+,{"stream_name":"stdout","time":6611.567091451,"data":"    [Seed 103] 2/9 B_AlwaysTop            | SR= 73.3% | E= 218.9J | FalseAbort= 0.0% | 91.1s\n"}
+,{"stream_name":"stdout","time":6705.444037231,"data":"    [Seed 103] 3/9 C_RandomView           | SR= 76.7% | E= 226.6J | FalseAbort= 0.0% | 93.9s\n"}
+,{"stream_name":"stdout","time":6797.802701899,"data":"    [Seed 103] 4/9 D_GeomRayNBV           | SR= 96.7% | E= 227.3J | FalseAbort= 0.0% | 92.4s\n"}
+,{"stream_name":"stdout","time":6891.118247308,"data":"    [Seed 103] 5/9 E_UncertNBV            | SR= 93.3% | E= 225.7J | FalseAbort= 0.0% | 93.3s\n"}
+,{"stream_name":"stdout","time":6983.092376924,"data":"    [Seed 103] 6/9 F_MLP_CostGate         | SR= 93.3% | E= 223.1J | FalseAbort= 0.0% | 92.0s\n"}
+,{"stream_name":"stdout","time":7074.301750574,"data":"    [Seed 103] 7/9 G_GreedyNBV            | SR= 90.0% | E= 226.3J | FalseAbort= 0.0% | 91.2s\n"}
+,{"stream_name":"stdout","time":7165.953240543,"data":"    [Seed 103] 8/9 H_PICLAW_Ours          | SR= 90.0% | E= 226.8J | FalseAbort= 0.0% | 91.6s\n"}
+,{"stream_name":"stdout","time":7311.07914274,"data":"    [Seed 103] 9/9 I_Exhaustive_GateOFF   | SR= 96.7% | E= 369.0J | FalseAbort= 0.0% | 145.1s\n"}
+,{"stream_name":"stdout","time":7311.079183218,"data":"  [Eval] Saved seed 103 (3/10) in 865.5s\n"}
+,{"stream_name":"stdout","time":7384.142626173,"data":"    [Seed 104] 1/9 A_Direct               | SR=  3.3% | E= 212.4J | FalseAbort= 0.0% | 73.0s\n"}
+,{"stream_name":"stdout","time":7474.793692629,"data":"    [Seed 104] 2/9 B_AlwaysTop            | SR= 73.3% | E= 218.5J | FalseAbort= 0.0% | 90.6s\n"}
+,{"stream_name":"stdout","time":7569.322605491,"data":"    [Seed 104] 3/9 C_RandomView           | SR= 86.7% | E= 229.4J | FalseAbort= 0.0% | 94.5s\n"}
+,{"stream_name":"stdout","time":7662.261606245,"data":"    [Seed 104] 4/9 D_GeomRayNBV           | SR= 93.3% | E= 227.9J | FalseAbort= 0.0% | 92.9s\n"}
+,{"stream_name":"stdout","time":7757.318218646,"data":"    [Seed 104] 5/9 E_UncertNBV            | SR= 73.3% | E= 231.5J | FalseAbort= 0.0% | 95.1s\n"}
+,{"stream_name":"stdout","time":7850.814741505,"data":"    [Seed 104] 6/9 F_MLP_CostGate         | SR= 86.7% | E= 223.4J | FalseAbort= 0.0% | 93.5s\n"}
+,{"stream_name":"stdout","time":7943.866176196,"data":"    [Seed 104] 7/9 G_GreedyNBV            | SR= 96.7% | E= 225.6J | FalseAbort= 0.0% | 93.1s\n"}
+,{"stream_name":"stdout","time":8035.968612922,"data":"    [Seed 104] 8/9 H_PICLAW_Ours          | SR= 86.7% | E= 224.8J | FalseAbort= 0.0% | 92.1s\n"}
+,{"stream_name":"stdout","time":8175.725974441,"data":"    [Seed 104] 9/9 I_Exhaustive_GateOFF   | SR= 83.3% | E= 358.2J | FalseAbort= 0.0% | 139.8s\n"}
+,{"stream_name":"stdout","time":8175.726017524,"data":"  [Eval] Saved seed 104 (4/10) in 864.6s\n"}
+,{"stream_name":"stdout","time":8247.279753492,"data":"    [Seed 105] 1/9 A_Direct               | SR=  3.3% | E= 208.6J | FalseAbort= 0.0% | 71.5s\n"}
+,{"stream_name":"stdout","time":8335.452358731,"data":"    [Seed 105] 2/9 B_AlwaysTop            | SR= 83.3% | E= 218.4J | FalseAbort= 0.0% | 88.2s\n"}
+,{"stream_name":"stdout","time":8427.030527686,"data":"    [Seed 105] 3/9 C_RandomView           | SR= 96.7% | E= 228.1J | FalseAbort= 0.0% | 91.6s\n"}
+,{"stream_name":"stdout","time":8518.709413856,"data":"    [Seed 105] 4/9 D_GeomRayNBV           | SR=100.0% | E= 228.3J | FalseAbort= 0.0% | 91.7s\n"}
+,{"stream_name":"stdout","time":8614.980469747,"data":"    [Seed 105] 5/9 E_UncertNBV            | SR= 86.7% | E= 228.4J | FalseAbort= 0.0% | 96.3s\n"}
+,{"stream_name":"stdout","time":8707.692854416,"data":"    [Seed 105] 6/9 F_MLP_CostGate         | SR= 83.3% | E= 223.0J | FalseAbort= 0.0% | 92.7s\n"}
+,{"stream_name":"stdout","time":8797.238046016,"data":"    [Seed 105] 7/9 G_GreedyNBV            | SR= 93.3% | E= 226.7J | FalseAbort= 0.0% | 89.5s\n"}
+,{"stream_name":"stdout","time":8887.237662388,"data":"    [Seed 105] 8/9 H_PICLAW_Ours          | SR= 90.0% | E= 226.5J | FalseAbort= 0.0% | 90.0s\n"}
+,{"stream_name":"stdout","time":9023.186606722,"data":"    [Seed 105] 9/9 I_Exhaustive_GateOFF   | SR= 93.3% | E= 357.5J | FalseAbort= 0.0% | 136.0s\n"}
+,{"stream_name":"stdout","time":9023.186647227,"data":"  [Eval] Saved seed 105 (5/10) in 847.5s\n"}
+,{"stream_name":"stdout","time":9094.570292523,"data":"    [Seed 106] 1/9 A_Direct               | SR= 10.0% | E= 207.4J | FalseAbort= 0.0% | 71.4s\n"}
+,{"stream_name":"stdout","time":9181.786413638,"data":"    [Seed 106] 2/9 B_AlwaysTop            | SR= 80.0% | E= 219.5J | FalseAbort= 0.0% | 87.2s\n"}
+,{"stream_name":"stdout","time":9271.691320631,"data":"    [Seed 106] 3/9 C_RandomView           | SR= 80.0% | E= 229.7J | FalseAbort= 0.0% | 89.9s\n"}
+,{"stream_name":"stdout","time":9363.738504457,"data":"    [Seed 106] 4/9 D_GeomRayNBV           | SR= 96.7% | E= 233.1J | FalseAbort= 0.0% | 92.0s\n"}
+,{"stream_name":"stdout","time":9459.068699516,"data":"    [Seed 106] 5/9 E_UncertNBV            | SR= 80.0% | E= 237.0J | FalseAbort= 0.0% | 95.3s\n"}
+,{"stream_name":"stdout","time":9549.604717643,"data":"    [Seed 106] 6/9 F_MLP_CostGate         | SR= 83.3% | E= 225.9J | FalseAbort= 0.0% | 90.5s\n"}
+,{"stream_name":"stdout","time":9641.199446976,"data":"    [Seed 106] 7/9 G_GreedyNBV            | SR= 86.7% | E= 230.8J | FalseAbort= 0.0% | 91.6s\n"}
+,{"stream_name":"stdout","time":9732.976322587,"data":"    [Seed 106] 8/9 H_PICLAW_Ours          | SR= 76.7% | E= 231.3J | FalseAbort= 0.0% | 91.8s\n"}
+,{"stream_name":"stdout","time":9872.994280928,"data":"    [Seed 106] 9/9 I_Exhaustive_GateOFF   | SR= 80.0% | E= 361.8J | FalseAbort= 0.0% | 140.0s\n"}
+,{"stream_name":"stdout","time":9872.994317989,"data":"  [Eval] Saved seed 106 (6/10) in 849.8s\n"}
+,{"stream_name":"stdout","time":9944.638906377,"data":"    [Seed 107] 1/9 A_Direct               | SR=  3.3% | E= 214.6J | FalseAbort= 0.0% | 71.6s\n"}
+,{"stream_name":"stdout","time":10033.289086874,"data":"    [Seed 107] 2/9 B_AlwaysTop            | SR= 70.0% | E= 219.1J | FalseAbort= 0.0% | 88.6s\n"}
+,{"stream_name":"stdout","time":10127.731306341,"data":"    [Seed 107] 3/9 C_RandomView           | SR= 90.0% | E= 230.4J | FalseAbort= 0.0% | 94.4s\n"}
+,{"stream_name":"stdout","time":10219.937953714,"data":"    [Seed 107] 4/9 D_GeomRayNBV           | SR= 96.7% | E= 233.1J | FalseAbort= 0.0% | 92.2s\n"}
+,{"stream_name":"stdout","time":10315.017413326,"data":"    [Seed 107] 5/9 E_UncertNBV            | SR= 76.7% | E= 233.9J | FalseAbort= 0.0% | 95.1s\n"}
+,{"stream_name":"stdout","time":10407.011725364,"data":"    [Seed 107] 6/9 F_MLP_CostGate         | SR= 80.0% | E= 225.8J | FalseAbort= 0.0% | 92.0s\n"}
+,{"stream_name":"stdout","time":10500.033395461,"data":"    [Seed 107] 7/9 G_GreedyNBV            | SR= 90.0% | E= 229.4J | FalseAbort= 0.0% | 93.0s\n"}
+,{"stream_name":"stdout","time":10592.818875701,"data":"    [Seed 107] 8/9 H_PICLAW_Ours          | SR= 93.3% | E= 229.9J | FalseAbort= 0.0% | 92.8s\n"}
+,{"stream_name":"stdout","time":10730.671562611,"data":"    [Seed 107] 9/9 I_Exhaustive_GateOFF   | SR= 83.3% | E= 365.4J | FalseAbort= 0.0% | 137.9s\n"}
+,{"stream_name":"stdout","time":10730.671604328,"data":"  [Eval] Saved seed 107 (7/10) in 857.7s\n"}
+,{"stream_name":"stdout","time":10802.242978126,"data":"    [Seed 108] 1/9 A_Direct               | SR=  3.3% | E= 205.0J | FalseAbort= 0.0% | 71.6s\n"}
+,{"stream_name":"stdout","time":10890.150992919,"data":"    [Seed 108] 2/9 B_AlwaysTop            | SR= 73.3% | E= 219.3J | FalseAbort= 0.0% | 87.9s\n"}
+,{"stream_name":"stdout","time":10981.052468542,"data":"    [Seed 108] 3/9 C_RandomView           | SR= 83.3% | E= 228.8J | FalseAbort= 0.0% | 90.9s\n"}
+,{"stream_name":"stdout","time":11072.112403483,"data":"    [Seed 108] 4/9 D_GeomRayNBV           | SR= 96.7% | E= 229.0J | FalseAbort= 0.0% | 91.1s\n"}
+,{"stream_name":"stdout","time":11168.083992759,"data":"    [Seed 108] 5/9 E_UncertNBV            | SR= 90.0% | E= 238.3J | FalseAbort= 0.0% | 96.0s\n"}
+,{"stream_name":"stdout","time":11255.951697218,"data":"    [Seed 108] 6/9 F_MLP_CostGate         | SR= 90.0% | E= 223.7J | FalseAbort= 0.0% | 87.9s\n"}
+,{"stream_name":"stdout","time":11344.640646026,"data":"    [Seed 108] 7/9 G_GreedyNBV            | SR= 90.0% | E= 227.3J | FalseAbort= 0.0% | 88.7s\n"}
+,{"stream_name":"stdout","time":11433.664837571,"data":"    [Seed 108] 8/9 H_PICLAW_Ours          | SR= 83.3% | E= 227.6J | FalseAbort= 0.0% | 89.0s\n"}
+,{"stream_name":"stdout","time":11570.594838757,"data":"    [Seed 108] 9/9 I_Exhaustive_GateOFF   | SR= 86.7% | E= 362.3J | FalseAbort= 0.0% | 136.9s\n"}
+,{"stream_name":"stdout","time":11570.594877643,"data":"  [Eval] Saved seed 108 (8/10) in 839.9s\n"}
+,{"stream_name":"stdout","time":11642.788600496,"data":"    [Seed 109] 1/9 A_Direct               | SR=  3.3% | E= 208.2J | FalseAbort= 0.0% | 72.2s\n"}
+,{"stream_name":"stdout","time":11730.531708209,"data":"    [Seed 109] 2/9 B_AlwaysTop            | SR= 76.7% | E= 218.7J | FalseAbort= 0.0% | 87.7s\n"}
+,{"stream_name":"stdout","time":11822.631356401,"data":"    [Seed 109] 3/9 C_RandomView           | SR= 86.7% | E= 229.8J | FalseAbort= 0.0% | 92.1s\n"}
+,{"stream_name":"stdout","time":11914.029048598,"data":"    [Seed 109] 4/9 D_GeomRayNBV           | SR= 96.7% | E= 229.7J | FalseAbort= 0.0% | 91.4s\n"}
+,{"stream_name":"stdout","time":12006.634657556,"data":"    [Seed 109] 5/9 E_UncertNBV            | SR= 90.0% | E= 229.5J | FalseAbort= 0.0% | 92.6s\n"}
+,{"stream_name":"stdout","time":12095.790945986,"data":"    [Seed 109] 6/9 F_MLP_CostGate         | SR= 83.3% | E= 221.9J | FalseAbort= 0.0% | 89.2s\n"}
+,{"stream_name":"stdout","time":12184.807311056,"data":"    [Seed 109] 7/9 G_GreedyNBV            | SR= 93.3% | E= 223.3J | FalseAbort= 0.0% | 89.0s\n"}
+,{"stream_name":"stdout","time":12274.172671937,"data":"    [Seed 109] 8/9 H_PICLAW_Ours          | SR= 90.0% | E= 222.9J | FalseAbort= 0.0% | 89.4s\n"}
+,{"stream_name":"stdout","time":12409.653201939,"data":"    [Seed 109] 9/9 I_Exhaustive_GateOFF   | SR= 86.7% | E= 353.5J | FalseAbort= 0.0% | 135.5s\n"}
+,{"stream_name":"stdout","time":12409.653252591,"data":"  [Eval] Saved seed 109 (9/10) in 839.1s\n"}
+,{"stream_name":"stdout","time":12483.420817444,"data":"    [Seed 110] 1/9 A_Direct               | SR=  3.3% | E= 211.6J | FalseAbort= 0.0% | 73.8s\n"}
+,{"stream_name":"stdout","time":12574.246749413,"data":"    [Seed 110] 2/9 B_AlwaysTop            | SR= 70.0% | E= 222.2J | FalseAbort= 0.0% | 90.8s\n"}
+,{"stream_name":"stdout","time":12667.078641566,"data":"    [Seed 110] 3/9 C_RandomView           | SR= 73.3% | E= 226.9J | FalseAbort= 0.0% | 92.8s\n"}
+,{"stream_name":"stdout","time":12760.126953789,"data":"    [Seed 110] 4/9 D_GeomRayNBV           | SR= 96.7% | E= 233.5J | FalseAbort= 0.0% | 93.0s\n"}
+,{"stream_name":"stdout","time":12858.96416363,"data":"    [Seed 110] 5/9 E_UncertNBV            | SR= 96.7% | E= 242.1J | FalseAbort= 0.0% | 98.8s\n"}
+,{"stream_name":"stdout","time":12948.933417645,"data":"    [Seed 110] 6/9 F_MLP_CostGate         | SR= 86.7% | E= 222.3J | FalseAbort= 0.0% | 90.0s\n"}
+,{"stream_name":"stdout","time":13040.229789177,"data":"    [Seed 110] 7/9 G_GreedyNBV            | SR= 83.3% | E= 228.7J | FalseAbort= 0.0% | 91.3s\n"}
+,{"stream_name":"stdout","time":13130.968040948,"data":"    [Seed 110] 8/9 H_PICLAW_Ours          | SR= 83.3% | E= 227.9J | FalseAbort= 0.0% | 90.7s\n"}
+,{"stream_name":"stdout","time":13270.784960273,"data":"    [Seed 110] 9/9 I_Exhaustive_GateOFF   | SR= 93.3% | E= 362.2J | FalseAbort= 0.0% | 139.8s\n"}
+,{"stream_name":"stdout","time":13270.784995199,"data":"  [Eval] Saved seed 110 (10/10) in 861.1s\n"}
+,{"stream_name":"stdout","time":13273.667250025,"data":"\n"}
+,{"stream_name":"stdout","time":13273.667286587,"data":"[DONE] Stage eval checkpointed cleanly!\n"}
+,{"stream_name":"stdout","time":13273.871076179,"data":"Running: /content/ms3_py311/bin/python -u -m src.benchmark_runner --mode full --stage unseen_missing --ckpt-dir checkpoints_v7_full_seed42 --out v7_results_full_seed42.json --train-seed 42\n"}
+,{"stream_name":"stdout","time":13276.671772103,"data":"=== Hidden CUP v5 (PI-CLAW) | stage=unseen_missing | mode=FULL | device=cuda | nvml=nvml_hardware_mJ_counter ===\n"}
+,{"stream_name":"stdout","time":13277.60659463,"data":"/content/ms3_py311/lib/python3.11/site-packages/sapien/_vulkan_tricks.py:100: UserWarning: Failed to find glvnd ICD file. This is probably due to an incorrect or partial installation of the NVIDIA driver. SAPIEN will attempt to provide an ICD file anyway but it may not work.\n"}
+,{"stream_name":"stdout","time":13277.606629569,"data":"  warn(\n"}
+,{"stream_name":"stdout","time":13279.027615067,"data":"/content/ms3_py311/lib/python3.11/site-packages/torch/random.py:187: UserWarning: CUDA reports that you have 2 available devices, and you have used fork_rng without explicitly specifying which devices are being used. For safety, we initialize *every* CUDA device by default, which can be quite slow if you have a lot of CUDAs. If you know that you are only making use of a few CUDA devices, set the environment variable CUDA_VISIBLE_DEVICES or the 'devices' keyword argument of fork_rng with the set of devices you are actually using. For example, if you are using CPU only, set device.upper()_VISIBLE_DEVICES= or devices=[]; if you are using device 0 only, set CUDA_VISIBLE_DEVICES=0 or devices=[0].  To initialize all devices and suppress this warning, set the 'devices' keyword argument to `range(torch.cuda.device_count())`.\n"}
+,{"stream_name":"stdout","time":13279.027659308,"data":"  warnings.warn(message)\n"}
+,{"stream_name":"stdout","time":13280.289327136,"data":"  [HiddenCupLab-v5] Seen (5): ['ceramic_cup', 'ycb:065-a_cups', 'ycb:065-b_cups', 'ycb:005_tomato_soup_can', 'ycb:010_potted_meat_can'] | Unseen (5): ['ycb:006_mustard_bottle', 'ycb:025_mug', 'ycb:007_tuna_fish_can', 'ycb:024_bowl', 'ycb:004_sugar_box']\n"}
+,{"stream_name":"stdout","time":13281.367313063,"data":"\n"}
+,{"stream_name":"stdout","time":13281.367382424,"data":"[Stage 5] Evaluating 5 Strictly Held-Out Unseen YCB Objects (15 scenes/obj)...\n"}
+,{"stream_name":"stdout","time":14787.998228075,"data":"\n"}
+,{"stream_name":"stdout","time":14787.998278176,"data":"[Stage 5] Fair Missing-Target Safety Stress Test (150 trials, incl. VisAbort baselines)...\n"}
+,{"stream_name":"stdout","time":16670.202787501,"data":"\n"}
+,{"stream_name":"stdout","time":16670.202826458,"data":"[DONE] Stage unseen_missing checkpointed cleanly!\n"}
+,{"stream_name":"stdout","time":16670.39516727,"data":"Running: /content/ms3_py311/bin/python -u -m src.benchmark_runner --mode full --stage ablations_pareto --ckpt-dir checkpoints_v7_full_seed42 --out v7_results_full_seed42.json --train-seed 42\n"}
+,{"stream_name":"stdout","time":16673.206444332,"data":"=== Hidden CUP v5 (PI-CLAW) | stage=ablations_pareto | mode=FULL | device=cuda | nvml=nvml_hardware_mJ_counter ===\n"}
+,{"stream_name":"stdout","time":16674.079751316,"data":"/content/ms3_py311/lib/python3.11/site-packages/sapien/_vulkan_tricks.py:100: UserWarning: Failed to find glvnd ICD file. This is probably due to an incorrect or partial installation of the NVIDIA driver. SAPIEN will attempt to provide an ICD file anyway but it may not work.\n"}
+,{"stream_name":"stdout","time":16674.079785678,"data":"  warn(\n"}
+,{"stream_name":"stdout","time":16675.481960493,"data":"/content/ms3_py311/lib/python3.11/site-packages/torch/random.py:187: UserWarning: CUDA reports that you have 2 available devices, and you have used fork_rng without explicitly specifying which devices are being used. For safety, we initialize *every* CUDA device by default, which can be quite slow if you have a lot of CUDAs. If you know that you are only making use of a few CUDA devices, set the environment variable CUDA_VISIBLE_DEVICES or the 'devices' keyword argument of fork_rng with the set of devices you are actually using. For example, if you are using CPU only, set device.upper()_VISIBLE_DEVICES= or devices=[]; if you are using device 0 only, set CUDA_VISIBLE_DEVICES=0 or devices=[0].  To initialize all devices and suppress this warning, set the 'devices' keyword argument to `range(torch.cuda.device_count())`.\n"}
+,{"stream_name":"stdout","time":16675.482008512,"data":"  warnings.warn(message)\n"}
+,{"stream_name":"stdout","time":16676.724419085,"data":"  [HiddenCupLab-v5] Seen (5): ['ceramic_cup', 'ycb:065-a_cups', 'ycb:065-b_cups', 'ycb:005_tomato_soup_can', 'ycb:010_potted_meat_can'] | Unseen (5): ['ycb:006_mustard_bottle', 'ycb:025_mug', 'ycb:007_tuna_fish_can', 'ycb:024_bowl', 'ycb:004_sugar_box']\n"}
+,{"stream_name":"stdout","time":16677.794354839,"data":"\n"}
+,{"stream_name":"stdout","time":16677.794383352,"data":"[Stage 6] Running Controlled Single-Component Online Ablations (n=300 scenes each)...\n"}
+,{"stream_name":"stdout","time":17568.042590924,"data":"  Full_PICLAW            | SR= 86.0% | T= 3.16s | E= 227.2J | Mv=0.98 | FA= 0.0%\n"}
+,{"stream_name":"stdout","time":18466.085707915,"data":"  wo_Phys3D_Prior        | SR= 75.7% | T= 3.12s | E= 220.9J | Mv=0.98 | FA= 0.0%\n"}
+,{"stream_name":"stdout","time":19365.5620815,"data":"  wo_GRU_Recurrence      | SR= 86.3% | T= 3.15s | E= 226.0J | Mv=0.98 | FA= 0.0%\n"}
+,{"stream_name":"stdout","time":20242.309845602,"data":"  wo_Ensemble_M1         | SR= 82.7% | T= 3.14s | E= 224.8J | Mv=0.98 | FA= 0.0%\n"}
+,{"stream_name":"stdout","time":21141.421130389,"data":"  wo_UCB_Beta0           | SR= 85.7% | T= 3.16s | E= 227.0J | Mv=0.98 | FA= 0.0%\n"}
+,{"stream_name":"stdout","time":22031.738949119,"data":"  wo_Energy_Term         | SR= 86.3% | T= 3.16s | E= 227.5J | Mv=0.98 | FA= 0.0%\n"}
+,{"stream_name":"stdout","time":22933.316594058,"data":"  wo_Time_Term           | SR= 87.7% | T= 3.16s | E= 227.9J | Mv=0.98 | FA= 0.0%\n"}
+,{"stream_name":"stdout","time":23828.830858279,"data":"  wo_Adaptive3D_Grasp    | SR= 84.0% | T= 3.13s | E= 224.7J | Mv=0.98 | FA= 0.0%\n"}
+,{"stream_name":"stdout","time":24721.305574453,"data":"  wo_Ortho_Retry         | SR= 85.7% | T= 3.16s | E= 227.9J | Mv=0.98 | FA= 0.0%\n"}
+,{"stream_name":"stdout","time":25619.504488279,"data":"  VisOnly_Abort          | SR= 84.7% | T= 3.16s | E= 227.4J | Mv=0.98 | FA= 0.0%\n"}
+,{"stream_name":"stdout","time":25619.504534309,"data":"\n"}
+,{"stream_name":"stdout","time":25619.504540239,"data":"[Stage 6] Running Depth-Noise Robustness Sweep (sigma_d in {0, 3, 6, 10} mm)...\n"}
+,{"stream_name":"stdout","time":25984.986433843,"data":"\n"}
+,{"stream_name":"stdout","time":25984.986481799,"data":"[Stage 6] Running Multi-Seed Pareto Sweep (3 seeds x 6 alpha scales)...\n"}
+,{"stream_name":"stdout","time":27586.671903089,"data":"\n"}
+,{"stream_name":"stdout","time":27586.671953112,"data":"[DONE] Exported complete v5 results to: v7_results_full_seed42.json\n"}
+,{"stream_name":"stdout","time":27589.671521984,"data":"Backed up v7_results_full_seed42.json to checkpoints_v7_full_seed42/\n"}
+,{"stream_name":"stdout","time":27589.671550328,"data":"\n"}
+,{"stream_name":"stdout","time":27589.671555842,"data":"[DONE] Stage ablations_pareto checkpointed cleanly!\n"}
+,{"stream_name":"stdout","time":27594.657543939,"data":"Generated figures in paper_figures_v7/ and zipped to ./paper_figures_v6.zip\n"}
+,{"stream_name":"stdout","time":27594.794694709,"data":"Generated figures in paper_figures_v7/ and zipped to ./paper_figures_v6.zip\n"}
+,{"stream_name":"stdout","time":27594.794730046,"data":"--- fig1_main_9method_benchmark.png ---\n"}
+,{"stream_name":"stdout","time":27594.802140468,"data":"--- fig2_controlled_ablations.png ---\n"}
+,{"stream_name":"stdout","time":27594.807321916,"data":"--- fig3_world_model_ablation_calibration.png ---\n"}
+,{"stream_name":"stdout","time":27594.819306247,"data":"--- fig4_conformal_safe_abort_stress.png ---\n"}
+,{"stream_name":"stdout","time":27594.824060053,"data":"--- fig5_unseen_noise_pareto.png ---\n"}
+,{"stream_name":"stdout","time":27595.039429602,"data":"Saved /kaggle/working/hidden_cup_v7_kaggle_partBC.zip with 31 file(s), size=1,561,715 bytes\n"}
+,{"stream_name":"stderr","time":27597.700521103,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":27597.700549155,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":27597.867786155,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":27597.86781263,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":27598.655518413,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":27598.787096561,"data":"[NbConvertApp] Writing 1714461 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":27601.298306649,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":27601.950687601,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":27601.95073456,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":27601.950949464,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":27601.951219826,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":27601.951520996,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":27601.951734228,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":27601.952107385,"data":"[NbConvertApp] Writing 992545 bytes to __results__.html\n"}
+]

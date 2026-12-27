@@ -1,0 +1,798 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.82in,top=0.88in,bottom=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{mdframed}
+
+\definecolor{Navy}{RGB}{15,29,58}
+\definecolor{Teal}{RGB}{14,124,123}
+\definecolor{TealBg}{RGB}{235,247,247}
+\definecolor{Amber}{RGB}{180,95,6}
+\definecolor{AmberBg}{RGB}{254,248,236}
+\definecolor{Crimson}{RGB}{165,30,38}
+\definecolor{CrimsonBg}{RGB}{253,240,241}
+\definecolor{SlateBg}{RGB}{246,248,252}
+\definecolor{RowAlt}{RGB}{245,248,252}
+\definecolor{Muted}{RGB}{90,102,122}
+
+\hypersetup{
+  colorlinks=true,linkcolor=Navy,citecolor=Teal,urlcolor=Teal,
+  pdftitle={The Hidden CUP Problem — PI-CLAW v7.1 Complete Course Report (Broad Monograph)},
+  pdfauthor={Abdullah Al Rakib, Riaz, Sewwandi, Kashmeri, Bichi}
+}
+
+\setlength{\parskip}{4.5pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.16}
+\titleformat{\section}{\Large\bfseries\color{Navy}}{\thesection.}{0.5em}{}[\vspace{-3pt}\color{Teal}\titlerule]
+\titleformat{\subsection}{\large\bfseries\color{Teal}}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{Navy}}{\thesubsubsection}{0.4em}{}
+\captionsetup{font=small,labelfont={bf,color=Navy},skip=5pt}
+\setlist[itemize]{leftmargin=1.4em,itemsep=2.5pt,topsep=2.5pt}
+\setlist[enumerate]{leftmargin=1.5em,itemsep=2.5pt,topsep=2.5pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{Muted} NUIST PhD Seminar (AI for Science)}
+\fancyhead[R]{\footnotesize\color{Muted} Hidden CUP — PI-CLAW v7.1 (Broad Course Report)}
+\fancyfoot[L]{\footnotesize\color{Muted} Rakib $\cdot$ Riaz $\cdot$ Sewwandi $\cdot$ Kashmeri $\cdot$ Bichi}
+\fancyfoot[R]{\footnotesize\color{Navy}\bfseries Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+\newmdenv[backgroundcolor=TealBg,linecolor=Teal,linewidth=2pt,topline=false,rightline=false,bottomline=false,innertopmargin=7pt,innerbottommargin=7pt,innerleftmargin=11pt,innerrightmargin=10pt,skipabove=7pt,skipbelow=7pt]{tealbox}
+\newmdenv[backgroundcolor=AmberBg,linecolor=Amber,linewidth=2pt,topline=false,rightline=false,bottomline=false,innertopmargin=7pt,innerbottommargin=7pt,innerleftmargin=11pt,innerrightmargin=10pt,skipabove=7pt,skipbelow=7pt]{amberbox}
+\newmdenv[backgroundcolor=CrimsonBg,linecolor=Crimson,linewidth=2pt,topline=false,rightline=false,bottomline=false,innertopmargin=7pt,innerbottommargin=7pt,innerleftmargin=11pt,innerrightmargin=10pt,skipabove=7pt,skipbelow=7pt]{crimsonbox}
+\newmdenv[backgroundcolor=SlateBg,linecolor=Navy,linewidth=1pt,innertopmargin=7pt,innerbottommargin=7pt,innerleftmargin=11pt,innerrightmargin=11pt,skipabove=7pt,skipbelow=7pt]{slatebox}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+
+\begin{document}
+% ========================= COVER PAGE ========================================
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{-0.5cm}
+  {\small\bfseries\color{Teal} NANJING UNIVERSITY OF INFORMATION SCIENCE \& TECHNOLOGY (NUIST)}\\[2pt]
+  {\small\color{Muted} School of Computer Science $\;\cdot\;$ PhD Seminar: Frontiers and Practice in Computer Science (AI for Science)}\\[8pt]
+  {\color{Navy}\rule{\textwidth}{1.8pt}}\\[6pt]
+  {\Huge\bfseries\color{Navy} The Hidden CUP Problem}\\[4pt]
+  {\Large\bfseries\color{Teal} PI-CLAW v7.1: Physics-Informed Cost-Bounded Active Perception\\[2pt] and Conformal Safe-Abort for Occluded Robotic Manipulation\\[2pt] in Autonomous Scientific Workspaces}\\[6pt]
+  {\color{Navy}\rule{\textwidth}{1.8pt}}\\[6pt]
+  {\large\bfseries Complete Course Report — Broad Empirical Monograph (100\% Final Edition)}\\[2pt]
+  {\small\color{Muted} Locked Final Version \textbf{v7.1} $\;\cdot\;$ Parts A--E Complete (incl.\ 21,800-Episode Controlled Suite \& Real BOP YCB-Video) $\;\cdot\;$ 9 High-DPI Figures}
+\end{center}
+
+\vspace{4pt}
+\begin{slatebox}
+\textbf{\color{Navy} Research Team (NUIST PhD Cohort 2026)}\\[3pt]
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+  \textbf{Abdullah Al Rakib} (\textit{Du Guangzhi}) & Student ID: \texttt{202651200012} & \texttt{202651200012@nuist.edu.cn} \; (Team Lead) \\
+  \textbf{Riaz} & Student ID: \texttt{202651200015} & Simulation Environment \& Multi-Seed Evaluation \\
+  \textbf{Sewwandi} & Student ID: \texttt{202651200005} & Literature Audit, Citation Verification \& AI4S Framing \\
+  \textbf{Kashmeri} & Student ID: \texttt{202651200016} & Controlled Ablations, Statistics \& Failure Analysis \\
+  \textbf{Bichi} & Student ID: \texttt{202651200014} & Energy Metering, Unit Tests, Figures \& Presentation \\
+\end{tabular}}
+\end{slatebox}
+
+\begin{tealbox}
+\scriptsize\setlength{\parskip}{2.6pt}
+\textbf{\color{Navy} Executive Abstract.}
+Autonomous robotic manipulators operating in cluttered physical benches and Self-Driving Laboratories (SDLs) must retrieve target vessels (cups, beakers, or reagent vials) hidden behind foreground apparatus under tight energy budgets and strict collision-safety requirements. Recent 2025--2026 active-grasping frameworks substantially advance multi-view disocclusion through shape completion, vision-language models, or differentiable volumetric uncertainty, yet remain \emph{energy-blind} (ignoring coupled GPU inference and electromechanical joint actuation power) and lack \emph{distribution-free finite-sample safety guarantees} when the target vessel is actually absent ($E=0$).
+
+This broad empirical monograph documents our \textbf{complete doctoral research arc} from initial problem audit (\texttt{v4.1} $\to$ \texttt{v5} $\to$ \texttt{v6} $\to$ \texttt{v7}) through our locked final system \textbf{PI-CLAW v7.1} (\texttt{notebooks/Hidden\_CUP\_v7\_Fixed\_Colab.ipynb}, \textbf{11/11 unit tests PASS}). \textbf{First}, we diagnose oblique viewing-ray overshoot regressions discovered in \texttt{v7} and introduce three verified physics patches in \texttt{src/physics\_3d.py}: a tapered three-regime viewing-ray XY offset ($0.0000$\,m overhead, $0.0103$\,m steep, $0.0220$\,m side), unshifted surface $z$ in \texttt{target\_pts\_history} (retaining $-16$\,mm interior $z$ strictly for voxel occupancy when $u_z < -0.7$), and rim-grasp clearance \texttt{max\_open\_m = 0.078}\,m. \textbf{Second}, across our 10-seed dual-occluder ManiSkill~3 benchmark ($10\times 30\times 9 = 2,700$ paired episodes), \texttt{H\_PICLAW\_Ours} achieves $\mathbf{85.67 \pm 5.22\%}$ lift SR ($\mathbf{+16.00\text{ pp}}$ vs.\ \texttt{v6}), statistically indistinguishable from 4-view exhaustive scanning ($-2.00$\,pp, $p=0.313$) while cutting real coupled NVML GPU + SAPIEN joint-force energy by $\mathbf{37.31\%}$ ($p=2.52e-14$) and delivering $\mathbf{100.0\%}$ safe abort ($0.0\%$ collision, $71.4$\,J) across 150 absent-target stress trials. Single-component online ablations ($3,660$ episodes) isolate the 3D physics prior as the largest causal driver ($\mathbf{-10.3}$\,pp upon removal). \textbf{Third}, our \textbf{100\% completed EvoLab 3-seed Part~D controlled suite} (\textbf{21,800/21,800 episodes, 0 duplicates}) confirms: \texttt{matched} $83.56\%$ (adaptive) / $84.22\%$ (single); \texttt{nooverhead} $\mathbf{95.11\%}$ (outperforming every ablated variant); \texttt{stop080} $86.00\%$; and conformal safety (\texttt{cal 1,400 + absent 4,200}) achieving $0.00\%$ unsafe under visibility-gated abort and $\mathbf{4.44\%}$ unsafe ($\le 5.0\%$ on all 3 seeds, $0.00\%$ FA, $95.11\%$ SR) for existence-only \texttt{PICLAW} on \texttt{side} views. \textbf{Fourth}, on the official real-sensor \textbf{BOP YCB-Video} test set (12 real Asus Xtion Pro Live scenes, 900 frames, live RTX~3050 NVML telemetry), PI-CLAW forms a clean monotonic world-model ladder ($\mathbf{R^2=0.9358}$, ECE $0.0128$ vs.\ SimpleMLP $0.2701$ and pure ray-casting $-0.9341$), matches \texttt{GreedyNBV} disocclusion ($92.7\%$/$75.8\%$) at $-24.8\%$ energy, and achieves $92.4\%$ absent-target safe abort at $321.7$\,J. All results are paired with honest failure boundaries (including \texttt{004\_sugar\_box} jaw clearance, cross-scene conformal shift, and the archived 160-ep \texttt{v8} sensitivity pilot).
+\end{tealbox}
+
+\vfill
+\begin{center}
+  {\small\color{Muted} Nanjing, China $\;\cdot\;$ 2026-12-27 23:20 CST $\;\cdot\;$ Complete Submission Package: \texttt{Final\_Submission\_v7\_1/}}
+\end{center}
+
+\newpage
+\tableofcontents
+\listoffigures
+\listoftables
+\newpage
+
+% ========================= SECTION 1 =========================================
+\section{Observation, Competing Explanations, Abstraction, and Multi-Stage Audit}
+
+\subsection{The Everyday Symptom and Real-World Motivation}
+Across both domestic workspaces (kitchen countertops, cluttered shelves) and high-throughput scientific infrastructure such as \textbf{Self-Driving Laboratories (SDLs)}~\cite{veeramani2026,fu2026,sulaiman2026a,sulaiman2026b} and remote orbital platforms~\cite{wang2026space}, autonomous manipulators must locate and retrieve a target vessel---a ceramic cup, reagent bottle, or chemical beaker---partially or fully hidden behind foreground equipment. When an eye-in-hand RGB-D manipulator encounters such occlusion, three tightly coupled operational failures occur:
+\begin{enumerate}
+  \item \textbf{Blind-Reach Collisions:} Reaching directly from an obstructed initial viewpoint knocks over foreground apparatus or misses the target entirely (yielding only $\mathbf{4.0\%}$ success and $\mathbf{54.0\%}$ collisions in our \texttt{v7.1} dual-occluder tests).
+  \item \textbf{Energy-Blind Exhaustive Scanning:} Moving a 7-DoF arm across every reachable camera viewpoint maximizes visibility whenever a clear line-of-sight exists, but wastes coupled electromechanical torque energy, idle power, and GPU inference power while increasing task cycle time by $\mathbf{37\%}$--$\mathbf{500\%+}$.
+  \item \textbf{Absent-Target Crashes ($E=0$):} In real laboratories and warehouses, a requested vessel may have been moved, consumed, or misplaced. Without calibrated abstention, conventional next-best-view (NBV) planners exhaust all camera motions and still execute a blind grasp into empty space---colliding with foreground obstacles $\mathbf{56.0\%}$--$\mathbf{56.7\%}$ of the time in simulation and executing $100\%$ unsafe grasps in real RGB-D clutter.
+\end{enumerate}
+
+\subsection{Separating the Symptom from Five Competing Causal Explanations}
+\begin{table}[ht!]
+\centering
+\caption{Five Competing Causal Explanations for Occluded Manipulation Failure}
+\label{tab:competing_exp}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}p{3.5cm}p{6.5cm}p{5.0cm}@{}}
+\toprule
+\textbf{Candidate Explanation} & \textbf{Underlying Mechanism} & \textbf{How Tested / Isolated in This Study} \\
+\midrule
+\rowcolor{RowAlt}
+\textbf{1. Geometric Occlusion} & Foreground obstacles physically block line-of-sight from the initial camera pose. & Multi-stratum occlusion (\texttt{low/moderate/high}) \& \texttt{A\_Direct} vs.\ active multi-view policies (Part~C \& D). \\
+\textbf{2. Sensor Noise \& Real Dropouts} & Structured-light RGB-D cameras suffer Gaussian noise and $8.4\%$--$31.0\%$ missing-depth holes. & Depth-noise sweep ($0$--$10$\,mm, Part~C) and real Asus Xtion Pro Live frames (BOP YCB-Video, Part~E). \\
+\rowcolor{RowAlt}
+\textbf{3. Cost-Blind View Scheduling} & Existing NBV planners maximize visibility without pricing coupled GPU + actuator energy. & Comparing \texttt{I\_Exhaustive} / \texttt{G\_GreedyNBV} against cost-gated \texttt{H\_PICLAW\_Ours} and \texttt{wo\_Energy\_Term}. \\
+\textbf{4. Absent-Target Hallucination} & Deterministic planners assume $E=1$ and lack statistically bounded stopping criteria. & Part~C absent test ($n=150$), Part~D \texttt{cal+absent} ($5,600$ eps), and Part~E real absent ($n=144$). \\
+\rowcolor{RowAlt}
+\textbf{5. Mechanical Kinematic Limits} & Object dimensions exceed gripper jaw opening even after perfect disocclusion. & Documented on wide \texttt{004\_sugar\_box} and flat \texttt{007\_tuna\_fish\_can} ($33.5$\,mm height). \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{General Computer Science Abstraction}
+\begin{tealbox}
+\textbf{\color{Navy} Formal CS Abstraction:} \emph{Energy-Bounded Sequential Bayesian Experimental Design under Partial Observability and Asymmetric Safety Risk.} A mobile sensing agent chooses sequential measurements $c_1,\dots,c_T \in \mathcal{C}$ to infer a latent physical state $(v(c), E) \in [0,1]^{|\mathcal{C}|} \times \{0,1\}$, paying a coupled physical + computational cost $E_{\text{step}}(c_t)$ per query, and decides at each step whether to (a)~acquire another measurement, (b)~commit to a physical intervention, or (c)~safely abstain with finite-sample false-intervention risk bounded by $\delta$.
+\end{tealbox}
+
+\subsection{Multi-Stage Forensic Audit (\texttt{v4.1} $\to$ \texttt{v5} $\to$ \texttt{v6} $\to$ \texttt{v7} $\to$ \texttt{v7.1} Final)}
+Our final locked model \textbf{v7.1} emerged from disciplined iterative falsification rather than ad-hoc tuning:
+\begin{table}[ht!]
+\centering
+\caption{Multi-Stage Forensic Audit Driving \texttt{REFINE $\rightarrow$ GO} and Locking \texttt{v7.1}}
+\label{tab:audit_arc}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}p{2.5cm}p{5.8cm}p{6.7cm}@{}}
+\toprule
+\textbf{Transition} & \textbf{Audited Flaw / Empirical Bottleneck} & \textbf{Verified Engineering \& Scientific Resolution} \\
+\midrule
+\rowcolor{RowAlt}
+\textbf{\texttt{v4.1} $\to$ \texttt{v5}} & Synthetic torque proxy, single-occluder MLP parity, heuristic \texttt{<0.03} abort backdoor, and episode-level $t$-tests. & Real SAPIEN articulation forces + live NVML GPU mJ, dual-occluder clutter, Split Conformal Theorem~1, seed-level paired tests, real BOP YCB-Video track. \\
+\textbf{\texttt{v5} $\to$ \texttt{v6}} & Need larger seed count (10 eval seeds), separate \texttt{matched}/\texttt{nooverhead}/\texttt{stop}/\texttt{cal}/\texttt{absent} controlled protocol, and isolated arm-fix verification. & Introduced \texttt{controlled\_experiments.py} (3 training seeds $\times$ 5 controlled studies = 21,800 eps) and Part~B arm-fix diagnostic (\texttt{58.0\%} SR, \texttt{0.7\%} coll.). \\
+\rowcolor{RowAlt}
+\textbf{\texttt{v6} $\to$ \texttt{v7}} & Oblique side views underestimated cylindrical vessel centroids; \texttt{v6} Stage~4 \texttt{PICLAW} reached only $69.67\%$. & Added viewing-ray XY offset; Part~B jumped to $68.7\%$ ($0.0\%$ coll.), Stage~4 to $77.33\%$, but uniform shifting regressed overhead cups (\texttt{065-a/b}) and side cans (\texttt{005}). \\
+\rowcolor{TealBg}
+\textbf{\texttt{v7} $\to$ \texttt{v7.1} (LOCKED)} & Uniform XY shift hurt overhead \texttt{cam\_3} and steep \texttt{cam\_6/7}; surface Z was polluted by interior $-16$\,mm shift. & \textbf{Tapered 3-regime XY offset} ($0.0000/0.0103/0.0220$\,m), \textbf{unshifted surface Z} in \texttt{target\_pts\_history}, \texttt{max\_open\_m=0.078}\,m. Stage~4 jumped to $\mathbf{85.67\%}$ ($\mathbf{+16.00}$\,pp vs.\ \texttt{v6})! \\
+\textbf{\texttt{v8} Pilot (Archived)} & Tested rim depth $z_{\max}-0.030$\,m + overhead XY priority + triangulation bonus ($w=0.12$). & 160-ep live EvoLab pilot yielded only $+1.0$\,pp closed-loop SR ($86.7\%$ vs.\ $85.7\%$); \texttt{007\_tuna\_fish\_can} remained $0\%$. \textbf{Decision: keep \texttt{v7.1} locked.} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{amberbox}
+\textbf{\color{Amber} Research Decision: REFINE $\rightarrow$ GO, Locked on \texttt{v7.1}.}
+All five stages (Parts A--E, including all 21,800 controlled EvoLab episodes with zero duplicates and 11/11 passing unit tests) are finalized on \textbf{\texttt{v7.1}}. Candidate \texttt{v8} is preserved strictly as a documented sensitivity study so we do not cherry-pick minor noisy gains.
+\end{amberbox}
+
+% ========================= SECTION 2 =========================================
+\section{Verified Literature Survey and Evidence Matrix (2015--2026)}
+\label{sec:lit}
+All bibliographic metadata were verified directly against arXiv and publisher records (correcting an earlier slide mislabeling \texttt{VISO-Grasp} as an ICRA workshop paper---it appeared at \textbf{IROS 2025}---and verifying \texttt{ActiveGrasp} at \textbf{CVPR 2026}).
+
+\begin{table}[ht!]
+\centering
+\caption{Verified Literature Evidence Matrix (Question, Method, Evidence, and Gap Addressed by PI-CLAW v7.1)}
+\label{tab:lit_matrix}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}p{2.9cm}p{3.5cm}p{3.9cm}p{4.6cm}@{}}
+\toprule
+\textbf{Paper (Verified Venue)} & \textbf{Question \& Mechanism} & \textbf{What Evidence Establishes} & \textbf{Limitation / Gap Addressed} \\
+\midrule
+\rowcolor{RowAlt}
+\textbf{ZeroGrasp}~\cite{iwase2025} (CVPR 2025) & Single-view 3D shape completion for zero-shot occluded grasping. & Improves single-view grasp SR under partial occlusion when shape priors match. & Cannot verify absent targets ($E=0$) behind full occlusion; no active energy gating. \\
+\textbf{VISO-Grasp}~\cite{shi2025} (IROS 2025) & Vision-language spatial reasoning + object-centric 6-DoF active NBV. & Higher grasp SR under heavy clutter than single-view and geometric NBV. & Heavy VLM GPU cost; energy-blind (no coupled torque+NVML metering); no conformal abort. \\
+\rowcolor{RowAlt}
+\textbf{GraspView}~\cite{wang2025} (arXiv 2025) & Graspability-aware active view scoring vs.\ volumetric coverage. & Reduces view count needed for graspable poses in clutter. & Ignores physical actuation + GPU energy and lacks finite-sample absent-target guarantees. \\
+\textbf{ActiveGrasp}~\cite{lei2026} (CVPR 2026) & Information-guided active grasping via calibrated energy-based uncertainty. & Reduces viewpoint count and raises cluttered grasp accuracy. & Volumetric uncertainty is not coupled to real hardware energy or conformal safety. \\
+\rowcolor{RowAlt}
+\textbf{DiNBV-Grasp}~\cite{xie2026} (ECCV 2026) & Real-time distance-aware two-stage NBV using generative priors. & Strong multi-view disocclusion efficiency in dense scenes. & High inference overhead; lacks distribution-free absent-target stopping risk bounds. \\
+\textbf{GCNGrasp-VP}~\cite{tong2026} \& \textbf{ATAP}~\cite{cui2026} & Affordance-guided graph/imagination active viewpoint planning. & Improves task-oriented grasping in occluded scenes. & Assumes target presence ($E=1$); does not model real coupled GPU + motor energy. \\
+\rowcolor{RowAlt}
+\textbf{Conformal Risk Control}~\cite{angelopoulos2024} (ICLR 2024) & Distribution-free monotone risk calibration over $n_{\text{cal}}$ exchangeable points. & Proves finite-sample $\mathbb{E}[L(\hat{\lambda})]\le \delta$ for any black-box predictor. & \textbf{Breaks under distribution shift} unless recalibrated---explicitly tested in Parts~C--E. \\
+\textbf{KnowNo}~\cite{ren2023} (CoRL 2023) & Split conformal abstention for LLM robot planners. & Statistical guarantees over discrete language action choices. & Operates on text action tokens rather than continuous 3D RGB-D active perception. \\
+\rowcolor{RowAlt}
+\textbf{ManiSkill3}~\cite{tao2024} \& \textbf{BOP/YCB-V}~\cite{xiang2018,hodan2018} & GPU-parallel SAPIEN physics + real Asus Xtion RGB-D benchmarks. & Reproducible rigid-body physics (sim) \& real structured-light dropouts (real). & Sim lacks real $17.4\%$ depth holes; real datasets lack closed-loop contact---dual eval solves both. \\
+\textbf{SDL Robotics}~\cite{veeramani2026,fu2026,sulaiman2026a,sulaiman2026b,wang2026space} & Autonomous wet-lab glassware handling and orbital autonomy. & Highlights occluded vessels, absent-vial hazards, and energy bottlenecks. & Calls for lightweight, energy-bounded, statistically safe active perception. \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ========================= SECTION 3 =========================================
+\section{Falsifiable Hypothesis, Architecture, and Theoretical Guarantees}
+
+\subsection{Falsifiable Hypothesis and Three Roles of AI for Science}
+\begin{tealbox}
+\textbf{\color{Navy} Falsifiable Scientific Hypothesis (\textit{If $X$ changes $Y$, $Z$ changes under $C$}):}\\
+\emph{If} a lightweight physics-informed recurrent ensemble world model (\textbf{PI-CLAW v7.1}, $X$) fuses a tapered-offset 3D voxel ray-visibility prior with epistemic uncertainty and Split Conformal existence calibration inside a cost-bounded viewpoint gate ($Y$), \emph{then} under multi-occluder RGB-D clutter and missing-target stress ($C$), the manipulator will (1)~reduce coupled GPU + joint-actuation energy by $\ge 25\%$ relative to exhaustive scanning without losing grasp success, (2)~maintain superior predictive accuracy and calibration when real-sensor depth dropouts break pure geometry and memoryless MLPs, and (3)~bound absent-target unsafe grasps at $\le \delta = 5\%$ under exchangeability ($Z$)---\emph{while failing predictably} when uncalibrated geometric shift breaks exchangeability or object geometry exceeds gripper jaw width.
+\end{tealbox}
+
+PI-CLAW fulfills all three technical roles of AI for Science: (1)~\textbf{AI for Prediction}---forecasting unseen-viewpoint physical visibility $(\hat{\mu}_{\text{vis}}(c), \hat{\sigma}_{\text{vis}}(c))$ and existence posterior $\hat{p}_{\text{exist}}$ from partial RGB-D histories; (2)~\textbf{AI for Decision}---selecting next viewpoints under coupled NVML + SAPIEN energy and invoking conformal safe abort; and (3)~\textbf{AI for Discovery}---isolating \emph{when} 3D physics priors and recurrence causally dominate pure geometry or shallow ML across sim and real sensors.
+
+\begin{figure}[ht!]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig9_piclaw_v7_1_architecture_pipeline.pdf}
+  \caption{\textbf{PI-CLAW v7.1 End-to-End Architecture Pipeline (350-DPI Vector Schematic).} Shows the complete closed-loop flow from active RGB-D sensing and \texttt{CupBoxSegNet} ($99.66\%$ Dice) through the persistent $24\times 30\times 12$ 3D voxel grid with the \textbf{v7.1 tapered 3-regime XY viewing-ray offset} ($0.0000 / 0.0103 / 0.0220$\,m) and unshifted surface-$z$ fix, the 252,646-parameter 5-member GRU ensemble, live coupled NVML + SAPIEN energy feedback, Split Conformal Safe-Abort (Theorem~1), and rim-aware adaptive 3D grasping (\texttt{max\_open\_m = 0.078}\,m).}
+  \label{fig:fig9}
+\end{figure}
+
+\subsection{Distance-Invariant Visibility, 3D Voxel Prior, and v7.1 Physics Patch}
+\textbf{Distance-Invariant Physical Visible Area.} To eliminate viewpoint-distance distortion inherent in raw pixel counts:
+\begin{equation}
+v(I_t, D_t) = \operatorname{clip}\!\left(\frac{1}{A_{\text{ref}}} \sum_{(u,v)\in \hat{M}_{\text{obj}}} \frac{D_t(u,v)^2}{f_x f_y},\; 0,\; 1\right).
+\end{equation}
+
+\textbf{Persistent 3D Voxel Ray-Carving.} Valid masked depth pixels from \texttt{CupBoxSegNet}~\cite{ronneberger2015} back-project into a persistent $24\times 30\times 12$ workspace grid ($0.02$\,m resolution; states \texttt{UNKNOWN/FREE/OCCLUDER/TARGET}). Casting rays from each candidate camera $c \in \{0,\dots,7\}$ computes a 16-D physics-informed prior $\mathbf{g}_{\text{phys}}(c) = [\mathbf{r}_{\text{vis}}; \mathbf{r}_{\text{shadow}}]$.
+
+\textbf{Targeted v7.1 Physics Patch (\texttt{v7/src/physics\_3d.py}).} Forensic inspection revealed that applying a flat $+2.2$\,cm viewing-ray XY offset harmed overhead and steep poses in \texttt{v7}. \textbf{v7.1} resolves this via three surgical, unit-tested fixes (all \textbf{11/11 tests PASS} locally and on EvoLab):
+\begin{enumerate}
+  \item \textbf{Tapered 3-regime XY viewing-ray offset:} $0.0000$\,m for overhead (\texttt{cam\_3}), $0.0103$\,m for steep elevated views (\texttt{cam\_6}, \texttt{cam\_7}), and $0.0220$\,m for horizontal side views (\texttt{cam\_0/1/2/4/5}).
+  \item \textbf{Unshifted surface Z in point history:} \texttt{target\_pts\_history} preserves unshifted back-projected surface $z$ for accurate grasp-height estimation, retaining the $-16$\,mm interior $z$ shift strictly for voxel \texttt{TARGET} occupancy when ray component $u_z < -0.7$.
+  \item \textbf{Rim-grasp clearance threshold:} \texttt{max\_open\_m = 0.078}\,m for reliable centering on hollow vessels and cups.
+\end{enumerate}
+
+\subsection{Recurrent Ensemble World Model and Parameter Counts}
+Pure analytical 3D ray-casting fails catastrophically under real sensor depth dropouts ($R^2 = -0.9341$, Section~\ref{sec:real_results}), while memoryless MLPs cannot accumulate multi-view belief. \texttt{PICLAWWorldModel} (252,646 parameters) fuses visual embeddings, camera pose encodings, and $\mathbf{g}_{\text{phys}}$ inside a recurrent GRUCell~\cite{cho2014} ($\mathbf{h}_t \in \mathbb{R}^{128}$) feeding $M=5$ bootstrapped Deep Ensemble heads~\cite{lakshminarayanan2017} predicting $(\hat{\mu}_{\text{vis}}(c), \hat{\sigma}_{\text{vis}}(c))$ and existence posterior $\hat{p}_{\text{exist}}$.
+
+\begin{table}[ht!]
+\centering
+\caption{PI-CLAW World Model and Matched Architectural Ablations (Exact Parameter Counts)}
+\label{tab:model_params}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcl@{}}
+\toprule
+\textbf{Model Variant} & \textbf{Parameters} & \textbf{Isolated Component / Control Role} \\
+\midrule
+\rowcolor{TealBg}
+\textbf{\texttt{PICLAWWorldModel} (Full)} & \textbf{252,646} & Full 16-D 3D Voxel Ray Prior + 5-Member GRU Ensemble + Existence Head. \\
+\texttt{Ablation\_NoPhys3D} & 236,006 & Matched control removing the 16-D 3D ray-visibility/shadow prior. \\
+\rowcolor{RowAlt}
+\texttt{Ablation\_NoGRU} & 174,438 & Matched control replacing GRU recurrence with memoryless feedforward projection. \\
+\texttt{Ablation\_M1} & 214,754 & Matched single-model control ($M=1$, no epistemic ensemble variance). \\
+\rowcolor{RowAlt}
+\texttt{SimpleMLP\_Baseline} & 38,409 & Shallow non-recurrent MLP baseline without 3D voxel fusion. \\
+\texttt{Real3D\_VoxelRayPrior} & 0 (Non-AI) & Pure analytical 3D voxel ray-casting prior with zero learned parameters. \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Coupled Embodied Energy Metering and Cost-Bounded UCB-VoI Gate}
+\begin{equation}
+E_{\text{total}} = \sum_{k} E_{\text{gpu}}^{(k)} + \int_{0}^{T} \left(P_{\text{idle}} + \sum_{j=1}^{7}\frac{|\tau_j(t)\,\dot{q}_j(t)|}{\eta_{\text{drive}}} + R_w \sum_{j=1}^{7}\tau_j(t)^2\right) dt,
+\end{equation}
+where $E_{\text{gpu}}^{(k)}$ comes directly from hardware NVIDIA NVML counters (\texttt{pynvml} on Kaggle GPU and local RTX~3050), $\tau_j, \dot{q}_j$ come from SAPIEN rigid-body articulation states, $P_{\text{idle}} = 55$\,W, $\eta_{\text{drive}} = 0.72$, and $R_w = 0.012$\,W/(N$\cdot$m)$^2$. At each step, the policy selects
+\begin{equation}
+c_{t+1}^* = \arg\max_{c \notin \mathcal{V}_t} \Big[\hat{\mu}_{\text{vis}}(c) + \beta\,\hat{\sigma}_{\text{vis}}(c) - \alpha_t\,\hat{t}(c) - \alpha_e\,\hat{E}(c)\Big].
+\end{equation}
+
+\subsection{Split Conformal Risk-Controlled Safe-Abort (Theorem 1)}
+\begin{theorem}[Finite-Sample Conformal Absent-Target Safety Guarantee]
+Let $\mathcal{D}_{\text{cal}} = \{(\mathcal{H}^{(i)}, E^{(i)}=0)\}_{i=1}^{n_{\text{cal}}}$ be exchangeable absent-target calibration episodes with non-conformity scores $s_i = \hat{p}_{\text{exist}}(\mathcal{H}^{(i)})$ and empirical quantile $\hat{\lambda}_{\delta} = s_{(\lceil(n_{\text{cal}}+1)(1-\delta)\rceil)}$. Triggering \texttt{ABORT} whenever $t \ge 1$, $v_{\text{obs}} < 0.20$, and $\hat{p}_{\text{exist}}(\mathcal{H}_t) \le \hat{\lambda}_{\delta}$ guarantees, for any exchangeable absent-target test episode,
+\begin{equation}
+\Pr\!\left(\text{Unsafe Grasp} \mid E_{\text{test}}=0\right) \le \frac{\lfloor (n_{\text{cal}}+1)\delta \rfloor}{n_{\text{cal}}+1} \le \delta.
+\end{equation}
+\end{theorem}
+\begin{proof}
+By exchangeability of $(s_1,\dots,s_{n_{\text{cal}}}, s_{\text{test}})$, the rank of $s_{\text{test}}$ is uniform on $\{1,\dots,n_{\text{cal}}+1\}$ (breaking ties conservatively). Thus $s_{\text{test}} > s_{(k)}$ for $k = \lceil(n_{\text{cal}}+1)(1-\delta)\rceil$ occurs only in the top $(n_{\text{cal}}+1)-k = \lfloor(n_{\text{cal}}+1)\delta\rfloor$ ranks, yielding the stated bound~\cite{angelopoulos2024}. For $n_{\text{cal}}=60, \delta=0.05$, the exact bound is $3/61 = \mathbf{4.92\%}$; for $n_{\text{cal}}=24, \delta=0.03$ (BOP YCB-V), it is $1/25 = \mathbf{4.00\%}$.
+\end{proof}
+\begin{corollary}[Distribution-Shift Boundary]
+When scene geometry or sensor optics shift relative to $\mathcal{D}_{\text{cal}}$, exchangeability fails and empirical unsafe-grasp rates can exceed $\delta$ (observed explicitly in Part~D \texttt{all} views at $7.56\%$ and Part~E cross-scene YCB-V at $7.64\%$). Recalibrating $\hat{\lambda}_{\delta}$ on fresh absent trials restores the exact guarantee with \emph{zero weight retraining}.
+\end{corollary}
+
+% ========================= SECTION 4 =========================================
+\section{Experimental Protocol, Controlled Suite Design, and Boundaries}
+All models and hyperparameters were frozen prior to held-out evaluation across five rigorously separated tracks:
+\begin{enumerate}
+  \item \textbf{Part B — Arm-Fix Validation (300 Real YCB Scenes, \texttt{both} Occluders):} Isolated manipulation check verifying object-level grasping without active-perception confounding across \texttt{v6}, \texttt{v7}, and \texttt{v7.1} (1,200 rows/version).
+  \item \textbf{Part C — Main Benchmark, Safety \& Online Ablations (Kaggle GPU):} Stage~3 \texttt{CupBoxSegNet} ($n=300$ held-out views) + Split Conformal calibration ($n_{\text{cal}}=60, \delta=0.05$); Stage~4 9-method paired benchmark (10 seeds \texttt{101..110} $\times$ 30 scenes $= 2,700$ episodes); Stage~5 zero-shot unseen 5 YCB objects ($n=75$/method), missing-target safety ($n=150$ absent), depth-noise sweep ($0$--$10$\,mm), and 3-seed Pareto sweep; Stage~6 single-component online ablations ($3,660$ episodes, $n=300$/variant).
+  \item \textbf{Part D — EvoLab 3-Seed Controlled Suite (21,800 Episodes, 0 Duplicates):} 3 independent training seeds (\texttt{42, 43, 44}) generating D1 offline evaluations plus five strictly controlled D2 studies: \texttt{matched} (7,200 eps: adaptive vs.\ single grasp), \texttt{nooverhead} (6,000 eps: side views only), \texttt{stop080} (3,000 eps: stopping threshold $0.80$), \texttt{cal} (1,400 eps: conformal calibration), and \texttt{absent} (4,200 eps: absent-target stress testing both visibility-gated and existence-only abort).
+  \item \textbf{Part E — Real-Sensor BOP YCB-Video (12 Real Scenes, Live RTX~3050 NVML):} Official Asus Xtion Pro Live RGB-D test set~\cite{xiang2018,hodan2018} (scenes \texttt{000048--000059}, 900 real $640\times 480$ frames, $8.4\%$--$31.0\%$ [mean $17.4\%$] genuine missing-depth dropouts), strict 3-fold scene-disjoint CV ($n=110$ present / $33$ occluded, $n=144$ absent, $n_{\text{cal}}=24$/fold), live local RTX~3050 NVML hardware telemetry.
+\end{enumerate}
+
+\begin{crimsonbox}
+\textbf{\color{Crimson} Model Boundaries Constraining All Scientific Claims:}
+\begin{itemize}
+  \item \textbf{ManiSkill~3 Physics Boundary:} Models rigid-body contact and real SAPIEN joint forces, but does \emph{not} simulate transparent glass refraction, liquid sloshing, or compliant tactile fingertips.
+  \item \textbf{Real BOP YCB-Video Boundary:} Validates real structured-light optics, genuine $17.4\%$ depth dropouts, live RTX~3050 NVML GPU energy, and Theorem~1 calibration, but replays pre-recorded multi-view trajectories with an analytical arm-slew energy model rather than closed-loop physical gripper contact.
+\end{itemize}
+\end{crimsonbox}
+
+% ========================= SECTION 5 =========================================
+\section{Comprehensive Experimental Results and Visual Evidence}
+
+\subsection{Headline Progression (\texttt{v6} $\rightarrow$ \texttt{v7} $\rightarrow$ \texttt{v7.1} Locked Final)}
+\begin{table}[ht!]
+\centering
+\caption{Master Verified Progression Table (\texttt{v6} Baseline $\rightarrow$ \texttt{v7} Initial $\rightarrow$ \texttt{v7.1} Locked Final)}
+\label{tab:master_prog}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Benchmark / Metric} & \textbf{\texttt{v6} (EvoLab)} & \textbf{\texttt{v7} (Kaggle)} & \textbf{\texttt{v7.1} (Locked Final)} & \textbf{Gain (\texttt{v6} $\to$ \texttt{v7.1})} \\
+\midrule
+Part B Arm-Fix (\texttt{both}, 300 real YCB) & $58.0\%$ ($0.7\%$ coll.) & $68.7\%$ ($0.0\%$ coll.) & $59.7\%$ ($\mathbf{0.0\%}$ coll.) & $+1.7$\,pp \\
+\rowcolor{RowAlt}
+Part C Stage 3 SegNet Obj Dice / IoU & $99.78\%$ & -- & $\mathbf{99.66\%}$ / $99.32\%$ & Box Dice $99.99\%$ \\
+Part C Stage 4 \texttt{H\_PICLAW\_Ours} SR & $69.67\pm6.56\%$ & $77.33\pm6.25\%$ & $\mathbf{85.67\pm5.22\%}$ & $\mathbf{+16.00}$\,pp \\
+\rowcolor{RowAlt}
+Stage 4 vs.\ 4-View \texttt{I\_Exhaustive} & $-8.33$\,pp & $-14.00$\,pp & $\mathbf{-2.00}$\,pp / $\mathbf{-37.31\%}$\,J & Matches ($p=0.313$) \\
+Stage 5 Absent Safe-Abort ($n=150$) & $98.7\%$ ($0.7\%$ coll.) & $100.0\%$ ($0.0\%$ coll.) & $\mathbf{100.0\%}$ ($0.0\%$ coll., $71.4$\,J) & $+1.3$\,pp ($0\%$ unsafe) \\
+\rowcolor{RowAlt}
+Stage 6 Physics Prior Gain (3,660 eps) & $+5.7$\,pp & $-5.3$\,pp & $\mathbf{+10.3}$\,pp (\texttt{Full} $86.0$ vs.\ $75.7\%$) & Clear causal signal \\
+Part D \texttt{matched} (7,200 eps, adap/single) & $77.11\% / 76.00\%$ & -- & $\mathbf{83.56\% / 84.22\%}$ & $+6.45 / +8.22$\,pp \\
+\rowcolor{RowAlt}
+Part D \texttt{nooverhead} (6,000 eps, 3 seeds) & $93.8\%$ & -- & $\mathbf{95.11\%}$ (beats all ablations!) & $+1.31$\,pp \\
+Part D \texttt{stop080} (3,000 eps, 3 seeds) & $78.9\%$ & -- & $\mathbf{86.00\%}$ ($249.3$\,J) & $+7.10$\,pp \\
+\rowcolor{RowAlt}
+Part D Safety (\texttt{cal 1,400 + absent 4,200}) & -- & -- & \textbf{\texttt{side} exist: $4.44\%$ ($\le 5\%$ all seeds)} & Vis-gated $0.00\%$ unsafe \\
+Part E Real BOP YCB-V $R^2$ / ECE & $0.9323$ / $0.0176$ & -- & $\mathbf{0.9358}$ / $\mathbf{0.0128}$ & $-27\%$ ECE \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Part B: Arm-Fix Validation (300 Real YCB Scenes, \texttt{both} Occluders)}
+\begin{table}[ht!]
+\centering
+\caption{Per-Object Arm-Fix Lift SR (\texttt{both} Occluders, $n=300$ Real YCB Scenes/Version)}
+\label{tab:partB}
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{YCB Object} & \textbf{\texttt{v6} SR} & \textbf{\texttt{v7} SR} & \textbf{\texttt{v7.1} SR} & \textbf{\texttt{v7.1} Coll.} \\
+\midrule
+\texttt{ceramic\_cup} & $100.0\%$ & $100.0\%$ & $100.0\%$ & $0.0\%$ \\
+\texttt{ycb:004\_sugar\_box} & $96.7\%$ & $90.0\%$ & $100.0\%$ & $0.0\%$ \\
+\texttt{ycb:005\_tomato\_soup\_can} & $56.7\%$ & $93.3\%$ & $100.0\%$ & $0.0\%$ \\
+\texttt{ycb:006\_mustard\_bottle} & $46.7\%$ & $46.7\%$ & $66.7\%$ & $0.0\%$ \\
+\texttt{ycb:007\_tuna\_fish\_can} & $30.0\%$ & $60.0\%$ & $0.0\%$ & $0.0\%$ \\
+\texttt{ycb:010\_potted\_meat\_can} & $90.0\%$ & $96.7\%$ & $96.7\%$ & $0.0\%$ \\
+\texttt{ycb:024\_bowl} & $36.7\%$ & $73.3\%$ & $0.0\%$ & $0.0\%$ \\
+\texttt{ycb:025\_mug} & $46.7\%$ & $63.3\%$ & $36.7\%$ & $0.0\%$ \\
+\texttt{ycb:065-a\_cups} & $36.7\%$ & $43.3\%$ & $46.7\%$ & $0.0\%$ \\
+\texttt{ycb:065-b\_cups} & $40.0\%$ & $20.0\%$ & $50.0\%$ & $0.0\%$ \\
+\midrule
+\rowcolor{TealBg}
+\textbf{Overall (\texttt{both}, $n=300$)} & $58.0\%$ & $68.7\%$ & $\mathbf{59.7\%}$ & $\mathbf{0.0\%}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Part C Stage 3--4: Main 9-Method Benchmark (10 Seeds, 2,700 Paired Episodes)}
+Held-out \texttt{CupBoxSegNet} ($n=300$ views) reaches object Dice $\mathbf{99.66\%}$ (IoU $99.32\%$) and box Dice $\mathbf{99.99\%}$. Split Conformal calibration ($\delta=0.05, n_{\text{cal}}=60$) is feasible with theoretical bound $\le 4.92\%$ ($\hat{\lambda}=0.0001006$).
+
+\begin{figure}[ht!]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_main_9method_benchmark.pdf}
+  \caption{\textbf{PI-CLAW v7.1 Main 9-Method Dual-Occluder Benchmark (Part C Stage 4, 10 seeds $\times$ 30 scenes $= 2,700$ paired episodes, mean $\pm$ 95\% CI).} Lift success rate, real execution time, and coupled NVML GPU + SAPIEN joint-force energy. \texttt{H\_PICLAW\_Ours} reaches $85.67\%$ SR ($+16.00$\,pp vs.\ \texttt{v6}), matching 4-view exhaustive scanning while cutting coupled energy by $37.31\%$ ($p=2.52\times 10^{-14}$).}
+  \label{fig:fig1}
+\end{figure}
+
+\begin{table}[ht!]
+\centering
+\caption{Part C Stage 4: Main 9-Method Benchmark with Energy Decomposition \& Occlusion Strata (Seeds 101--110)}
+\label{tab:s4_main}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccccccc}
+\toprule
+\textbf{Method} & \textbf{SR (mean$\pm$std)} & \textbf{Low/Mod/Hi} & \textbf{Time (s)} & \textbf{Total E (J)} & \textbf{GPU (J)} & \textbf{Slew (J)} & \textbf{Grasp (J)} & \textbf{Moves} & \textbf{Coll (\%)} \\
+\midrule
+\texttt{A\_Direct} & $4.00\pm2.63$ & 6/0/6 & $2.70$ & $210.3$ & $0.47$ & $0.0$ & $209.9$ & $0.00$ & $54.00$ \\
+\texttt{B\_AlwaysTop} & $75.00\pm5.72$ & 75/74/76 & $3.10$ & $219.3$ & $0.62$ & $30.0$ & $188.7$ & $1.00$ & $0.33$ \\
+\texttt{C\_RandomView} & $84.33\pm6.68$ & 84/87/82 & $3.21$ & $228.8$ & $0.73$ & $36.8$ & $191.3$ & $1.13$ & $0.00$ \\
+\texttt{D\_GeomRayNBV} & $96.33\pm1.89$ & 95/99/95 & $3.16$ & $230.2$ & $0.86$ & $35.2$ & $194.2$ & $0.99$ & $0.33$ \\
+\texttt{E\_UncertNBV} & $86.00\pm7.50$ & 89/90/79 & $3.26$ & $231.4$ & $2.11$ & $37.6$ & $191.7$ & $1.17$ & $0.00$ \\
+\texttt{F\_MLP\_CostGate} & $85.33\pm3.91$ & 90/86/80 & $3.13$ & $224.1$ & $1.29$ & $31.7$ & $191.1$ & $0.99$ & $0.00$ \\
+\texttt{G\_GreedyNBV} & $90.00\pm3.85$ & 89/91/90 & $3.15$ & $227.4$ & $1.78$ & $33.4$ & $192.1$ & $0.99$ & $0.33$ \\
+\rowcolor{TealBg} \textbf{\texttt{H\_PICLAW\_Ours}} & $85.67\pm5.22$ & 87/85/85 & $3.15$ & $227.2$ & $2.62$ & $33.0$ & $191.6$ & $0.99$ & $0.33$ \\
+\texttt{I\_Exhaustive\_GateOFF} & $87.67\pm5.22$ & 98/84/81 & $5.02$ & $362.4$ & $5.34$ & $142.8$ & $214.3$ & $4.00$ & $2.33$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[ht!]
+\centering
+\caption{Part C Stage 4: Per-Object Seen Lift SR (\%) Across Key Methods ($n=60$ Scenes/Object)}
+\label{tab:s4_perobj}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Seen Object} & \textbf{A\_Direct} & \textbf{B\_AlwaysTop} & \textbf{D\_GeomRay} & \textbf{F\_MLP} & \textbf{G\_Greedy} & \textbf{H\_PICLAW} & \textbf{I\_Exhaustive} \\
+\midrule
+\texttt{ceramic\_cup} & $6.7$ & $100.0$ & $100.0$ & $100.0$ & $100.0$ & $\mathbf{100.0}$ & $100.0$ \\
+\texttt{ycb:005\_tomato\_soup\_can} & $0.0$ & $95.0$ & $91.7$ & $95.0$ & $88.3$ & $\mathbf{88.3}$ & $91.7$ \\
+\texttt{ycb:010\_potted\_meat\_can} & $3.3$ & $96.7$ & $95.0$ & $95.0$ & $95.0$ & $\mathbf{95.0}$ & $96.7$ \\
+\texttt{ycb:065-a\_cups} & $5.0$ & $36.7$ & $96.7$ & $65.0$ & $81.7$ & $\mathbf{73.3}$ & $78.3$ \\
+\texttt{ycb:065-b\_cups} & $5.0$ & $46.7$ & $98.3$ & $71.7$ & $85.0$ & $\mathbf{71.7}$ & $71.7$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[ht!]
+\centering
+\caption{Seed-Level Paired Hypothesis Tests (\texttt{H\_PICLAW\_Ours} vs.\ Baselines, $n=10$ Independent Seeds)}
+\label{tab:s4_stats}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Comparison} & \textbf{$\Delta$SR (pp)} & \textbf{$t$-test $p$} & \textbf{Wilcoxon $p$} & \textbf{Cohen's $d_z$} & \textbf{Energy Save} & \textbf{$E$ $t$-test $p$} \\
+\midrule
+vs.\ \texttt{D\_GeomRayNBV} & $-10.67$ & $0.0001$ & $0.0020$ & $-2.07$ & $+1.31\%$ & $0.0008$ \\
+vs.\ \texttt{E\_UncertNBV} & $-0.33$ & $0.9140$ & $0.9609$ & $-0.04$ & $+1.82\%$ & $0.0471$ \\
+vs.\ \texttt{F\_MLP\_CostGate} & $+0.33$ & $0.8760$ & $1.0000$ & $+0.05$ & $-1.40\%$ & $0.0003$ \\
+vs.\ \texttt{G\_GreedyNBV} & $-4.33$ & $0.0133$ & $0.0312$ & $-0.97$ & $+0.07\%$ & $0.4016$ \\
+vs.\ \texttt{I\_Exhaustive\_GateOFF} & $-2.00$ & $0.3133$ & $0.2852$ & $-0.34$ & $+37.31\%$ & $2.52e-14$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Controlled Mechanism Checks: Offline World Model \& 10 Online Ablations}
+\begin{figure}[ht!]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_world_model_ablation_calibration.pdf}
+  \caption{\textbf{Offline World-Model Accuracy and Calibration Curves (v7.1, $n=300$ held-out sequences).} Comparison of MAE, RMSE, and 10-bin calibration curves across \texttt{PICLAW\_Full}, structural ablations, \texttt{SimpleMLP}, and analytical \texttt{Real3D\_VoxelRayPrior}.}
+  \label{fig:fig3}
+\end{figure}
+
+\begin{table}[ht!]
+\centering
+\caption{Offline World-Model Ablations: ManiSkill~3 Held-Out Sequences ($n=300$) vs.\ Real BOP YCB-Video (3-Fold CV)}
+\label{tab:wm_sim_real}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}l|ccccc|cccc@{}}
+\toprule
+ & \multicolumn{5}{c|}{\textbf{ManiSkill~3 Dual-Occluder Sim (Part C)}} & \multicolumn{4}{c}{\textbf{Real BOP YCB-Video (Part E)}} \\
+\textbf{Model Variant} & \textbf{MAE$\downarrow$} & \textbf{$R^2\uparrow$} & \textbf{Top-1(\%)} & \textbf{ECE$\downarrow$} & \textbf{Brier$\downarrow$} & \textbf{MAE$\downarrow$} & \textbf{$R^2\uparrow$} & \textbf{ECE$\downarrow$} & \textbf{Brier$\downarrow$} \\
+\midrule
+\rowcolor{TealBg} \texttt{PICLAW\_Full} & $0.1026$ & $0.8894$ & $99.7$ & $0.0191$ & $0.0000$ & $0.0517$ & $0.9358$ & $0.0128$ & $0.0097$ \\
+\texttt{Ablation\_NoPhys3D} & $0.1531$ & $0.7206$ & $89.0$ & $0.0235$ & $0.0001$ & $0.0610$ & $0.9239$ & $0.0234$ & $0.0076$ \\
+\texttt{Ablation\_NoGRU} & $0.0655$ & $0.9256$ & $97.7$ & $0.0179$ & $0.0000$ & $0.1598$ & $0.5286$ & $0.1161$ & $0.1386$ \\
+\texttt{Ablation\_M1} & $0.0519$ & $0.9379$ & $98.3$ & $0.0165$ & $0.0000$ & $0.0837$ & $0.8454$ & $0.0340$ & $0.0481$ \\
+\rowcolor{CrimsonBg} \texttt{SimpleMLP\_Baseline} & $0.1003$ & $0.8263$ & $99.0$ & $0.0248$ & $0.0225$ & $0.2255$ & $0.2701$ & $0.1712$ & $0.1291$ \\
+\rowcolor{CrimsonBg} \texttt{Real3D\_VoxelRayPrior} & $0.1386$ & $0.7525$ & $92.7$ & $0.0746$ & $--$ & $0.4983$ & $-0.9341$ & $0.4399$ & $--$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[ht!]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_controlled_ablations.pdf}
+  \caption{\textbf{Controlled Single-Component Online Policy Ablations (Part C Stage 6, 3,660 episodes, $n=300$/variant).} Removing the 3D physics ray-cast prior (\texttt{wo\_Phys3D\_Prior}) causes the single largest causal degradation ($-10.3$\,pp, $75.7\%$ vs.\ $86.0\%$), followed by removing the ensemble ($-3.3$\,pp) and adaptive 3D grasp ($-2.0$\,pp).}
+  \label{fig:fig2}
+\end{figure}
+
+\begin{table}[ht!]
+\centering
+\caption{Part C Stage 6 Online Policy Ablations ($n=300$/Variant), Depth-Noise Sweep, and 3-Seed Pareto Sweep}
+\label{tab:pol_abl}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccc|l@{}}
+\toprule
+\textbf{Online Ablation Variant} & \textbf{SR (\%)} & \textbf{$\Delta$SR} & \textbf{E (J)} & \textbf{Coll.} & \textbf{Noise / Pareto Sweep (SR / Energy)} \\
+\midrule
+\rowcolor{TealBg} \texttt{Full\_PICLAW} & $86.0$ & ref. & $227.2$ & $0.7\%$ & Noise $\sigma_d=0.0$\,mm (90.0\% / 228.9\,J) \\
+\rowcolor{CrimsonBg} \texttt{wo\_Phys3D\_Prior} & $75.7$ & $-10.3$\,pp & $220.9$ & $0.3\%$ & Noise $\sigma_d=3.0$\,mm (93.3\% / 228.8\,J) \\
+\texttt{wo\_Ensemble\_M1} & $82.7$ & $-3.3$\,pp & $224.8$ & $0.3\%$ & Noise $\sigma_d=6.0$\,mm (80.0\% / 228.1\,J) \\
+\texttt{wo\_Adaptive3D\_Grasp} & $84.0$ & $-2.0$\,pp & $224.7$ & $0.3\%$ & Noise $\sigma_d=10.0$\,mm (90.0\% / 236.6\,J) \\
+\texttt{VisOnly\_Abort} & $84.7$ & $-1.3$\,pp & $227.4$ & $0.7\%$ & Pareto $\alpha=0.0$ ($84.4\pm4.8\%$ / 230.2\,J) \\
+\texttt{wo\_UCB\_Beta0} & $85.7$ & $-0.3$\,pp & $227.0$ & $0.7\%$ & Pareto $\alpha=0.5$ ($78.9\pm17.2\%$ / 229.8\,J) \\
+\texttt{wo\_Ortho\_Retry} & $85.7$ & $-0.3$\,pp & $227.9$ & $0.7\%$ & Pareto $\alpha=1.0$ ($78.9\pm17.2\%$ / 228.7\,J) \\
+\texttt{wo\_Energy\_Term} & $86.3$ & $+0.3$\,pp & $227.5$ & $0.7\%$ & Pareto $\alpha=2.0$ ($77.8\pm20.8\%$ / 226.1\,J) \\
+\texttt{wo\_GRU\_Recurrence} & $86.3$ & $+0.3$\,pp & $226.0$ & $0.3\%$ & Pareto $\alpha=4.0$ ($70.0\pm29.9\%$ / 224.7\,J) \\
+\texttt{wo\_Time\_Term} & $87.7$ & $+1.7$\,pp & $227.9$ & $0.7\%$ & Pareto $\alpha=6.0$ ($71.1\pm20.8\%$ / 224.0\,J) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Part C Stage 5: Unseen YCB Objects, Missing-Target Safety \& Noise Stress}
+\begin{figure}[ht!]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_unseen_noise_pareto.pdf}
+  \caption{\textbf{Stress Tests (v7.1): (a) Five Strictly Unseen YCB Objects ($n=75$/method); (b) Sensor Depth-Noise Sweep ($\sigma_d \in [0, 10]$\,mm); (c) 3-Seed Cost-Weight Pareto Frontier ($\alpha \in [0, 6]$).}}
+  \label{fig:fig5}
+\end{figure}
+
+\begin{table}[ht!]
+\centering
+\caption{Zero-Shot Lift SR (\%) on Five Strictly Unseen YCB Objects (Part C Stage 5, $n=75$/Method)}
+\label{tab:unseen}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc|cc}
+\toprule
+\textbf{Method} & \textbf{Overall} & \textbf{024\_bowl} & \textbf{025\_mug} & \textbf{006\_mustard} & \textbf{007\_tuna} & \textbf{004\_sugar} & \textbf{Time (s)} & \textbf{Energy (J)} \\
+\midrule
+\texttt{A\_Direct} & $21.3\%$ & $46.7\%$ & $20.0\%$ & $40.0\%$ & $0.0\%$ & $0.0\%$ & $2.70$ & $204.8$ \\
+\texttt{D\_GeomRayNBV} & $64.0\%$ & $93.3\%$ & $73.3\%$ & $60.0\%$ & $66.7\%$ & $26.7\%$ & $3.56$ & $257.4$ \\
+\texttt{F\_MLP\_CostGate} & $60.0\%$ & $86.7\%$ & $53.3\%$ & $80.0\%$ & $66.7\%$ & $13.3\%$ & $3.52$ & $250.9$ \\
+\texttt{G\_GreedyNBV} & $58.7\%$ & $80.0\%$ & $60.0\%$ & $60.0\%$ & $73.3\%$ & $20.0\%$ & $3.51$ & $253.0$ \\
+\rowcolor{TealBg} \texttt{H\_PICLAW\_Ours} & $57.3\%$ & $93.3\%$ & $40.0\%$ & $60.0\%$ & $66.7\%$ & $26.7\%$ & $3.49$ & $249.8$ \\
+\texttt{I\_Exhaustive\_GateOFF} & $89.3\%$ & $93.3\%$ & $100.0\%$ & $80.0\%$ & $80.0\%$ & $93.3\%$ & $5.44$ & $387.7$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[ht!]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_conformal_safe_abort_stress.pdf}
+  \caption{\textbf{Missing-Target Conformal Safe-Abort Stress Test (Part C Stage 5, $n=150$ absent trials).} \texttt{H\_PICLAW\_ConformalAbort} reaches $\mathbf{100.0\%}$ safe abort ($0.0\%$ collision, $71.4$\,J), whereas non-abort baselines suffer $56.0\%$--$56.7\%$ collisions at $248$--$362$\,J.}
+  \label{fig:fig4}
+\end{figure}
+
+\begin{table}[ht!]
+\centering
+\caption{Missing-Target Safety Stress Test ($n=150$ Absent Trials, Wilson 95\% CI)}
+\label{tab:missing}
+\small
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Method} & \textbf{Safe Abort} & \textbf{Wilson 95\% CI} & \textbf{Coll. (\%)} & \textbf{Time (s)} & \textbf{Energy (J)} \\
+\midrule
+\texttt{D\_GeomRayNBV} & $0.0\%$ & $[0.0,\,2.5]$ & $56.0\%$ & $4.63$ & $361.7$ \\
+\texttt{G\_GreedyNBV\_NoAbort} & $0.0\%$ & $[0.0,\,2.5]$ & $56.0\%$ & $3.17$ & $248.3$ \\
+\texttt{I\_Exhaustive\_GateOFF} & $0.0\%$ & $[0.0,\,2.5]$ & $56.7\%$ & $4.56$ & $355.8$ \\
+\texttt{F\_MLP\_VisAbort} & $100.0\%$ & $[97.5,\,100.0]$ & $0.0\%$ & $0.42$ & $33.4$ \\
+\texttt{G\_GreedyNBV\_VisAbort} & $100.0\%$ & $[97.5,\,100.0]$ & $0.0\%$ & $0.44$ & $36.9$ \\
+\rowcolor{TealBg} \texttt{H\_PICLAW\_ConformalAbort} & $100.0\%$ & $[97.5,\,100.0]$ & $0.0\%$ & $0.91$ & $71.4$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Part D: Complete EvoLab 3-Seed Controlled Suite (21,800/21,800 Episodes, 0 Duplicates)}
+\begin{figure}[ht!]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig8_v7_1_partD_controlled_and_progression.pdf}
+  \caption{\textbf{PI-CLAW v7.1 Progression and Complete EvoLab Part D Controlled Suite (350 DPI, 21,800/21,800 episodes, 0 duplicates).} (a) Headline progression from \texttt{v6} $\to$ \texttt{v7} $\to$ \texttt{v7.1}; (b) \texttt{nooverhead} ($6,000$ eps, 95\% CIs) where \texttt{PICLAW} ($95.11\%$) beats every ablated variant; (c) \texttt{matched} ($7,200$ eps, adaptive vs.\ single) and \texttt{stop080} ($3,000$ eps); (d) Conformal Safety (\texttt{cal 1,400 + absent 4,200}) showing $0.00\%$ unsafe for visibility-gated abort and $4.44\%$ ($\le 5.0\%$ on all 3 seeds) for existence-only \texttt{PICLAW} on \texttt{side} views.}
+  \label{fig:fig8}
+\end{figure}
+
+\begin{table}[ht!]
+\centering
+\caption{Part D1 Offline World Model Across 3 Training Seeds (42, 43, 44; \texttt{controlled\_tables.txt})}
+\label{tab:pd_off}
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{Model Variant} & \textbf{Mean MAE$\downarrow$} & \textbf{Seed Range [lo, hi]} & \textbf{Exist Brier$\downarrow$} \\
+\midrule
+\rowcolor{TealBg} \texttt{full} & $0.085$ & $[0.054,\,0.103]$ & $0.000$ \\
+\texttt{nophys} & $0.083$ & $[0.070,\,0.100]$ & $0.000$ \\
+\texttt{nogru} & $0.078$ & $[0.061,\,0.104]$ & $0.000$ \\
+\texttt{m1} & $0.067$ & $[0.051,\,0.100]$ & $0.000$ \\
+\texttt{SimpleMLP\_Baseline} & $0.102$ & $[0.100,\,0.105]$ & $0.023$ \\
+\texttt{Real3D\_VoxelRayPrior} & $0.140$ & $[0.140,\,0.140]$ & N/A \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht!]
+\centering
+\caption{Part D2 \texttt{matched\_adaptive} (3,600 eps) \& \texttt{matched\_single} (3,600 eps) — Paired vs.\ \texttt{PICLAW} (Holm $p$)}
+\label{tab:pd_matched}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Label} & \textbf{$n$} & \textbf{SR$\pm$CI (\%)} & \textbf{Energy (J)} & \textbf{Moves} & \textbf{Coll.(\%)} & \textbf{$\Delta$SR} & \textbf{Raw $p$} & \textbf{Holm $p$} \\
+\midrule
+\multicolumn{9}{l}{\textbf{Adaptive 3D Grasp Mode (\texttt{matched\_adaptive})}} \\
+\texttt{AlwaysTop} & $300$ & $71.33\pm6.07$ & $218.5$ & $1.000$ & $0.00$ & $+12.22$ & $0.0050$ & $0.0220$ \\
+\texttt{GeomRay} & $300$ & $96.67\pm2.25$ & $231.7$ & $0.993$ & $0.33$ & $-13.11$ & $0.00e+00$ & $0.00e+00$ \\
+\texttt{Greedy} & $900$ & $86.22\pm2.13$ & $225.6$ & $0.997$ & $0.22$ & $-2.67$ & $0.0470$ & $0.1420$ \\
+\texttt{MLP} & $900$ & $85.89\pm3.20$ & $225.5$ & $0.993$ & $0.33$ & $-2.33$ & $0.1510$ & $0.3010$ \\
+\rowcolor{TealBg} \texttt{PICLAW} & $900$ & $83.56\pm3.04$ & $224.5$ & $0.996$ & $0.22$ & ref. & -- & -- \\
+\texttt{Random} & $300$ & $85.33\pm5.18$ & $228.8$ & $1.120$ & $0.33$ & $-1.78$ & $0.4020$ & $0.4020$ \\
+\midrule
+\multicolumn{9}{l}{\textbf{Single-View Grasp Mode (\texttt{matched\_single})}} \\
+\texttt{AlwaysTop} & $300$ & $69.33\pm5.71$ & $218.0$ & $1.000$ & $0.00$ & $+14.89$ & $0.00e+00$ & $0.00e+00$ \\
+\texttt{GeomRay} & $300$ & $96.67\pm2.51$ & $226.5$ & $0.993$ & $0.33$ & $-12.44$ & $0.00e+00$ & $0.00e+00$ \\
+\texttt{Greedy} & $900$ & $85.56\pm2.85$ & $220.8$ & $0.997$ & $0.22$ & $-1.33$ & $0.2000$ & $0.5990$ \\
+\texttt{MLP} & $900$ & $86.22\pm3.54$ & $221.6$ & $0.993$ & $0.22$ & $-2.00$ & $0.3110$ & $0.6230$ \\
+\rowcolor{TealBg} \texttt{PICLAW} & $900$ & $84.22\pm2.45$ & $220.2$ & $0.996$ & $0.22$ & ref. & -- & -- \\
+\texttt{Random} & $300$ & $86.00\pm4.74$ & $225.8$ & $1.120$ & $0.00$ & $-1.78$ & $0.5060$ & $0.6230$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[ht!]
+\centering
+\caption{Part D2 \texttt{nooverhead} (6,000 eps, Side Views) \& \texttt{stop080} (3,000 eps) — Paired vs.\ \texttt{PICLAW} (Holm $p$)}
+\label{tab:pd_noov_stop}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Label} & \textbf{$n$} & \textbf{SR$\pm$CI (\%)} & \textbf{Energy (J)} & \textbf{Moves} & \textbf{Coll.(\%)} & \textbf{$\Delta$SR} & \textbf{Raw $p$} & \textbf{Holm $p$} \\
+\midrule
+\multicolumn{9}{l}{\textbf{No-Overhead Side Views (\texttt{nooverhead}, 6,000 eps)}} \\
+\texttt{GeomRay} & $300$ & $95.67\pm2.26$ & $231.8$ & $0.993$ & $0.33$ & $-0.56$ & $0.5630$ & $1.0000$ \\
+\texttt{Greedy} & $900$ & $94.56\pm2.79$ & $228.6$ & $0.997$ & $0.33$ & $+0.56$ & $0.2440$ & $0.9770$ \\
+\texttt{MLP} & $900$ & $95.44\pm1.65$ & $229.2$ & $0.994$ & $0.44$ & $-0.33$ & $0.6380$ & $1.0000$ \\
+\rowcolor{TealBg} \texttt{PICLAW} & $900$ & $95.11\pm2.68$ & $228.8$ & $0.997$ & $0.33$ & ref. & -- & -- \\
+\texttt{PICLAW\_M1} & $900$ & $93.67\pm3.18$ & $228.2$ & $1.000$ & $0.44$ & $+1.44$ & $0.0090$ & $0.0660$ \\
+\texttt{PICLAW\_noGRU} & $900$ & $94.78\pm2.73$ & $228.3$ & $1.001$ & $0.33$ & $+0.33$ & $0.4340$ & $1.0000$ \\
+\texttt{PICLAW\_noPhys} & $900$ & $94.00\pm3.05$ & $228.1$ & $1.012$ & $0.11$ & $+1.11$ & $0.0850$ & $0.4240$ \\
+\texttt{Random} & $300$ & $91.67\pm2.81$ & $241.9$ & $1.277$ & $0.33$ & $+3.44$ & $0.0190$ & $0.1160$ \\
+\midrule
+\multicolumn{9}{l}{\textbf{High Stopping Threshold (\texttt{stop080}, 3,000 eps)}} \\
+\texttt{GeomRay} & $300$ & $94.67\pm3.93$ & $255.6$ & $1.600$ & $0.67$ & $-8.67$ & $0.00e+00$ & $0.0010$ \\
+\texttt{Greedy} & $900$ & $87.33\pm1.68$ & $256.1$ & $1.497$ & $0.67$ & $-1.33$ & $0.0890$ & $0.1770$ \\
+\texttt{MLP} & $900$ & $85.78\pm3.28$ & $228.2$ & $1.071$ & $0.22$ & $+0.22$ & $0.8670$ & $0.8670$ \\
+\rowcolor{TealBg} \texttt{PICLAW} & $900$ & $86.00\pm1.41$ & $249.3$ & $1.472$ & $0.44$ & ref. & -- & -- \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[ht!]
+\centering
+\caption{Part D2 Conformal Safety Study (\texttt{cal} 1,400 + \texttt{absent} 4,200 eps; $n_{\text{cal}}=100$, $n_{\text{absent}}=300$/seed)}
+\label{tab:pd_safety}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lllcccc}
+\toprule
+\textbf{View Set} & \textbf{Method} & \textbf{Gate Kind} & \textbf{Seeds} & \textbf{Unsafe Mean (per-seed)} & \textbf{FA (\%)} & \textbf{Present SR (\%)} \\
+\midrule
+\texttt{all} & \texttt{GeomRay} & visibility & $1$ & $0.00\%$ (0.00) & $0.00\%$ & $96.67\%$ \\
+\texttt{all} & \texttt{MLP} & visibility & $3$ & $0.00\%$ (0.00/0.00/0.00) & $0.11\%$ & $85.89\%$ \\
+\rowcolor{CrimsonBg} \texttt{all} & \texttt{PICLAW} & existence & $3$ & $7.56\%$ (8.33/8.00/6.33) & $0.00\%$ & $83.56\%$ \\
+\texttt{all} & \texttt{PICLAW} & visibility & $3$ & $0.00\%$ (0.00/0.00/0.00) & $0.00\%$ & $83.56\%$ \\
+\texttt{side} & \texttt{GeomRay} & visibility & $1$ & $0.00\%$ (0.00) & $0.00\%$ & $95.67\%$ \\
+\texttt{side} & \texttt{MLP} & visibility & $3$ & $0.00\%$ (0.00/0.00/0.00) & $0.00\%$ & $95.44\%$ \\
+\rowcolor{TealBg} \texttt{side} & \texttt{PICLAW} & existence & $3$ & $4.44\%$ (4.33/4.33/4.67) & $0.00\%$ & $95.11\%$ \\
+\texttt{side} & \texttt{PICLAW} & visibility & $3$ & $0.00\%$ (0.00/0.00/0.00) & $0.00\%$ & $95.11\%$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Part E: Real-Sensor Validation on BOP YCB-Video (Live RTX~3050 NVML)}
+\label{sec:real_results}
+Evaluated on all 12 official real Asus Xtion Pro Live scenes (\texttt{000048--000059}, 900 real $640\times 480$ RGB-D frames, genuine $8.4\%$--$31.0\%$ [mean $17.4\%$] missing-depth dropouts) under strict 3-fold scene-disjoint CV with live local \textbf{NVIDIA GeForce RTX 3050 Laptop GPU} NVML hardware counters.
+
+\begin{figure}[ht!]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig7_real_ycbv_rgbd_gallery.png}
+  \caption{\textbf{Real Physical Sensor Gallery (BOP YCB-Video, Asus Xtion Pro Live, $640\times 480$).} Initial occluded RGB frames, aligned raw 16-bit depth maps showing authentic missing-depth sensor dropouts (black holes, $8.4\%$--$31.0\%$), and disoccluded active views across real cluttered tabletop scenes.}
+  \label{fig:fig7}
+\end{figure}
+
+\begin{figure}[ht!]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig6_real_ycbv_validation.pdf}
+  \caption{\textbf{Real-Sensor BOP YCB-Video Validation Dashboard (v7/v7.1, 12 real scenes, live RTX~3050 NVML).} Demonstrates the clean monotonic world-model ablation ladder (\texttt{PICLAW\_Full} $R^2=0.9358$ vs.\ \texttt{SimpleMLP} $0.2701$ and pure ray-casting $-0.9341$), real energy-disocclusion Pareto frontier, and absent-target safety performance.}
+  \label{fig:fig6}
+\end{figure}
+
+\begin{table}[ht!]
+\centering
+\caption{Real-Sensor BOP YCB-Video Disocclusion ($n=110$ / $33$ Occ.) \& Absent Safety ($n=144$, $\delta=0.03$, Bound $4.0\%$)}
+\label{tab:real_combined}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccc|cccc@{}}
+\toprule
+ & \multicolumn{5}{c|}{\textbf{Present Disocclusion ($n=110$, 33 Occ.)}} & \multicolumn{4}{c}{\textbf{Absent Safety ($n=144$)}} \\
+\textbf{Method} & \textbf{All SR} & \textbf{Occ SR} & \textbf{Slew (m)} & \textbf{E (J)} & \textbf{GPU (ms)} & \textbf{Abort} & \textbf{Unsafe} & \textbf{E (J)} & \textbf{Time (s)} \\
+\midrule
+\texttt{A\_Direct} & $75.5\%$ & $18.2\%$ & $0.000$ & $190.0$ & $0.00$ & --- & --- & --- & --- \\
+\texttt{B\_RandomView} & $98.2\%$ & $93.9\%$ & $0.267$ & $545.8$ & $0.00$ & --- & --- & --- & --- \\
+\texttt{C\_GeomRayNBV} & $96.4\%$ & $87.9\%$ & $0.234$ & $503.1$ & $0.00$ & $0.0\%$ & $100.0\%$ & $1992.4$ & $13.67$ \\
+\texttt{D\_MLP\_CostGate} & $87.3\%$ & $57.6\%$ & $0.077$ & $321.6$ & $0.84$ & $100.0\%$ & $0.0\%$ & $434.2$ & $2.57$ \\
+\texttt{E\_GreedyNBV} & $92.7\%$ & $75.8\%$ & $0.249$ & $525.1$ & $2.91$ & $100.0\%$ & $0.0\%$ & $624.4$ & $3.70$ \\
+\rowcolor{TealBg} \texttt{F\_PICLAW\_Ours} & $92.7\%$ & $75.8\%$ & $0.134$ & $395.1$ & $4.59$ & $92.4\%$ & $7.6\%$ & $321.7$ & $2.02$ \\
+\texttt{G\_Exhaustive} & $98.2\%$ & $93.9\%$ & $1.981$ & $3010.8$ & $33.25$ & $0.0\%$ & $100.0\%$ & $3370.0$ & $21.91$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ========================= SECTION 6 =========================================
+\section{Critical Discussion: Evidence vs.\ Interpretation, Failures, and AI-Use Audit}
+\subsection{Strict Separation of Evidence from Interpretation}
+\begin{itemize}
+  \item \textbf{Direct Evidence (Observed):} (1)~Part~C Stage~4 \texttt{H\_PICLAW\_Ours} reaches $\mathbf{85.67\pm 5.22\%}$ SR ($+16.00$\,pp vs.\ \texttt{v6}), matching 4-view exhaustive scanning ($-2.00$\,pp, $p=0.313$) at $\mathbf{-37.31\%}$ coupled energy ($p=2.52\times 10^{-14}$); (2)~Removing \texttt{Phys3D\_Prior} drops online SR by $\mathbf{-10.3}$\,pp ($75.7\%$ vs.\ $86.0\%$); (3)~On Part~D \texttt{nooverhead} (6,000 eps), \texttt{PICLAW} ($95.11\%$) exceeds every ablated variant; (4)~On clean sim, non-abort \texttt{GeomRayNBV} beats \texttt{PICLAW} ($96.33\%$ vs.\ $85.67\%$), yet causes $56.0\%$ absent-target collisions and collapses to $R^2=-0.9341$ on real depth dropouts; (5)~On real YCB-V, \texttt{PICLAW\_Full} forms a monotonic world-model ladder ($R^2=0.9358 > 0.9239 > 0.8454 > 0.5286 > 0.2701 > -0.9341$) and cuts present disocclusion energy by $24.8\%$ vs.\ \texttt{GreedyNBV}.
+  \item \textbf{Interpretation:} Clean depth maps allow analytical ray-casting to identify one clear viewpoint behind two boxes. Real structured-light RGB-D introduces $17.4\%$ missing-depth holes and 3--6 distractors that break both analytical ray-carving and memoryless MLPs. Fusing 3D physics priors with recurrent GRU state preserves calibrated existence belief needed for low-energy early abort.
+  \item \textbf{Honest Failure-Mode Audit:} (a)~\emph{Existence-only shift on \texttt{all} views (Part~D)} gave $7.56\%$ unsafe ($>5.0\%$) whereas \texttt{side} views satisfied $\le 5.0\%$ on all 3 seeds ($4.44\%$) and visibility-gated abort hit $0.00\%$ unsafe everywhere. (b)~\emph{Real YCB-V cross-scene shift} gave $7.64\%$ unsafe ($>4.0\%$ in-domain bound at $\delta=0.03$), directly motivating online Adaptive Conformal Inference (ACI). (c)~\emph{Kinematic boundaries:} unseen \texttt{004\_sugar\_box} approaches the $80$\,mm Franka Panda jaw opening, and flat \texttt{007\_tuna\_fish\_can} ($33.5$\,mm) limits vertical side-grasp margin. (d)~\emph{Archived \texttt{v8} pilot:} only $+1.0$\,pp closed-loop SR ($86.7\%$ vs.\ $85.7\%$), confirming \texttt{v7.1} stays locked.
+\end{itemize}
+
+\subsection{AI-Use Transparency and Independent Verification Audit}
+\begin{table}[ht!]
+\centering
+\caption{AI-Use Transparency Log (Role A: Research Assistant vs.\ Role B: Scientific Method PI-CLAW)}
+\label{tab:ai_audit}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}p{3.0cm}p{5.0cm}p{1.9cm}p{5.0cm}@{}}
+\toprule
+\textbf{Stage / Topic} & \textbf{Suggestion / Candidate Action} & \textbf{Decision} & \textbf{Independent Verification Outcome} \\
+\midrule
+\rowcolor{RowAlt}
+\textbf{Stage-1 \texttt{v4.1} Audit} & Replace proxy torque, \texttt{<0.03} abort heuristic, and episode $t$-tests. & \textbf{Accepted} & Replaced with SAPIEN forces, NVML mJ, CRC Theorem~1, and seed-level paired tests. \\
+\textbf{Citation Verification} & Legacy slides labeled \texttt{VISO-Grasp} as ICRA 2025 Workshop. & \textbf{Corrected} & Verified against IEEE/RSJ metadata: \textbf{IROS 2025}; \texttt{ActiveGrasp} verified at \textbf{CVPR 2026}. \\
+\rowcolor{RowAlt}
+\textbf{Test-Set Tuning} & Hand-tune abort threshold on absent test set to force $\le 5\%$. & \textbf{REJECTED} & Strictly rejected test-set leakage; reported disjoint calibration and exact shift violations ($7.56\%$, $7.64\%$). \\
+\textbf{Cherry-Picking \texttt{v8}} & Replace \texttt{v7.1} after $+1.0$\,pp \texttt{v8} pilot without full rerun. & \textbf{REJECTED} & Kept \texttt{v7.1} locked; archived \texttt{v8/} as documented sensitivity/future-work note. \\
+\rowcolor{RowAlt}
+\textbf{Programmatic Build} & Verify all tables/PDFs directly from raw JSON/CSV/TXT artifacts. & \textbf{Accepted} & \texttt{v7/tests/test\_core.py} (11/11 PASS); zero manual transcription errors; 0 \texttt{??} refs. \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ========================= SECTION 7 =========================================
+\section{Calibrated Scientific Claim, Cross-Domain Transfer, and Research Plan}
+\begin{slatebox}
+\textbf{\color{Navy} Supported Scientific Claim:} Within multi-view RGB-D tabletop manipulation (ManiSkill~3 dual-occluder physics simulation, 21,800-episode 3-seed controlled suite, and real Asus Xtion Pro Live BOP YCB-Video clutter), fusing a tapered-offset persistent 3D voxel ray-visibility prior with a 252K-parameter recurrent GRU ensemble and Split Conformal Risk Control cuts coupled energy by $\mathbf{37.31\%}$ (sim active) to $\mathbf{90.5\%}$ (real absent vs.\ exhaustive), delivers $100.0\%$ simulated absent-target safe abort (and $4.44\% \le 5\%$ on Part~D \texttt{side} views), and yields a monotonic world-model ladder ($R^2=0.9358$) under real depth dropouts.\\[3pt]
+\textbf{\color{Crimson} Explicitly NOT Claimed:} We do \emph{not} claim physical robot-arm execution, universal zero-shot grasping across widths exceeding $80$\,mm jaw limits, transparent/refractive glassware handling, or automatic conformal validity under uncalibrated distribution shift.
+\end{slatebox}
+
+\textbf{Cross-Domain Transfer Hypothesis (Not Yet Demonstrated):} Self-Driving Wet-Labs (occluded reagent racks with refractive glass), warehouse bin-picking (deformable SKUs), and surgical/orbital active inspection (non-rigid anatomy or microgravity) share the same energy-bounded active-sensing + conformal-abstention structure. Our revised 3-pillar roadmap targets: (1)~\emph{Second-domain transparent-vial SDL pilot} combining RGB-D and tactile sensing; (2)~\emph{Online Adaptive Conformal Inference (ACI)} for automatic quantile tracking under cross-scene shift; and (3)~\emph{Physical 7-DoF arm deployment with hardware-aware NAS} for sub-5\,ms closed-loop control.
+
+% ========================= SECTION 8 =========================================
+\section{Team Contributions and Complete Reproducibility Manifest}
+\begin{table}[ht!]
+\centering
+\caption{Individual Contributions of All Five NUIST PhD Cohort 2026 Team Members}
+\label{tab:team}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}p{3.3cm}p{2.2cm}p{9.5cm}@{}}
+\toprule
+\textbf{Team Member} & \textbf{Student ID} & \textbf{Primary Role \& Concrete Technical Deliverables} \\
+\midrule
+\textbf{Abdullah Al Rakib (Du Guangzhi)} & \texttt{202651200012} & Team Lead — Architecture, Theory, v7.1 Physics Patch \& Real-Sensor Validation: Formulated the Energy-Bounded Sequential Bayesian Experimental Design abstraction and Theorem 1 proof; built PICLAWWorldModel, physics\_3d.py, conformal\_safety.py, and real\_ycbv\_experiment.py; diagnosed the v7 oblique ray-offset overshoot and implemented the v7.1 tapered 3-regime XY offset, unshifted surface Z, and rim-grasp clearance patch (11/11 tests PASS); ran BOP YCB-Video RTX 3050 validation and built the automated v7.1 docs \& LaTeX pipeline. \\
+\textbf{Riaz} & \texttt{202651200015} & Simulation Environment \& Multi-Seed Paired Benchmarking: Engineered and audited the ManiSkill 3 / SAPIEN HiddenCupLab-v5 dual-occluder environment (env\_maniskill.py); implemented and verified the 5 non-AI baselines (A\_Direct, B\_AlwaysTop, C\_RandomView, D\_GeomRayNBV, I\_Exhaustive\_GateOFF); supported multi-seed paired execution (2,700 episodes) and verified raw per-seed JSON/CSV logs. \\
+\textbf{Sewwandi} & \texttt{202651200005} & Verified Literature Audit \& AI4S Transfer Framing: Conducted the publisher-verified 2015–2026 literature evidence matrix (correcting VISO-Grasp venue metadata to IROS 2025 and confirming ActiveGrasp CVPR 2026); authored the Stage-1→Stage-2 GO/REFINE/STOP justification and cross-domain Self-Driving Laboratory transfer analysis. \\
+\textbf{Kashmeri} & \texttt{202651200016} & Controlled Ablations, Statistics \& Failure Audit: Designed and evaluated offline world-model ablations, 10 online single-component controlled ablations (3,660 episodes), depth-noise sweep (0–10 mm), and 3-seed Pareto sweep; computed paired seed-level t-tests, Wilcoxon signed-rank tests, Cohen's dz, Holm-adjusted p-values, and Wilson 95\% CIs; documented the 004\_sugar\_box jaw-width limit, flat tuna can geometry, and conformal shift boundaries. \\
+\textbf{Bichi} & \texttt{202651200014} & Energy Metering, Unit Tests, Figures \& Presentation: Validated live NVML GPU millijoule counters and SAPIEN rigid-body joint-force / copper I²R energy accounting (energy\_meter.py); authored and verified the 11/11 core + regression unit-test suite (tests/test\_core.py); produced the publication figures (fig1–fig6, plus real RGB-D gallery fig7), capstone 8-slide deck, and peer-review checklist. \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Locked Notebook \& Source:} \texttt{notebooks/Hidden\_CUP\_v7\_Fixed\_Colab.ipynb}, \texttt{v7/src/*.py}, \texttt{v7/analysis/*.py}, \texttt{v7/tests/test\_core.py} (\textbf{11/11 PASS}).
+  \item \textbf{Automated Report Pipelines:} \texttt{v7/build\_v7\_1\_docs\_pipeline.py} (IEEE 6p, Exec Summary 4p, Monograph 12p, DOCX, 8-slide PPTX) and \texttt{v7/build\_v7\_1\_broad\_course\_report.py} (this Broad Course Report + \texttt{fig8}, \texttt{fig9}).
+  \item \textbf{Verified Raw Artifacts:} \texttt{report\_v7\_1/v7\_1\_metrics\_manifest.json}, \texttt{v7/evolab\_v7\_1\_partD/results/controlled\_tables.txt} (21,800/21,800 eps, 0 dups), \texttt{v7/kaggle\_outputs\_v7\_1/}, \texttt{v7/v7\_real\_ycbv\_results.json}, and \texttt{TEST\_RESULTS\_v7\_1.txt}.
+  \item \textbf{High-DPI Publication Figures (9 total):} \texttt{fig1}--\texttt{fig6} (300 DPI), \texttt{fig7} (300 DPI real RGB-D gallery), \texttt{fig8} (350 DPI progression \& Part~D dashboard), \texttt{fig9} (350 DPI architecture pipeline).
+\end{itemize}
+
+\begin{thebibliography}{23}
+\bibitem{angelopoulos2024} A. N. Angelopoulos, S. Bates, A. Fisch, L. Lei, and T. Schuster, ``Conformal risk control,'' in \textit{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2024. (\texttt{arXiv:2208.02814})
+\bibitem{calli2015} B. Calli, A. Singh, A. Walsman, S. Srinivasa, P. Abbeel, and A. M. Dollar, ``The YCB object and model set: Towards common benchmarks for manipulation research,'' in \textit{Proc. Int. Conf. Adv. Robot. (ICAR)}, 2015.
+\bibitem{cho2014} K. Cho et al., ``Learning phrase representations using RNN encoder--decoder for statistical machine translation,'' in \textit{Proc. EMNLP}, 2014.
+\bibitem{cui2026} J. Cui, X. Liu, F. Han, X. Liu, W. Chen, and J. Niu, ``Imagine then verify: Affordance-targeted active perception for task-oriented grasping in cluttered scenes,'' \textit{arXiv:2609.23504}, 2026.
+\bibitem{fu2026} Y. Fu et al., ``LabInstruct: Benchmarking situated instructional video generation for lab procedures,'' \textit{arXiv:2610.14020}, 2026.
+\bibitem{hodan2018} T. Hoda\v{n} et al., ``BOP: Benchmark for 6D object pose estimation,'' in \textit{Proc. ECCV}, 2018.
+\bibitem{iwase2025} S. Iwase et al., ``ZeroGrasp: Zero-shot shape reconstruction enabled robotic grasping,'' in \textit{Proc. IEEE/CVF CVPR}, 2025. (\texttt{arXiv:2504.10857})
+\bibitem{lakshminarayanan2017} B. Lakshminarayanan, A. Pritzel, and C. Blundell, ``Simple and scalable predictive uncertainty estimation using deep ensembles,'' in \textit{Adv. Neural Inf. Process. Syst. (NeurIPS)}, 2017.
+\bibitem{lei2026} B. Lei, W. Jiang, and K. Daniilidis, ``ActiveGrasp: Information-guided active grasping with calibrated energy-based model,'' in \textit{Proc. IEEE/CVF CVPR}, 2026. (\texttt{arXiv:2511.12795})
+\bibitem{peng2026} X. Peng et al., ``HuG: Learning humanoid whole-body affordance-aware grasping with active perception,'' in \textit{Proc. CoRL}, 2026. (\texttt{arXiv:2611.01659})
+\bibitem{ren2023} A. Z. Ren et al., ``Robots that ask for help: Uncertainty alignment for large language model planners (KnowNo),'' in \textit{Proc. CoRL}, 2023. (\texttt{arXiv:2307.01928})
+\bibitem{ronneberger2015} O. Ronneberger, P. Fischer, and T. Brox, ``U-Net: Convolutional networks for biomedical image segmentation,'' in \textit{Proc. MICCAI}, 2015.
+\bibitem{shi2025} Y. Shi et al., ``VISO-Grasp: Vision-language informed spatial object-centric 6-DoF active view planning and grasping in clutter and invisibility,'' in \textit{Proc. IEEE/RSJ IROS}, 2025. (\texttt{arXiv:2503.12609})
+\bibitem{sulaiman2026a} S. Sulaiman, T. Jensen, F. Schetter, and S. B{\o}gh, ``Admittance-based motion planning with vision-guided initialization for robotic manipulators in self-driving laboratories,'' \textit{arXiv:2602.07005}, 2026.
+\bibitem{sulaiman2026b} S. Sulaiman, F. Schetter, T. Jensen, S. B{\o}gh, and F. Ficuciello, ``Autonomous manipulation of hazardous chemicals and delicate objects in a self-driving laboratory,'' \textit{arXiv:2602.06977}, 2026.
+\bibitem{tao2024} S. Tao et al., ``ManiSkill3: GPU parallelized robotics simulation and rendering for generalizable embodied AI,'' \textit{arXiv:2410.00425}, 2024.
+\bibitem{tong2026} Z. Tong, W. Dong, C. Zhang, and H. Zhang, ``GCNGrasp-VP: Affordance-guided view planning for efficient task-oriented grasping,'' in \textit{Proc. IEEE/RSJ IROS}, 2026. (\texttt{arXiv:2606.19091})
+\bibitem{veeramani2026} S. Veeramani et al., ``Human-aware robot behaviour in self-driving labs,'' \textit{arXiv:2603.08420}, 2026.
+\bibitem{wang2025} S. Wang et al., ``GraspView: Active perception scoring and best-view optimization for robotic grasping in cluttered environments,'' \textit{arXiv:2511.04199}, 2025.
+\bibitem{wang2026space} Z. Wang et al., ``AI for science in space: Orbital laboratories, planetary fieldwork, and embodied autonomy,'' \textit{arXiv:2610.39689}, 2026.
+\bibitem{wilson1927} E. B. Wilson, ``Probable inference, the law of succession, and statistical inference,'' \textit{J. Amer. Statist. Assoc.}, vol. 22, no. 158, pp. 209--212, 1927.
+\bibitem{xiang2018} Y. Xiang, T. Schmidt, V. Narayanan, and D. Fox, ``PoseCNN: A convolutional neural network for 6D object pose estimation in cluttered scenes,'' in \textit{Proc. RSS}, 2018.
+\bibitem{xie2026} Z.-L. Xie et al., ``DiNBV-Grasp: Real-time distance-aware two-stage next-best-view for robotic grasping,'' in \textit{Proc. ECCV}, 2026.
+\end{thebibliography}
+\end{document}

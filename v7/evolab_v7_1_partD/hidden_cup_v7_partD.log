@@ -1,0 +1,139 @@
+=== [v7 Part D] Started: 2026年 12月 25日 星期五 20:35:59 CST | Primary GPU: 0 | PID=2009302 ===
+--- [v7 Part D1] data ---
+  [HiddenCupLab-v5] Seen (5): ['ceramic_cup', 'ycb:065-a_cups', 'ycb:065-b_cups', 'ycb:005_tomato_soup_can', 'ycb:010_potted_meat_can'] | Unseen (5): ['ycb:006_mustard_bottle', 'ycb:025_mug', 'ycb:007_tuna_fish_can', 'ycb:024_bowl', 'ycb:004_sugar_box']
+  [Collect offset=10000] 100/900 scenes (17.6s)
+  [Collect offset=10000] 200/900 scenes (34.9s)
+  [Collect offset=10000] 300/900 scenes (52.4s)
+  [Collect offset=10000] 400/900 scenes (69.6s)
+  [Collect offset=10000] 500/900 scenes (86.7s)
+  [Collect offset=10000] 600/900 scenes (103.9s)
+  [Collect offset=10000] 700/900 scenes (121.1s)
+  [Collect offset=10000] 800/900 scenes (139.0s)
+  [Collect offset=10000] 900/900 scenes (157.8s)
+  [Collect offset=30000] 100/150 scenes (19.2s)
+  [Collect offset=30000] 150/150 scenes (28.7s)
+--- [v7 Part D1] segnet ---
+  [SegNet] Epoch 01/24 | Loss=0.9757 | 2.8s
+  [SegNet] Epoch 12/24 | Loss=0.0095 | 23.3s
+  [SegNet] Epoch 24/24 | Loss=0.0050 | 44.5s
+{'iou': 0.9892241379310345, 'dice': 0.9945828819068255, 'precision': 0.9948115066333902, 'recall': 0.994354362239874}
+--- [v7 Part D1] train seed 42 ---
+seed 42 full trained in 79s
+seed 42 nophys trained in 70s
+seed 42 nogru trained in 74s
+seed 42 m1 trained in 51s
+  [SimpleMLP       ] Epoch 01/50 | Loss=0.1920 | 0.6s
+  [SimpleMLP       ] Epoch 50/50 | Loss=0.0838 | 26.0s
+seed 42 mlp trained in 26s
+--- [v7 Part D1] train seed 43 ---
+seed 43 full trained in 79s
+seed 43 nophys trained in 67s
+seed 43 nogru trained in 73s
+seed 43 m1 trained in 52s
+  [SimpleMLP       ] Epoch 01/50 | Loss=0.1921 | 0.6s
+  [SimpleMLP       ] Epoch 50/50 | Loss=0.0840 | 26.3s
+seed 43 mlp trained in 26s
+--- [v7 Part D1] train seed 44 ---
+seed 44 full trained in 72s
+seed 44 nophys trained in 67s
+seed 44 nogru trained in 71s
+seed 44 m1 trained in 53s
+  [SimpleMLP       ] Epoch 01/50 | Loss=0.1910 | 0.6s
+  [SimpleMLP       ] Epoch 50/50 | Loss=0.0831 | 27.1s
+seed 44 mlp trained in 27s
+--- [v7 Part D1] offline ---
+
+--- Offline World Model & Controlled Architectural Ablations (Held-Out Dual-Occluder Val) ---
+Predictor                      MAE    RMSE     R^2  Spearman   Top-1%     ECE  ExistBrier
+full                        0.1027  0.1386   0.889     0.784    99.7%  0.0173      0.0000
+nophys                      0.0795  0.1309   0.901     0.908    96.3%  0.0196      0.0000
+nogru                       0.0607  0.1015   0.940     0.931    99.0%  0.0118      0.0000
+m1                          0.0507  0.0834   0.960     0.946    99.7%  0.0192      0.0000
+SimpleMLP_Baseline          0.1003  0.1732   0.826     0.849    97.3%  0.0300      0.0226
+Real3D_VoxelRayPrior        0.1401  0.2096   0.746     0.725    93.3%  0.0780         N/A
+
+--- Offline World Model & Controlled Architectural Ablations (Held-Out Dual-Occluder Val) ---
+Predictor                      MAE    RMSE     R^2  Spearman   Top-1%     ECE  ExistBrier
+full                        0.0991  0.1326   0.898     0.804    99.7%  0.0128      0.0000
+nophys                      0.0697  0.1227   0.913     0.920    96.3%  0.0135      0.0000
+nogru                       0.0686  0.1088   0.931     0.920   100.0%  0.0131      0.0000
+m1                          0.0996  0.1335   0.897     0.799   100.0%  0.0168      0.0000
+SimpleMLP_Baseline          0.1047  0.1761   0.820     0.849    97.3%  0.0255      0.0225
+Real3D_VoxelRayPrior        0.1401  0.2096   0.746     0.725    93.3%  0.0780         N/A
+
+--- Offline World Model & Controlled Architectural Ablations (Held-Out Dual-Occluder Val) ---
+Predictor                      MAE    RMSE     R^2  Spearman   Top-1%     ECE  ExistBrier
+full                        0.0543  0.0924   0.951     0.940    98.0%  0.0153      0.0000
+nophys                      0.0998  0.1431   0.881     0.788    96.3%  0.0110      0.0000
+nogru                       0.1044  0.1382   0.889     0.784    99.0%  0.0182      0.0000
+m1                          0.0507  0.0848   0.958     0.944    98.3%  0.0184      0.0000
+SimpleMLP_Baseline          0.1007  0.1732   0.826     0.849    98.7%  0.0243      0.0226
+Real3D_VoxelRayPrior        0.1401  0.2096   0.746     0.725    93.3%  0.0780         N/A
+--- [v7 Part D2] controlled studies (MultiGPU shared-lock pool, max_workers=6, n_shards=12) ---
+>>> [v7 Part D2] study=matched
+[Part D2 MultiGPU] Study=matched: creating n_shards=6 (dynamic pool fills live VRAM slots=[0, 0, 0, 0, 0] and expands up to 6)
+[MultiGPU] Pool initialized: total=6, done=0, adopted=0, queued=6 (max_workers=6, per_worker=2200 MiB, reserve=1500 MiB)
+[MultiGPU] START matched_0of6 on GPU 0 (free=12970 MiB, reserved=1) -> shard_matched_0of6.log
+[MultiGPU] START matched_1of6 on GPU 0 (free=12579 MiB, reserved=2) -> shard_matched_1of6.log
+[MultiGPU] START matched_2of6 on GPU 0 (free=11029 MiB, reserved=2) -> shard_matched_2of6.log
+[MultiGPU] START matched_3of6 on GPU 0 (free=9193 MiB, reserved=2) -> shard_matched_3of6.log
+[MultiGPU] START matched_4of6 on GPU 0 (free=7357 MiB, reserved=2) -> shard_matched_4of6.log
+[MultiGPU] START matched_5of6 on GPU 0 (free=5106 MiB, reserved=1) -> shard_matched_5of6.log
+=== [v7 Part D] Started: 2026年 12月 25日 星期五 22:21:59 CST | Primary GPU: 0 | PID=2348100 ===
+--- [v7 Part D1] data already complete (skipping) ---
+--- [v7 Part D1] segnet already complete (skipping) ---
+--- [v7 Part D1] train seed 42 already complete (skipping) ---
+--- [v7 Part D1] train seed 43 already complete (skipping) ---
+--- [v7 Part D1] train seed 44 already complete (skipping) ---
+--- [v7 Part D1] offline already complete (skipping) ---
+--- [v7 Part D2] controlled studies (MultiGPU shared-lock pool, max_workers=6, n_shards=12) ---
+>>> [v7 Part D2] study=matched
+[Part D2 MultiGPU] Study=matched: creating n_shards=6 (dynamic pool fills live VRAM slots=[] and expands up to 6)
+[MultiGPU] Pool initialized: total=6, done=0, adopted=0, queued=6 (max_workers=6, per_worker=2200 MiB, reserve=1500 MiB)
+[MultiGPU] START matched_0of6 on GPU 1 (free=2403 MiB, reserved=1) -> shard_matched_0of6.log
+[MultiGPU] START matched_1of6 on GPU 0 (free=3816 MiB, reserved=1) -> shard_matched_1of6.log
+[MultiGPU] START matched_2of6 on GPU 0 (free=3764 MiB, reserved=1) -> shard_matched_2of6.log
+[MultiGPU] START matched_3of6 on GPU 0 (free=4676 MiB, reserved=1) -> shard_matched_3of6.log
+[MultiGPU] START matched_4of6 on GPU 0 (free=4675 MiB, reserved=1) -> shard_matched_4of6.log
+[MultiGPU] START matched_5of6 on GPU 0 (free=5646 MiB, reserved=1) -> shard_matched_5of6.log
+[MultiGPU] DONE matched_0of6 on GPU 1 in 32298.7s (1/6)
+[MultiGPU] DONE matched_1of6 on GPU 0 in 31061.4s (2/6)
+[MultiGPU] DONE matched_4of6 on GPU 0 in 30119.3s (3/6)
+[MultiGPU] DONE matched_2of6 on GPU 0 in 30409.2s (4/6)
+[MultiGPU] DONE matched_3of6 on GPU 0 in 30301.5s (5/6)
+[MultiGPU] DONE matched_5of6 on GPU 0 in 30206.8s (6/6)
+>>> [v7 Part D2] study=nooverhead
+[Part D2 MultiGPU] Study=nooverhead: creating n_shards=8 (dynamic pool fills live VRAM slots=[0, 0, 0, 1, 0, 1, 0] and expands up to 8)
+[MultiGPU] Pool initialized: total=8, done=0, adopted=0, queued=8 (max_workers=8, per_worker=2400 MiB, reserve=3500 MiB)
+[MultiGPU] START nooverhead_0of8 on GPU 0 (free=15682 MiB, reserved=1) -> shard_nooverhead_0of8.log
+[MultiGPU] START nooverhead_1of8 on GPU 0 (free=15291 MiB, reserved=2) -> shard_nooverhead_1of8.log
+[MultiGPU] START nooverhead_2of8 on GPU 0 (free=13741 MiB, reserved=2) -> shard_nooverhead_2of8.log
+[MultiGPU] START nooverhead_3of8 on GPU 0 (free=11901 MiB, reserved=2) -> shard_nooverhead_3of8.log
+[MultiGPU] START nooverhead_4of8 on GPU 1 (free=9421 MiB, reserved=2) -> shard_nooverhead_4of8.log
+[MultiGPU] START nooverhead_5of8 on GPU 0 (free=8495 MiB, reserved=2) -> shard_nooverhead_5of8.log
+[MultiGPU] START nooverhead_6of8 on GPU 1 (free=7871 MiB, reserved=2) -> shard_nooverhead_6of8.log
+[MultiGPU] START nooverhead_7of8 on GPU 0 (free=6257 MiB, reserved=2) -> shard_nooverhead_7of8.log
+[MultiGPU] DONE nooverhead_1of8 on GPU 0 in 41223.9s (1/8)
+[MultiGPU] DONE nooverhead_5of8 on GPU 0 in 41215.6s (2/8)
+[MultiGPU] DONE nooverhead_0of8 on GPU 0 in 41331.0s (3/8)
+[MultiGPU] DONE nooverhead_3of8 on GPU 0 in 41324.8s (4/8)
+[MultiGPU] DONE nooverhead_2of8 on GPU 0 in 41341.9s (5/8)
+[MultiGPU] DONE nooverhead_7of8 on GPU 0 in 41331.4s (6/8)
+[MultiGPU] DONE nooverhead_4of8 on GPU 1 in 56022.8s (7/8)
+[MultiGPU] DONE nooverhead_6of8 on GPU 1 in 56423.7s (8/8)
+>>> [v7 Part D2] study=stop
+[Part D2 MultiGPU] Study=stop: creating n_shards=8 (dynamic pool fills live VRAM slots=[1, 1, 1, 1] and expands up to 8)
+[MultiGPU] Pool initialized: total=8, done=0, adopted=0, queued=8 (max_workers=8, per_worker=2400 MiB, reserve=3500 MiB)
+[MultiGPU] START stop_0of8 on GPU 1 (free=15364 MiB, reserved=1) -> shard_stop_0of8.log
+[MultiGPU] START stop_1of8 on GPU 1 (free=14973 MiB, reserved=2) -> shard_stop_1of8.log
+[MultiGPU] START stop_2of8 on GPU 1 (free=14581 MiB, reserved=3) -> shard_stop_2of8.log
+[MultiGPU] START stop_3of8 on GPU 1 (free=12916 MiB, reserved=3) -> shard_stop_3of8.log
+[MultiGPU] START stop_4of8 on GPU 1 (free=11299 MiB, reserved=3) -> shard_stop_4of8.log
+[MultiGPU] DONE stop_0of8 on GPU 1 in 13228.1s (1/8)
+[MultiGPU] START stop_5of8 on GPU 1 (free=7418 MiB, reserved=1) -> shard_stop_5of8.log
+[MultiGPU] START stop_6of8 on GPU 1 (free=6681 MiB, reserved=1) -> shard_stop_6of8.log
+[MultiGPU] DONE stop_2of8 on GPU 1 in 13273.3s (2/8)
+[MultiGPU] DONE stop_1of8 on GPU 1 in 13320.6s (3/8)
+[MultiGPU] START stop_7of8 on GPU 1 (free=7486 MiB, reserved=1) -> shard_stop_7of8.log
+[MultiGPU] DONE stop_4of8 on GPU 1 in 13481.5s (4/8)
+[MultiGPU] DONE stop_3of8 on GPU 1 in 13498.6s (5/8)

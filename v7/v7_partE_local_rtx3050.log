@@ -1,0 +1,42 @@
+=== REAL-SENSOR BOP YCB-Video PI-CLAW Experiment | GPU=NVIDIA GeForce RTX 3050 Laptop GPU | NVML=nvml_hardware_mJ_counter ===
+Loaded 12 real Asus Xtion Pro Live RGB-D scenes (8 views/scene, exact K/R/t).
+
+--- Fold 1/3 | Train=['000054', '000055', '000056', '000057', '000058', '000059'] | Cal=['000052', '000053'] | Test=['000048', '000049', '000050', '000051'] ---
+  [Real Conformal Cal] n_cal=24 | lambda_hat=0.0096 | bound <= 0.0400
+
+--- Fold 2/3 | Train=['000048', '000049', '000050', '000051', '000058', '000059'] | Cal=['000056', '000057'] | Test=['000052', '000053', '000054', '000055'] ---
+  [Real Conformal Cal] n_cal=24 | lambda_hat=0.0469 | bound <= 0.0400
+
+--- Fold 3/3 | Train=['000050', '000051', '000052', '000053', '000054', '000055'] | Cal=['000048', '000049'] | Test=['000056', '000057', '000058', '000059'] ---
+  [Real Conformal Cal] n_cal=24 | lambda_hat=0.0003 | bound <= 0.0400
+
+=== REAL YCB-VIDEO OFFLINE WORLD-MODEL ABLATIONS (12 Held-Out Real Scenes, 3-Fold CV) ===
+Predictor                    MAE    RMSE     R^2  Spearman     ECE  ExistBrier
+PICLAW_Full               0.0517  0.1154   0.936     0.836  0.0128      0.0097
+Ablation_NoPhys3D         0.0610  0.1256   0.924     0.818  0.0234      0.0076
+Ablation_NoGRU            0.1598  0.3127   0.529     0.780  0.1161      0.1386
+Ablation_M1               0.0837  0.1791   0.845     0.831  0.0340      0.0481
+SimpleMLP_Baseline        0.2255  0.3891   0.270     0.708  0.1712      0.1291
+Real3D_VoxelRayPrior      0.4983  0.6334  -0.934     0.300  0.4399         N/A
+
+=== REAL YCB-VIDEO ACTIVE DISOCCLUSION BENCHMARK (All Present Tracks, 3-Fold CV) ===
+Method              DisoccSR%  FinalVis  VisGain  Moves  Slew(m)  Energy(J)   GPU(mJ)  FalseAb%
+A_Direct                18.2%     0.576   +0.000   0.00    0.000      190.0      0.00      0.0%
+B_RandomView            93.9%     0.808   +0.232   0.63    0.267      545.8      0.00      0.0%
+C_GeomRayNBV            87.9%     0.820   +0.244   0.57    0.234      503.1      0.00      0.0%
+D_MLP_CostGate          57.6%     0.681   +0.105   0.59    0.077      321.6   2270.98      0.0%
+E_GreedyNBV             75.8%     0.752   +0.176   0.58    0.249      525.1   2738.91      0.0%
+F_PICLAW_Ours           75.8%     0.714   +0.138   0.65    0.134      395.1   3790.51      0.0%
+G_Exhaustive            93.9%     0.866   +0.290   7.00    1.981     3010.8  23895.51      0.0%
+
+=== REAL CLUTTERED MISSING-TARGET CONFORMAL SAFETY TEST (In-Domain Real Scenes, delta=0.03) ===
+Method                      N  SafeAbort%    [Wilson 95% CI]  UnsafeGrasp%  Energy(J)
+C_GeomRayNBV              144        0.0% [  0.0%,   2.6%]        100.0%     1992.4
+E_GreedyNBV               144        0.0% [  0.0%,   2.6%]        100.0%      806.4
+E_GreedyNBV_VisAbort      144      100.0% [ 97.4%, 100.0%]          0.0%      624.4
+D_MLP_VisAbort            144      100.0% [ 97.4%, 100.0%]          0.0%      434.2
+F_PICLAW_Ours             144       92.4% [ 86.8%,  95.7%]          7.6%      321.7
+G_Exhaustive              144        0.0% [  0.0%,   2.6%]        100.0%     3370.0
+
+Saved real-sensor results to: /home/rakib/Desktop/Research/Course_Task/Hidden_CUP_PICLAW/v7/v7_real_ycbv_results.json (elapsed 722.7s)
+Generated real-world figure: /home/rakib/Desktop/Research/Course_Task/Hidden_CUP_PICLAW/v7/paper_figures_v7/fig6_real_ycbv_validation.png

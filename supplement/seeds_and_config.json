@@ -1,0 +1,102 @@
+{
+  "project": "Hidden CUP v5 (PI-CLAW): Physics-Informed Conformal Latent Active World Model",
+  "course": "Frontiers and Practice in Computer Science \u2014 PhD Capstone (AI for Science)",
+  "institution": "Nanjing University of Information Science & Technology (NUIST)",
+  "team": [
+    {
+      "name": "Abdullah Al Rakib (Du Guangzhi)",
+      "student_id": "202651200012",
+      "email": "202651200012@nuist.edu.cn"
+    },
+    {
+      "name": "Riaz",
+      "student_id": "202651200015"
+    },
+    {
+      "name": "Sewwandi",
+      "student_id": "202651200005"
+    },
+    {
+      "name": "Kashmeri",
+      "student_id": "202651200016"
+    },
+    {
+      "name": "Bichi",
+      "student_id": "202651200014"
+    }
+  ],
+  "maniskill_v5_protocol": {
+    "simulator": "ManiSkill 3 / SAPIEN (7-DoF Franka Panda, 128x128 RGB-D, 8 viewpoints, T_max=4 moves)",
+    "seen_objects_train_and_test": [
+      "ceramic_cup",
+      "ycb:065-a_cups",
+      "ycb:065-b_cups",
+      "ycb:005_tomato_soup_can",
+      "ycb:010_potted_meat_can"
+    ],
+    "unseen_objects_zero_shot_ood": [
+      "ycb:006_mustard_bottle",
+      "ycb:025_mug",
+      "ycb:007_tuna_fish_can",
+      "ycb:024_bowl",
+      "ycb:004_sugar_box"
+    ],
+    "splits": {
+      "segnet_train_scenes": "disjoint seeds 1000..1359 (360 scenes)",
+      "segnet_val_scenes": "disjoint seeds 1360..1449 (90 scenes)",
+      "world_model_train_scenes": "disjoint seeds 2000..2239 (240 scenes, 5 ensemble members)",
+      "conformal_calibration_scenes": "disjoint n_cal=60 absent scenes (delta=0.05, theoretical bound <= 0.0492)",
+      "held_out_eval_seeds": [
+        42,
+        107,
+        256,
+        512,
+        999
+      ],
+      "held_out_eval_scenes_per_seed": 60,
+      "unseen_ood_eval_seed": 777,
+      "missing_target_eval_seeds": "5 seeds x 30 scenes = 150 absent episodes"
+    },
+    "world_model_architecture": {
+      "model": "PICLAWWorldModel (5-member GRU ensemble + 16-D 3D voxel ray-visibility prior)",
+      "total_parameters": 252646,
+      "voxel_grid": "24 x 30 x 12 persistent 3D occupancy grid",
+      "decision_rule": "argmax_c [mu_vis(c) + beta*sigma_vis(c) - alpha_t*t(c) - alpha_e*E(c)] with Split Conformal Safe-Abort",
+      "frozen_hyperparameters": {
+        "beta_ucb": 0.35,
+        "alpha_t": 0.08,
+        "alpha_e": 0.0022,
+        "tau_vis_grasp": 0.42,
+        "delta_conformal": 0.05,
+        "lambda_hat_preshift": 0.000357,
+        "lambda_hat_postshift": 0.013061
+      }
+    },
+    "hardware_sim_execution": "Google Colab NVIDIA L4 GPU (22.5 GB VRAM, live NVML mJ counter)"
+  },
+  "real_ycbv_protocol": {
+    "dataset": "BOP YCB-Video Real RGB-D Test Set (Asus Xtion Pro Live, 12 scenes, 900 frames)",
+    "scenes": [
+      "000048",
+      "000049",
+      "000050",
+      "000051",
+      "000052",
+      "000053",
+      "000054",
+      "000055",
+      "000056",
+      "000057",
+      "000058",
+      "000059"
+    ],
+    "cv_protocol": "Strict 3-fold scene-disjoint cross-validation (8 train scenes / 4 test scenes per fold; n_cal=24 absent trials per fold)",
+    "hardware_local_execution": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "nvml_mode": "nvml_hardware_mJ_counter",
+    "fold_conformal_lambda_hats": [
+      0.035159,
+      0.018085,
+      0.000109
+    ]
+  }
+}
